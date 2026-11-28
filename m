@@ -1,59 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872587;
-	b=N/szpSisg3eUT/iwtA5vODQa6Llzn2kmMtLY1zM/ZNMLddX+ShkkVXtRIh0CQT//SFYc
-	 vWjrGXgU4WUNPvdLlUbKFFQTSdXMQM8FeDGcSN8huYUH0NSRbq1PXkcB4RXOmAbIpy/YC
-	 ZEdvoOYZ11VlPkJ+NigZaXEHd1SD5rUJy0WpIDEyE7Ns3vKuS/bBh6OSJjSCXoByJM+yL
-	 37LjbdjXRoaeGfcY+CiNYKIUxBVXar7fH39n0z9E92lOjL4dY53DqCSZmr6roPeTiOgVS
-	 o75HjA/Cy0vtDs13s9Tha/sRbYMmxNY2+kZtTwRn9Oi0B1EmjIOtycOabuX7UxDdzRw==
+	t=1795893448;
+	b=dYSLjpOJHj0PnhrVo39Yn20PW5f2K6/ENYgp4zmVp/4QpG5ZvGxvLjKWfezlCAjEa1l/
+	 W+qqcA/VJVddskRvukSJBbgjwsHadUqC066msNKFAnPK8CsQROFfq2i+kNKQPcTxwwBrb
+	 xAVprWcj6ibek6NnUJ5kWeCWY8P4RlzRkAvZ/gwN5UO3Fm1k7w1Rpx/Knig3VoiLo90nx
+	 k8qBJlSlbNk31aL7Hasg3H+LDJMupSLESrHlSVpLW/Mcopy25Muuox+jL3TYRLP8QjTCI
+	 KOgKV04iqs4KxpVQCMSMggDfcZku3IqcRoTfdlIy5/G6kU7ikT7EotTuutM9E9F/X8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872587;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bFpU4YVxZ/RwUXRsUgYhSip0F+zp9RPRNLHNtdsH2vs=;
-	b=3Sfa00gteausNmHPTqLeT445vMWfK0cwP95hFe5rycmS2V3G/6wLTM8SnwKt3fVxJ9Qt
-	 HWNrBPc7CJznxM+NObmxajQOI3stC9VobA4CrtWbX2nAM15qOBqicpm2Ai0p/mWeKcrP7
-	 drY1jXiaJEWkip5eOArWwB7LbyZXHXSz6DTD1a+oVfoscCxM+Hlh74q4LGdvKbI3JTi6j
-	 TELCJjmWZdmuKJfKn3QSTLzL5yQtbasZPZZz2qV9BnRII7YkzsswrmXAgVnaAvzWBQZFm
-	 5oJEFT2rvm2CST+/yWXp4O14Q/cqsc8+xWfyBZxGX1QlulMHyTRhcYOASmDbF1/sigA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795893448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xlPXKuzExTtPzqqZUYMGD9yACRFZ3A+I+/GK8kr3fUM=;
+	b=nTyiI3CyH/rpqLKB80aCdQd2BIyKtP3fzlBS2KBgkMBMc0SRgY3m5/BD6S5nehxcpY0H
+	 97FztVLmG6A5q+rHfd42/yO+OlP5QOkJ74qjEvYLabH8tepRGidEvvu+BztVKJOMDdcEe
+	 YXyWx6JsqJ96G+LzAK67BHVP/C3T79nvCvyUYma3UKkwOXRIElcBlxfkyQP45rxVA5bgY
+	 LrUA4rpJkbE2UxEYFf484mKenp5bEZIbKCa6jG3X5J5Y2puy/bsS3PSRBL53FAIjETZ8c
+	 9DKEsKDaqs5lHjYK1naesTJUfdt6yVi9dgZvUJ+avlOEHaO4qgRU+AgWAj6rm2D7NiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vDsG5Z42;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WVIE2Gr+;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F7A9606A31C;
-	Sat, 28 Nov 2026 13:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F7A9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93122606A31C
+	for <target-devel@vger.kernel.org>; Sat, 28 Nov 2026 19:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93122606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vDsG5Z42
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1795872576; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=bFpU4YVxZ/RwUXRsUgYhSip0F+zp9RPRNLHNtdsH2vs=;
-	b=vDsG5Z42/2kpU9y+anhVHOUbpc1hjnvqyF9n/GXvK6albZMK7V/hE9ex4toG9L1aN8MRPrqmC/di4AL8jQi+GofBS0J919Pa0qZsuKAMog0GVpa5OU5/65EERR2KX+YqiyupT8fPOs8dRQwh+aWjOBIKPamiGx8IzrpVWnFEt2Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R511e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=zoutao@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XFaU5ZY_1795872575;
-Received: from localhost(mailfrom:zoutao@linux.alibaba.com fp:SMTPD_---0XFaU5ZY_1795872575 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 28 Nov 2026 21:29:35 +0800
-From: Tao Zou <zoutao@linux.alibaba.com>
-To: Bodo Stroesser <bostroesser@gmail.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	Tao Zou <zoutao@linux.alibaba.com>
-Subject: [PATCH v2 0/1] tcmu: Fix inode use-after-free in global data block pool
-Date: Sat, 28 Nov 2026 21:29:33 +0800
-Message-Id: <20261128132934.11219-1-zoutao@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261127023346.37933-1-zoutao@linux.alibaba.com>
-References: <20261127023346.37933-1-zoutao@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WVIE2Gr+
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94961b68685so743156085a.3
+        for <target-devel@vger.kernel.org>; Sat, 28 Nov 2026 11:17:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795893446; x=1796498246; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xlPXKuzExTtPzqqZUYMGD9yACRFZ3A+I+/GK8kr3fUM=;
+        b=WVIE2Gr+WbNznHJvbY+6Z9prdXNL/nM+u+yHWQFCWSUWEFHn6HRYtO6nFCiD2xmTYD
+         cRbJSG8oZa6uQm1Nc6NSRrGdv8Waz7liBZmigVk8YS/+lxicXri0MpN7wv9kaW+T6SwC
+         UtVSn46UOQ+/Z7g7eOilTtGqY8W+kPPvpTpyZ38tKqmYreDbjfVKODZMK3jGs//2gA0m
+         XD3PciaSBSjxXR9VQU7/4qRNi3VfPgZGlbTKEM3VlpLgaFUSAUUr+qGKz1SoX4WXpGLA
+         edr0oDzwOJhXiXG6v9/p+Z2QYBsqxpKVjRlkUgrPwmxKo3U4MmS4T14JMrX9v3wPa9Wu
+         ij7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795893446; x=1796498246;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xlPXKuzExTtPzqqZUYMGD9yACRFZ3A+I+/GK8kr3fUM=;
+        b=M+8oLrIsEVMHFI0yTNwmMEIghdwO26miI41CtSfGijw+2imzE5Emi3kayMz6lS/ZyV
+         VEtW7sOxTIFufB45qdWlsBGEkZATvWLmJNU58Opf0GVD3ytMk26xkCYyo9MmjUt9XV1Y
+         r79T9lAD36upuBAMw7ruA18sDJm1TMvBS0lchbqatxs8FUqJbAAnQYqNLzAb7gt4BxSV
+         QAz4PCLADxzxPL3t8tMswKAkUqZwPP8rBxAqCBvJv48hKs0LDhJPfpaK6fsOefRRtJfv
+         Gcz2pg2sYCw1+Txa7B1UgIc7ltNld0ck61TH1UaS0fXOwIF5rp07lKET2X8JYjj7ETck
+         CsgA==
+X-Gm-Message-State: APuU4Z9VkhxrzdRmH5c0WBpHVNWaVacl6ykant+b0bEVmLYckLOTyqXc
+	0R87S9TQTfWf8OhLZyv2+4gLa0OBGUxdtfBe+lm8c2yCkTo3KR77eIReaafiS8C4LjA=
+X-Gm-Gg: AZFdTZceoaUkwdEM6gqeGtPjOtBd6XgKvtPMKU5+mtTC/mvsUCOfD061yftVI3i9Ic9
+	HnmiCW7H7C2z/ovZWpggtiGeMPpK1wRO0k0yhXQVe8nPGy4z+Kk/o/ey7Yjw2VJIIRntKvaqG4O
+	P7Xtz1XeuEnOGLJVu5EDwDXWIz/ShTV/Od7mk7YnTyd6030qG2pP/J3we11VRauyxesvkCQVsmt
+	kdv/66yF5OQZfAVrFhgrjKrJXVRe5JpXuAayGfF49HkZaX65U70V9UKitB3hMFQeTFAG1jp4Fkp
+	pjl+nS/fm/1M2rL4q9Nau75Y9eFKFKWPOlOg790qmMj0AGVam5OxOmNtnnfvh43qlANpB3YrMc3
+	cIDZOH4FhptDcAT/M+Rs5jQTBZlTKCxFrdXw7xBnyDc3I7LNglHqqvy2Q/vtl2pvzIdI+rkrldR
+	7Ev8lGiR0N4LroCaO5XajKorItkl6TRIdu12tuhP0TMsena4bTisr+UNs28tGD0h/Dt5cfMZ36F
+	3HDpDrDIH7M5jCt7uKG06fseYgvEa4wOtzNPtKHFJ261aATO780hqAM4FDRtckkgCA1PrnFu5YL
+	/Cg/Weoh2Q92WoMQRwacQZGk5KqjPu6p+f3/CQ3lwKj0MDPEK298lyPmugwQsovA58bD+NopT5q
+	9Jg==
+X-Received: by 2002:a05:620a:260a:b0:949:7502:6a0 with SMTP id af79cd13be357-949bac8117amr4686537085a.77.1795893446476;
+        Sat, 28 Nov 2026 11:17:26 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a4e3:fb15:aef5:60c7])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3f2de5sm2116732085a.29.2026.11.28.11.17.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 11:17:26 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH scsi-fixes] scsi: target: iscsi: Fix UAF on an immediate data digest error
+Date: Sat, 28 Nov 2026 14:17:22 -0500
+Message-ID: <20261128191722.30110-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -65,296 +95,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-TCMU's global data block pool can dereference udev->inode after the VFS has
-reclaimed the inode. tcmu_open() stores the pointer without taking a
-reference, while delayed unmap work can still reach the configured device
-through root_udev after the last UIO close.
+At ErrorRecoveryLevel >= 1, when the DataDigest of a command's immediate
+data doesn't match, iscsit_handle_immediate_data() calls
+iscsit_reject_cmd(), which queues the command on the response queue as
+ISTATE_SEND_REJECT with the Reject header in cmd->buf_ptr.
+iscsit_get_immediate_data() then also queues the command on the
+immediate queue as ISTATE_REMOVE. The TX thread services the immediate
+queue first, so iscsit_free_cmd() frees cmd->buf_ptr before the Reject
+is sent:
 
-I reproduced this on mainline using only user-space configuration and I/O.
-On the unfixed 40212b29a6f718d4e7fb3275cede181cb8e137cf baseline, the
-reproducer panics in down_read() through unmap_mapping_pages() and
-find_free_blocks(). An earlier mainline build at
-4dce97c6c265544342e716e62fd24bbb232590c5 produced the same target panic in
-10/10 independent cold-boot runs.
+  BUG: KASAN: slab-use-after-free in _copy_from_iter+0x770/0x10d0
+  Read of size 48 at addr ffff0000e3270d80 by task iscsi_ttx/400
+   iscsit_xmit_pdu+0x62c/0xbb8
+   iscsit_response_queue+0xa84/0x1340
+  Allocated by task 401:
+   kmemdup_noprof+0x34/0x60
+   iscsit_add_reject_from_cmd.isra.0+0xc4/0x2e0
+  Freed by task 400:
+   iscsit_release_cmd+0xbc/0x2c8
+   iscsit_free_cmd+0x80/0x14c
+   iscsit_immediate_queue+0x104/0x8ac
 
-Changes in v2:
-- Drop the extra inode reference used by v1. It did not pin the mount or
-  sb->s_active and could leave a busy inode during filesystem unmount.
-- Protect udev->inode with cmdr_lock, clear it in tcmu_release(), and skip
-  only mapping invalidation after the final close. Block reclamation still
-  runs.
+Before commit ba159914086f ("iscsi-target: Fix iscsit_add_reject* usage
+for iser"), iscsit_add_reject_from_cmd() waited on cmd->reject_comp
+until the Reject had been sent, so the ISTATE_REMOVE entry was queued
+only after that. That commit removed the wait.
 
-The open file and its VMAs already keep the inode alive while mappings
-exist. By the time the final fput calls tcmu_release(), all VMAs mapping the
-file have been closed, so no additional inode reference is needed.
+Don't queue the ISTATE_REMOVE entry. This changes when the command is
+freed: instead of right after the digest failure, it's freed when the
+initiator acknowledges the Reject's StatSN or when the connection is
+cleaned up. cxgbit_get_immediate_data() has the same code and gets the
+same change.
 
-With v2 applied on the 40212b29a6f718d4e7fb3275cede181cb8e137cf baseline,
-the unchanged reproducer survived its full trigger sequence. The script's
-exit code 42 is its explicit survival marker. Additional regression testing
-completed 20 tcmu-runner restarts and 80 direct fio runs across four
-devices, followed by successful destruction of all four devices.
+Tested on arm64 QEMU with KASAN, iSCSI over TCP on loopback, ERL=1 and
+DataDigest=CRC32C. Without this patch KASAN reported the above; with it
+there was no KASAN report. A patched build with debug prints and
+kmemleak added showed the command freed after a NOP-Out acknowledged
+the Reject and, in another session, after the initiator dropped the
+connection, and a kmemleak scan after target teardown reported nothing.
+The cxgbit change was not tested.
 
-I also tested the v1 unmount scenario with v2: after priming a real TCMU
-device with fio, I opened and closed a character node on a separate tmpfs,
-unmounted that tmpfs, reopened and closed the original UIO node, triggered
-delayed global-block reclaim, and destroyed the device. All steps completed
-without a busy-inode warning, BUG, Oops, WARNING, general protection fault,
-or KASAN report.
+The issue was found by Claude Opus 5.5 and Claude Haiku 5.5 running
+Quality Playbook, an LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-Using tcmu-runner 1.6.2 built from commit
-1bdb239fa183c84d2ace6b52aa33476968a0cef7, the portable reproducer also
-triggered the target panic once each on Debian 13 (6.12.118+deb13-amd64),
-Ubuntu 26.04.1 (7.0.0-44-generic), and CentOS Stream 10
-(6.12.0-284.el10.x86_64). Ubuntu was tested again after moving from 2 vCPU
-and 4 GiB to 4 vCPU and 8 GiB, without changing the reproducer. These are
-single-run portability checks of the unfixed kernels, separate from the
-mainline v2 tests.
+Fixes: ba159914086f ("iscsi-target: Fix iscsit_add_reject* usage for iser")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+A reproducer is available on request.
 
-The reproducer deliberately grooms shmem_inode_cache slab placement to make
-the lifetime bug deterministic in the documented test environment; it is
-not intended to estimate trigger probability under normal production loads.
+ drivers/target/iscsi/cxgbit/cxgbit_target.c | 6 ++----
+ drivers/target/iscsi/iscsi_target.c         | 6 ++----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-WARNING: The reproducer is expected to panic a vulnerable kernel and must
-only be run as root on a dedicated, disposable test VM with no data or other
-workloads. Enable kdump before running if crash evidence is required.
+diff --git a/drivers/target/iscsi/cxgbit/cxgbit_target.c b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+index 3698f2eb097e37..445bf5439964cc 100644
+--- a/drivers/target/iscsi/cxgbit/cxgbit_target.c
++++ b/drivers/target/iscsi/cxgbit/cxgbit_target.c
+@@ -946,8 +946,8 @@ cxgbit_get_immediate_data(struct iscsit_cmd *cmd, struct iscsi_scsi_req *hdr,
+ 	} else if (immed_ret == IMMEDIATE_DATA_ERL1_CRC_FAILURE) {
+ 		/*
+ 		 * Immediate Data failed DataCRC and ERL>=1,
+-		 * silently drop this PDU and let the initiator
+-		 * plug the CmdSN gap.
++		 * reject this PDU and let the initiator plug the CmdSN gap.
++		 * The queued Reject retains the command.
+ 		 *
+ 		 * FIXME: Send Unsolicited NOPIN with reserved
+ 		 * TTT here to help the initiator figure out
+@@ -955,8 +955,6 @@ cxgbit_get_immediate_data(struct iscsit_cmd *cmd, struct iscsi_scsi_req *hdr,
+ 		 * intelligent enough to determine the missing
+ 		 * CmdSN and issue a retry to plug the sequence.
+ 		 */
+-		cmd->i_state = ISTATE_REMOVE;
+-		iscsit_add_cmd_to_immediate_queue(cmd, conn, cmd->i_state);
+ 	} else /* immed_ret == IMMEDIATE_DATA_CANNOT_RECOVER */
+ 		return -1;
+ 
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 03d618cd767218..1ee6362d270062 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -1358,8 +1358,8 @@ iscsit_get_immediate_data(struct iscsit_cmd *cmd, struct iscsi_scsi_req *hdr,
+ 	} else if (immed_ret == IMMEDIATE_DATA_ERL1_CRC_FAILURE) {
+ 		/*
+ 		 * Immediate Data failed DataCRC and ERL>=1,
+-		 * silently drop this PDU and let the initiator
+-		 * plug the CmdSN gap.
++		 * reject this PDU and let the initiator plug the CmdSN gap.
++		 * The queued Reject retains the command.
+ 		 *
+ 		 * FIXME: Send Unsolicited NOPIN with reserved
+ 		 * TTT here to help the initiator figure out
+@@ -1367,8 +1367,6 @@ iscsit_get_immediate_data(struct iscsit_cmd *cmd, struct iscsi_scsi_req *hdr,
+ 		 * intelligent enough to determine the missing
+ 		 * CmdSN and issue a retry to plug the sequence.
+ 		 */
+-		cmd->i_state = ISTATE_REMOVE;
+-		iscsit_add_cmd_to_immediate_queue(cmd, cmd->conn, cmd->i_state);
+ 	} else /* immed_ret == IMMEDIATE_DATA_CANNOT_RECOVER */
+ 		return -1;
+ 
+-- 
+2.53.0
 
-The complete reproducer is included below as plain text. It requires
-targetcli, tcmu-runner with its file handler, tcm_loop, fio, python3 and
-udev. Test with init_on_free=1 panic_on_oops=1 on the kernel command line.
-
-Thanks,
-Tao Zou
-
------ BEGIN TCMU REPRODUCER: tcmu-inode-lifetime-reproducer.sh -----
-#!/bin/bash
-# WARNING: This script intentionally panics vulnerable kernels. Run it only
-# as root on a dedicated, disposable VM with no data or other workloads.
-# It requires targetcli, tcmu-runner with its file handler, tcm_loop, fio,
-# python3 and udev. Test with init_on_free=1 panic_on_oops=1 on the kernel
-# command line. Enable kdump before running if crash evidence is required.
-set -euxo pipefail
-
-DEVICE_COUNT=4
-WWN=naa.5001405a11b22c40
-IMAGE_PREFIX=/root/tcmu-userspace-page-zero
-PARAM=/sys/module/target_core_user/parameters/global_max_data_area_mb
-GUARD_DIR=/mnt/tcmu-page-zero-guards
-MAX_GUARDS=4096
-RUN_ID="$(date +%s%N)-$$"
-RUN_DIR="/root/tcmu-userspace-runs/$RUN_ID"
-mkdir -p "$RUN_DIR"
-exec > >(tee "$RUN_DIR/reproduce.log") 2>&1
-
-cat /etc/os-release
-uname -a
-[[ " $(cat /proc/cmdline) " == *" init_on_free=1 "* ]]
-dmesg > "$RUN_DIR/dmesg-boot.txt"
-grep -q 'heap free:on' "$RUN_DIR/dmesg-boot.txt"
-[[ "$(cat /sys/kernel/slab/shmem_inode_cache/poison)" == 0 ]]
-[[ "$(cat /proc/sys/kernel/panic_on_oops)" == 1 ]]
-! grep -q '^spray ' /proc/modules
-printf 'RUN_ID=%s\n' "$RUN_ID" | tee /root/tcmu-userspace-current-run
-cat /proc/cmdline
-cat /proc/sys/kernel/tainted
-date -Ins
-date +%s > "$RUN_DIR/start.epoch"
-if command -v kdumpctl >/dev/null 2>&1; then
-	kdumpctl status || true
-fi
-taskset -pc 0 $$
-
-targetcli /loopback delete "$WWN" 2>/dev/null || true
-for ((i = 0; i < DEVICE_COUNT; i++)); do
-	targetcli /backstores/user:file delete "tcmu_page_zero_repro_${i}" 2>/dev/null || true
-	rm -f "${IMAGE_PREFIX}-${i}.img"
-done
-udevadm settle
-
-python3 - "$RUN_DIR/dev-paths-before.json" <<'PY'
-import json
-import os
-import sys
-
-paths = []
-for root in ('/dev', '/run/udev'):
-    for dirpath, dirnames, filenames in os.walk(root):
-        paths.extend(os.path.join(dirpath, name) for name in dirnames + filenames)
-with open(sys.argv[1], 'w') as output:
-    json.dump(sorted(paths), output)
-PY
-
-mkdir -p "$GUARD_DIR"
-if mountpoint -q "$GUARD_DIR"; then
-    umount "$GUARD_DIR"
-fi
-mount -t tmpfs -o size=32M tmpfs "$GUARD_DIR"
-mkdir "$GUARD_DIR/pre" "$GUARD_DIR/post"
-printf '512\n' > "$PARAM"
-systemctl start tcmu-runner
-systemctl is-active tcmu-runner
-taskset -apc 0 "$(systemctl show -p MainPID --value tcmu-runner)"
-taskset -apc 0 "$(systemctl show -p MainPID --value systemd-udevd)"
-if pgrep -x kdevtmpfs >/dev/null; then
-    taskset -pc 0 "$(pgrep -x kdevtmpfs)"
-fi
-
-slab_count() {
-    set -- $(grep '^shmem_inode_cache ' /proc/slabinfo)
-    printf '%s\n' "${15}"
-}
-
-PRE_GUARD_COUNT=0
-FRESH_SLABS=''
-
-shopt -s nullglob
-before_sd_paths=(/sys/class/block/sd*)
-declare -A before_sd=()
-for path in "${before_sd_paths[@]}"; do
-    before_sd["${path##*/}"]=1
-done
-
-for ((i = 0; i < DEVICE_COUNT; i++)); do
-    fresh=''
-    for ((guard = 0; guard < MAX_GUARDS; guard++)); do
-        old_count="$(slab_count)"
-        : > "$GUARD_DIR/pre/g$PRE_GUARD_COUNT"
-        PRE_GUARD_COUNT=$((PRE_GUARD_COUNT + 1))
-        new_count="$(slab_count)"
-        if ((new_count > old_count)); then
-            fresh="$new_count"
-            break
-        fi
-    done
-    [[ -n "$fresh" ]]
-    FRESH_SLABS="${FRESH_SLABS:+$FRESH_SLABS,}$fresh"
-    image="${IMAGE_PREFIX}-${i}.img"
-    name="tcmu_page_zero_repro_${i}"
-    truncate -s 64M "$image"
-    targetcli /backstores/user:file create name="$name" cfgstring="$image" size=64M
-    udevadm settle
-done
-udevadm settle
-uio_paths=(/dev/uio[0-9]*)
-(( ${#uio_paths[@]} == DEVICE_COUNT ))
-: > "$RUN_DIR/uio-stat.txt"
-for UIO in "${uio_paths[@]}"; do
-    [[ -c "$UIO" ]]
-    stat --printf='path=%n dev=%d ino=%i mode=%f rdev=%r\n' "$UIO" | tee -a "$RUN_DIR/uio-stat.txt"
-done
-targetcli ls > "$RUN_DIR/targetcli-before-io.txt"
-
-targetcli /loopback create "$WWN"
-for ((i = 0; i < DEVICE_COUNT; i++)); do
-    targetcli "/loopback/$WWN/luns" create "/backstores/user:file/tcmu_page_zero_repro_${i}"
-done
-for scan in /sys/class/scsi_host/host*/scan; do
-    printf -- '- - -\n' > "$scan"
-done
-udevadm settle
-new_sd_paths=()
-for path in /sys/class/block/sd*; do
-    if [[ -z "${before_sd[${path##*/}]+present}" ]]; then
-        new_sd_paths+=("$path")
-    fi
-done
-(( ${#new_sd_paths[@]} == DEVICE_COUNT ))
-printf 'DEVICE_COUNT=%s\n' "$DEVICE_COUNT" > "$RUN_DIR/devices.env"
-printf 'UIO_PATHS=%s\n' "${uio_paths[*]}" >> "$RUN_DIR/devices.env"
-for ((i = 0; i < DEVICE_COUNT; i++)); do
-    SD_DEVICE="/dev/${new_sd_paths[$i]##*/}"
-    [[ -b "$SD_DEVICE" ]]
-    printf 'SD_DEVICE_%s=%s\n' "$i" "$SD_DEVICE" | tee -a "$RUN_DIR/devices.env"
-    properties="$RUN_DIR/scsi-device-${i}.properties"
-    udevadm info --query=property --name="$SD_DEVICE" | tee "$properties"
-    grep -q '^ID_VENDOR=LIO-ORG$' "$properties"
-    grep -q '^DEVPATH=/devices/tcm_loop_' "$properties"
-    printf 'running\n' > "/sys/block/${SD_DEVICE##*/}/device/state"
-    timeout 45s fio --name="tcmu-userspace-page-zero-${i}" --filename="$SD_DEVICE" --direct=1 --ioengine=libaio --rw=write --bs=1M --size=64M --iodepth=32 --group_reporting > "$RUN_DIR/fio-${i}.log" 2>&1
-    cat "$RUN_DIR/fio-${i}.log"
-done
-POST_GUARD_COUNT=0
-SEALED_SLABS=''
-for ((i = 0; i < MAX_GUARDS; i++)); do
-    old_count="$(slab_count)"
-    : > "$GUARD_DIR/post/g$i"
-    POST_GUARD_COUNT=$((POST_GUARD_COUNT + 1))
-    new_count="$(slab_count)"
-    if ((new_count > old_count)); then
-        SEALED_SLABS="$new_count"
-        break
-    fi
-done
-[[ -n "$SEALED_SLABS" ]]
-printf 'PRE_GUARD_COUNT=%s\nPOST_GUARD_COUNT=%s\nFRESH_SLABS=%s\nSEALED_SLABS=%s\n' \
-    "$PRE_GUARD_COUNT" "$POST_GUARD_COUNT" "$FRESH_SLABS" "$SEALED_SLABS" | tee "$RUN_DIR/guards.env"
-
-systemctl stop tcmu-runner
-systemctl is-active tcmu-runner || true
-: > "$RUN_DIR/uio-holders.txt"
-for UIO in "${uio_paths[@]}"; do
-    if fuser "$UIO" >> "$RUN_DIR/uio-holders.txt" 2>&1; then
-        cat "$RUN_DIR/uio-holders.txt"
-        exit 1
-    fi
-done
-systemctl stop systemd-udevd-kernel.socket systemd-udevd-control.socket systemd-udevd
-systemctl is-active systemd-udevd || true
-dmesg > "$RUN_DIR/dmesg-before-trigger.txt"
-printf 'armed_epoch=%s\n' "$(date +%s)" | tee "$RUN_DIR/armed.env"
-
-python3 - "$RUN_DIR/dev-paths-before.json" "$RUN_DIR/created-paths-removed.txt" <<'PY'
-import json
-import os
-import stat
-import sys
-
-with open(sys.argv[1]) as source:
-    before = set(json.load(source))
-paths = []
-for root in ('/dev', '/run/udev'):
-    for dirpath, dirnames, filenames in os.walk(root):
-        paths.extend(os.path.join(dirpath, name) for name in dirnames + filenames)
-created = sorted(set(paths) - before)
-with open(sys.argv[2], 'w') as output:
-    for path in created:
-        output.write(path + '\n')
-for path in created:
-    try:
-        if not stat.S_ISDIR(os.lstat(path).st_mode):
-            os.unlink(path)
-    except FileNotFoundError:
-        pass
-for path in sorted(created, key=len, reverse=True):
-    try:
-        if stat.S_ISDIR(os.lstat(path).st_mode):
-            os.rmdir(path)
-    except FileNotFoundError:
-        pass
-PY
-rm -f /run/rtslib_backstore.lock
-python3 - "$GUARD_DIR" <<'PY'
-import os
-import sys
-
-for group in ('pre', 'post'):
-    root = os.path.join(sys.argv[1], group)
-    for name in os.listdir(root):
-        os.unlink(os.path.join(root, name))
-    os.rmdir(root)
-PY
-umount "$GUARD_DIR"
-printf '2\n' > /proc/sys/vm/drop_caches
-grep '^shmem_inode_cache ' /proc/slabinfo > "$RUN_DIR/slabinfo-before-shrink.txt"
-printf '1\n' > /sys/kernel/slab/shmem_inode_cache/shrink
-printf '1\n' > "$PARAM"
-grep '^shmem_inode_cache ' /proc/slabinfo > "$RUN_DIR/slabinfo-after-shrink.txt"
-cat "$RUN_DIR/slabinfo-before-shrink.txt" "$RUN_DIR/slabinfo-after-shrink.txt"
-
-sleep 15
-cat "$PARAM"
-dmesg > "$RUN_DIR/dmesg-after-trigger.txt"
-printf 'survived=1\n' | tee "$RUN_DIR/survived.env"
-exit 42
------ END TCMU REPRODUCER -----
