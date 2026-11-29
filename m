@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961324;
-	b=3SZFDHUqlQZLaSMeRFtXG0jqcJysaLmzJkRLvp9lg8TvOpYItCAHbUTgIYAcHoCKbwQ3
-	 Y4JUz1k8lhTRWlyGwvgVdJhM+H1MemyaqUhvbnzy45RodRTPwWGH14iBjtRkz2eHM2M4Z
-	 yRfk35jzXEwfU6KYt3qD/a+asNQtuL+Mc6fD17UzZZKsWthDACdRVQsf3rUhXFFWiM+3I
-	 7wCTiCJVPvZZsXtQfQLdF3z+sxRUVYdVL61EXkt4qLHO2Z93cTmr+Esjsws2Ipe48rp1G
-	 ti8io6gWmanOzf6G5DEBRTrXlnhnsGdr7mq3cpyfNN+rc3Yr+1lXJFGWJkLA++zEQyg==
+	t=1795967575;
+	b=C8MUF99k9f9MGJeCjj5/5OeRzfwjlNwsUqdKciquGJwnCBfvwcY4ssZ71PiQMavQbeWu
+	 NBDaVD+x/oS0rHh1EBTs/AeuDw9RKLfHByDT+cihN1gMwROT7kWb4tkT/3W71fXVEyHHm
+	 88b4L4X0twgaWv85CXs3nyuwNvixOsO9ahHS2nfTyzpithHXXMTIGZwMCWjalIQJmBGYt
+	 2+F+i5eC07pIYyzXVv/C7aR4qslbwbvwxH/JS9onOhrg5Vu0ahBpN05P+WAfaX+NMQg5z
+	 zfhy8jE/4oRkXJT3C7Z6GBwCmfaqKnbnlS/D/9mo6NlaKc+rqKTZ1RlVncndFYKrEjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961324;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oVEAsbzQpFKmXcg5elrl9zV5fWgq/ymnBBpGPxJx5yI=;
-	b=K1grfDslSc1+8zw3/7Ui1nkr2XGG/WVXOKL4Zb+gFOEDIzV81mV0Aa/naAVfWXsGkbQm
-	 KOxHZs5nGcvFh0Rw+Hrj17EF+bQn9NYU53ZsV+LAUKchG8tXkg3Vea3CQxjcSQpGqHoVw
-	 ThwuUDyBLg/RyaOFwfKKJcjWmwmnbNvfiPH+JWDYMrMRwlkAHA7e8grE1nbLDj2Znm4DA
-	 L9tFvXIICFIzazBBMNk7qPpyxEnPLXXdQcXxK+QJUkGAj7SbvZt2v4w79FLil/Uz3zsBU
-	 5/VbMjM553yLxNQz5WQVob0FVVaxgmhRBsCOeV95+s1JQ6e7eqI4pyte1F/MhXMBNBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795967575;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Of3azz+qgEKAHeyU5tOXSiiy/wXkZ0iUqzSQVGBjl4Y=;
+	b=3rsqneQuLO//iQDGycFYIA1h9ZkV6vF6H7cn/qAM85tDGJsHUdi0WBwKhXTUmSetlzz6
+	 e7UsGkYLeQ70PcO1/4HrYXgJLdpiPXLPIR5QfEDMhMc7iO3T9FUOG8JnO9N74cVctN2yT
+	 JLejliE6ONA2uv/h1quacen6GzAyPhWjVv6pmB4HEJp9GjnlQ36NmV5OwKRJYAC7wDifm
+	 sufYbZMMfBF+FH/f3PE46r2zdHFEC3X1bpRtVm1cqyCpCA1fiAfDrhxTuZrk48tTebWpy
+	 TCxZlcNtgknI2tF8BIACFhe3Lvt3DUu3sAn8pl+QOWv1DwkyPb/eD9N1yNlkHzEbXKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhkFYQb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CXSmsbTj;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E547D606A31C;
-	Sun, 29 Nov 2026 14:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F9C606A329
+	for <target-devel@vger.kernel.org>; Sun, 29 Nov 2026 15:52:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F9C606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxhkFYQb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D55D1F000C1;
-	Sun, 29 Nov 2026 14:08:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795961323;
-	bh=oVEAsbzQpFKmXcg5elrl9zV5fWgq/ymnBBpGPxJx5yI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TxhkFYQbslqsgesI4BiVi4uj6B2kqUBpd8wpFDev7lu2eMDcWb9+JbLOBCdDPBR2I
-	 GMmSMBKq54+K42x9GD4VXvDnYhJTB0VPceoRkgxcgDssuT2vm6nZtP11Tlya8ljsjZ
-	 dsgxObeF+83IGCBtCt7MrPN9VXm/L0bLJhjdDU7t5uaIjUvXI7bvVyhMaK5OJXZPQl
-	 fCIDtaTs0GVYvIeiGKK4J+6DMGglmMGwKRnHO12fvxGj6itaBn2DrrYt7KCWSo7yOm
-	 95OC+faeUQL8YccIFooOVjVkxUjJ0mg/1BKYGeGVT4/4Gf52nVDCM7noUFfMm6W/zr
-	 lu72bnfKL1Gew==
-Message-ID: <sashiko-outbox-239686@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: target: iscsi: Free dropped Text commands on
- DataDigest errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261129135303.80812-1-bugs@stellman-greene.com>
-References: <20261129135303.80812-1-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 14:08:43 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CXSmsbTj
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94961d90b79so979429885a.3
+        for <target-devel@vger.kernel.org>; Sun, 29 Nov 2026 07:52:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1795967574; x=1796572374; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Of3azz+qgEKAHeyU5tOXSiiy/wXkZ0iUqzSQVGBjl4Y=;
+        b=CXSmsbTjkaEKVcgLW/3+AOmFlR/35YrwvUPSMcQSGOgg5hfSHF+PiyzJWKg9sNiBdP
+         7LgSfFAJmR8fAysO3jM/cWcF3T/TNNjOwfIbx/cI4XtkgMBBerzkZQkqyy8lHpjyz93X
+         6geZ0+lgkNKQe4DPAHR3Kf8JmpsLKDE0hO3QbbvYOuR4lzTDyHzb1yUVvE5DLWaO3E+r
+         72n3QMjnj8OpRCOVPvlFQnEe31GD9pvwUVLc5NFlHco9DI2lxm2706k6PB/kdURjVYuf
+         6053vStt3g6NGHHNiikqRnUbP863K1pPHsSkWDy12lkleYpgQSxTqk0/O0INS7dGaxKB
+         uBhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795967574; x=1796572374;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Of3azz+qgEKAHeyU5tOXSiiy/wXkZ0iUqzSQVGBjl4Y=;
+        b=iqJ2RoM0EiLv+c0SGPKQ2O6y5zYLjmerXJkkffxkSJGcQhAzI6G/HVbdsozt3ySFdx
+         q7oYUVNuZQkDitN4vgwlhz20rn7vzqZAZES4IbKlQoI6zMNrY6FwztErFn+8fbuTDehN
+         bpwm3cpFwlHTXn3QsEdXJABl6LcNXCI11U6lDEcE/Qchtrx/f1Rj5xYGBnQ3LewgAIbE
+         shsHgVWe/0KfvLVYCnNj7kyM+a2t1lZocXWXiZAkiwEYUlfukJPIMmDPAVlVuLUNcv0g
+         Weo8YBK6q4aCMsIlfbtLEoO7v9uxYDz/LCVQPxK2ZrSwID9MIIIPeiqlG4i+ir4sSgGX
+         fSFg==
+X-Forwarded-Encrypted: i=1; AL+hErHDWxdyg4gVmjuZJICl+dIgV/9wY9kD3jXOzWj2OSW4wSVPjlL9HA0WmferDY2zmyWUpzyLqBxh2J0uAa4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Rt7s4ycdY5On25wLqWD5VQDBJAm4WwRjUDKdkKCdbMVbiuYRU
+	EYyRRkcCyoc5kwbj3Jl8bPdJvbJKj1JsXmxOQL6qbV1guACXCU+RTImWEWCOjm8f7xE=
+X-Gm-Gg: AZFdTZeKU+AKm2J+GBDPDEiMtRrPNopqUIkPWmtbkpL/fx7cIt8X/ohK2mMTCriZj9w
+	gv/yO1bfXGpJ/Y7g2lZu4oPRixJoR6F8zbbf2zFTqUQPusPYQ/oM0uK6D3ZkSKRD+g0v3JDeriB
+	hv0NUeYc6K2cNCl2aRTYYdtYuza0cnZvqkWtMBX0o3V8FwF5AwIF29XSm+Im7YO5VYtniW0aHCU
+	GH4g1Jt72sEjFqKj0DpOF532ToKilacCO1zzqPeldw4TNhYln40XOVZF9liAkxuMegAt6V5EuMP
+	sjuGmS79hQf0aBvz1j4zeNp7ngi8wa8kB1Ivehk/ilQoEnSiJ1xsgyOcrDasvlutZdWnRw2r7T2
+	pYafye4vcBUqebKXemRgOs+qRABWgKXjrEQIWk0CQGGiCB57hqQArlKLU1n+nR3FvCVqr0zrLON
+	PvL+RUwSKsMfy4+wqonoRyCfWWaQ8zRQPHUOvDlo1wqrNtDdpSQBdHhn4CQhAHmA9dH/mxsrNSa
+	Fxt+ufVZyNFMVnHMpIB8jV/NpKwvSzERvbbAXI452nv6XAEDwW2ZO5ODCikY7HrMqGWt9NQL20m
+	9dElqK5S9QFsBIfz86uFHOkbyLubf5CO8vKK+EEipgHpMqwoOxJ9sxjdSWLaA9eK9oUN07kR0op
+	8aw==
+X-Received: by 2002:a05:620a:6013:b0:93e:c12c:f137 with SMTP id af79cd13be357-949bab410ccmr5326617085a.82.1795967573953;
+        Sun, 29 Nov 2026 07:52:53 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:3c29:a645:a023:b4a7])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb34a8d3sm2330569585a.10.2026.11.29.07.52.53
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 07:52:53 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>,
+	target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH v3 scsi-fixes 1/2] scsi: target: iscsi: Reserve tags on standalone Rejects
+Date: Sun, 29 Nov 2026 10:52:51 -0500
+Message-ID: <20261129155252.2217-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129001755.78909-1-bugs@stellman-greene.com>
+References: <20261129001755.78909-1-bugs@stellman-greene.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -59,105 +98,81 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] scsi: target: iscsi: inaccurate Fixes trailer for
-  iscsit_handle_text_cmd()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] scsi: target: iscsi: TCP stream desynchronization in
-  non-SCSI handlers [1]
---
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-commit 3e3312bd41bf89c36eb174a1346bc67aacc6f605
-Author: Andrew Stellman <astellman@stellman-greene.com>
+iscsit_add_reject() allocates a zeroed command, so the Reject's ITT and
+TTT are both 0, and the command stays on conn_cmd_list until the
+initiator acknowledges its StatSN. When a Data-Out's DataSegmentLength
+is greater than MaxXmitDataSegmentLength, iscsit_check_dataout_hdr()
+queues such a Reject and iscsit_handle_data_out() returns 0, so the
+connection stays up. A following Data-Out with ITT 0 then matches the
+Reject and is dumped as a Data-Out for a non-WRITE command. A following
+NOP-Out with ITT 0xffffffff and TTT 0 matches it in
+iscsit_find_cmd_from_ttt(), and iscsit_process_nop_out() queues it as
+ISTATE_REMOVE. The TX thread services the immediate queue first and
+frees the Reject header before sending it:
 
-> scsi: target: iscsi: Free dropped Text commands on DataDigest errors
->
-> At ErrorRecoveryLevel 1 and above, iscsit_handle_text_cmd() and
-> cxgbit_handle_text_cmd() silently drop a Text Request whose DataDigest
-> doesn't match. When the request starts a new exchange (TTT 0xffffffff),
-> the receive path has already allocated a command and a session tag for
-> it, but the drop path returns without linking the command to the
-> connection or freeing it, so each such request leaks the command and
-> its tag.
->
-> Free the command on both drop paths when TTT is 0xffffffff, as the
-> NOP-Out DataDigest error path already does. A Text Request that
-> continues an existing exchange uses a command that is already on the
-> connection list, so it's left alone. The PDU is still dropped silently.
->
-> Tested over TCP on mainline in an arm64 QEMU guest with KASAN, ERL 1
-> and DataDigest=3DCRC32C. Before the fix, after 140 Text Requests with a
-> bad DataDigest the target logged 136 digest errors and a following
-> NOP-Out got no NOP-In within 3 seconds; with the fix it got a NOP-In.
-> The cxgbit change was compiled but not run.
->
-> The issue was found by Claude Opus 5.5 running Quality Playbook, an
-> LLM-driven code review tool:
-> https://github.com/andrewstellman/quality-playbook
-> The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
-> Claude Opus 5.5, and both were reviewed by me.
->
-> Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v=
-4.1")
-> Fixes: 9730ffcb8957 ("cxgbit: add files for cxgbit.ko")
-> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+  BUG: KASAN: slab-use-after-free in _copy_from_iter+0x770/0x10d0
+  Read of size 48 at addr ffff0000e8094780 by task iscsi_ttx/381
+   iscsit_xmit_pdu+0x62c/0xbb8
+   iscsit_response_queue+0xa84/0x1340
+  Allocated by task 382:
+   kmemdup_noprof+0x34/0x60
+   iscsit_add_reject+0x94/0x210
+   iscsit_check_dataout_hdr+0x294/0x350
+  Freed by task 381:
+   iscsit_release_cmd+0xbc/0x2c8
+   iscsit_free_cmd+0x100/0x14c
+   iscsit_immediate_queue+0x104/0x8ac
 
-[Severity: Low]
-In commit e48354ce078c ("iscsi-target: Add iSCSI fabric support for target
-v4.1"), iscsit_handle_text_cmd() validated the DataDigest before calling
-iscsit_allocate_cmd(), so the ERL >=3D 1 DataCRC drop path did not leak a
-command.  The leak in iscsit_handle_text_cmd() was introduced when commit
-64534aa79496 ("iscsi-target: Refactor ISCSI_OP_TEXT RX handling") hoisted
-iscsit_allocate_cmd() into iscsi_target_rx_opcode().  Should the first
-Fixes: tag be:
+Set the Reject's ITT to RESERVED_ITT and its TTT to 0xffffffff, as
+iscsit_add_nopin() does for a NOP-In that wants no response. This
+changes existing behaviour for every iscsit_add_reject() caller: while
+the Reject is queued, a Data-Out with ITT 0 is dumped as an unknown ITT
+and a NOP-Out with TTT 0 is an unknown TTT.
 
-  Fixes: 64534aa79496 ("iscsi-target: Refactor ISCSI_OP_TEXT RX handling")
+Tested on arm64 QEMU with KASAN, iSCSI over TCP on loopback, ERL=1,
+DataDigest=CRC32C and InitialR2T=No, with a test-only 100 ms delay in
+the TX thread before it services its queues. The initiator sent a
+Data-Out with DataSegmentLength 16777215 and no payload, a Data-Out
+with ITT 0 and a NOP-Out with ITT 0xffffffff and TTT 0. Without this
+patch KASAN reported the above. With it the target logged both tags as
+unknown and closed the connection, with no KASAN, refcount or WARNING
+report. A valid WRITE completed in both cases.
 
-[ ... ]
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+Claude Opus 5.5, and both were reviewed by me.
 
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..9810e3dfcc1ce 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -2300,6 +2300,8 @@ iscsit_handle_text_cmd(struct iscsit_conn *conn, st=
-ruct iscsit_cmd *cmd,
->  					" DataCRC error.\n", hdr->cmdsn);
->  					kfree(text_in);
->  					cmd->text_in_ptr =3D NULL;
-> +					if (hdr->ttt =3D=3D cpu_to_be32(0xFFFFFFFF))
-> +						iscsit_free_cmd(cmd, false);
->  					return 0;
->  				}
->  			} else {
+Fixes: 561bf1589237 ("iscsi-target: Fix iscsit_sequence_cmd reject handling for iser")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v3: New patch. Mainline already reaches the zero tags through the
+oversized Data-Out Reject, so the tag fix is its own patch, ahead of
+the v2 change (2/2).
+v2: https://lore.kernel.org/target-devel/20261129001755.78909-1-bugs@stellman-greene.com/
 
-[Severity: Critical]
-This problem wasn't introduced by this patch, but can an early failure in
-iscsit_setup_text_cmd() desynchronize the TCP stream [1]?
+A reproducer is available on request.
 
-drivers/target/iscsi/iscsi_target.c:iscsit_handle_text_cmd() {
-	...
-	rc =3D iscsit_setup_text_cmd(conn, cmd, hdr);
-	if (rc < 0)
-		return 0;
+ drivers/target/iscsi/iscsi_target.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-	rx_size =3D payload_length;
-	if (payload_length) {
-	...
-}
-
-When iscsit_setup_text_cmd() fails on a Text Request carrying a non-zero
-payload_length (and similarly in iscsit_handle_nop_out() when
-iscsit_setup_nop_out() fails), the handler returns 0 without reading
-payload_length bytes from the socket.  The RX thread then parses the
-unread payload as the next iSCSI Basic Header Segment, allowing crafted
-payload bytes to inject arbitrary PDUs or crash the target.
-
-[1] https://sashiko.dev/#/bug/linux-bc9d46c7-9320-42b5-85cc-7b0a1cddfeb4
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129135303.8081=
-2-1-bugs@stellman-greene.com?part=3D1
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 2b4956f46c132..359c66d1051ab 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -797,6 +797,8 @@ int iscsit_add_reject(
+ 
+ 	cmd->iscsi_opcode = ISCSI_OP_REJECT;
+ 	cmd->reject_reason = reason;
++	cmd->init_task_tag = RESERVED_ITT;
++	cmd->targ_xfer_tag = 0xFFFFFFFF;
+ 
+ 	cmd->buf_ptr = kmemdup(buf, ISCSI_HDR_LEN, GFP_KERNEL);
+ 	if (!cmd->buf_ptr) {
