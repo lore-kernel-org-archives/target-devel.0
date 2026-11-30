@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035774;
-	b=tjjKOPvUs++/+QlN29Fosgv4xHD6LTBLLDMcNERPs0WvuTUJuLyQUFiJbGymupcp2SI1
-	 yl86hRDhULcZhvQuwyPooqCfw1NfSzznqMJcJtxUf8AkJN8vWQgEZm+EC+vLD+1780+Xg
-	 J2yZvg1skJBy/5RboLfrpaLTmDMtle3CNzcAn55seL5G5XmozGxRGGNbLSRsowvP9wgNj
-	 o3N48S2afArDK8i+XOcRpCumN3v9iumMyo/tqfDcksVTUe2Azg7pauNJsj/JaLsUL0Hvr
-	 bkJYq6pH81x1Hlbw57uHkSJkckVMMO7lg7HD8AjTxUn445iH61sF+mX//fuU/Q7oiqA==
+	t=1796046200;
+	b=mlePhbr2Op2NyK4FlUClsjkXqPxWqbBwy3vuqElsH6seUlNRnD8/heE9BdBy9hyWQ6MD
+	 m5Hgq0SJgpu/uKeqTZ+vaRx5Wt7ta7XPZrjunsW12G96qYZQwBv/NiaciYGjVqUC5ZfeG
+	 lDaoJiQNHjS6xecApfoeggCI4Ro/wJaHUIU+3dBWcaLBuy5Kq5IVt3O1VwwYPG4lVPKUC
+	 cnlvelHhBhxmoh+y/loxliZLF3cMzcXwtaSjV6CmJK6V1mjPRhNB65DMtgjxNJgJciIXl
+	 SB5MIehhiJthC1TVj3wzfeL3UmyCjaLYC4/B3pZMeKej3b8FmwhuOgnUtfhntV+t6BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035774;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=4jO6qsrTSlPdNwzvyDmNKgvkEFJL0N5H4heWTUQvoa0=;
-	b=UUfuybk/bca1yDnvxJNuqmWiBYfstFxrZf5owSriibK0JsJTODcFz2jhCYzYtVKmA9fH
-	 usTVR0QjBusrDx5JsCfCSuhm9L3LgRznFrjhtN7rUHLZGibUOXSjiERM6cKpebrbc2e4A
-	 RDXi3UIC9eUIEcmUjkQWLvnm/MsbTMSfloRGrMzMxuNI7bZziU5JgvTv22FjHKhbJF6mz
-	 NuatBShvF9/ol1KWF6593pIJVlTE9JtWH1qvauhGMrGAkp5+6+7bzKhhkCw8UVO8sBlno
-	 BmdYAEblsbrR6lkxIPt35VuhVIM/J0h6QxXutVwiwZvQHN+HqYsfOg/grCCuFcapb3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046200;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=X7InjeMP6Z6ilDi2UZkEnpbOhN5L5NhM9YXUwldTwwA=;
+	b=ur6I5lDP1DBH97ekKXyWmUXk7xZzvzzVZ7Q65US2zIwGUnK88dgs43BxuqErjUkz4LSH
+	 TTezAjb3DZIj9Az1uZMBF/9TwZOWxdGgtt8HmAiaIbmZWzTYLsLh5xh9KWpGvgFOTWHyT
+	 Q+V3/Fi9tOb0ot7mH/4lg3AG2tW7ETRD03er9ClerVi7DlfHQz3AbQAD0y/p1dRrk76WX
+	 RsXSrT9WyNVLHGJIYkOSRwLyO7rA2ju84ElKLxF3NBXbwyja/CtgdbP4s/bUpwtSqFNpT
+	 /owRydt2DeoOwf/7gHK3SbQxmwRiMwV4JMtFoPPQD2I52yREjshPYm0fUzZDGBATilA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ktm1+VVW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XR+vMHQ0;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C658C606A31C;
-	Mon, 30 Nov 2026 10:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CC9606A325;
+	Mon, 30 Nov 2026 13:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CC9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ktm1+VVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3163E1F0089A;
-	Mon, 30 Nov 2026 10:49:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035774;
-	bh=4jO6qsrTSlPdNwzvyDmNKgvkEFJL0N5H4heWTUQvoa0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ktm1+VVWXOZFvIEwTZy4VQGuJYMgFhSwe3IO1KZWzVdAkRSK74hSVXdbbIe19jbzg
-	 zrDc8MnfEFKw1B0CYVHamBEzCgVzc0eyPOSkMXoi1SWyUZp+qC3yMqidQuHbq/8a7i
-	 HxUU8E3CT+rWtUfErWphrMylF8ZmZHvtG1+MiySDcMTCW+Me7uesL5PxTUoLMC3oyO
-	 1qALTmK3TESh7ntYxYFQpSeoE57WkonQX/wO1TdRZX19FcpuXXl+9TApRbsb86cBBw
-	 Kbqro2ymSrlKBQpSuV7yFKUS59D8CYPYT+sickcejmJvfmm3sLcp/Ufw8E5envYcPr
-	 lD6zJy9WdaFjA==
-Message-ID: <sashiko-outbox-240886@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] scsi: target: iscsi: hold cmd_lock and istate_lock
- across status SNACK recovery
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261130103511.1384218-1-zihengw03@163.com>
-References: <20261130103511.1384218-1-zihengw03@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 10:49:33 +0000
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XR+vMHQ0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X7
+	InjeMP6Z6ilDi2UZkEnpbOhN5L5NhM9YXUwldTwwA=; b=XR+vMHQ0DvgAED+Lw9
+	4hUHVXNObkhgTerzpyRWpmTLb8h+45nW5XHMnWlw4OloG0Gz+KW6Wm/c3g14It6W
+	WinzZ54Aftunfc6IFO/xn4IRc+24Nmw4BxgJK2o07YfjKehVgBT8lVxVG8FYdJ4G
+	fXz91J/0f4NlAFO90iaXvvJYk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXI3dnfQ1rJM9+IA--.57432S2;
+	Mon, 30 Nov 2026 21:43:04 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: "Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] scsi: target: iscsi: hold cmd_lock and require ISTATE_SENT_STATUS in status SNACK
+Date: Mon, 30 Nov 2026 21:43:03 +0800
+Message-ID: <20261130134303.1412211-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -59,101 +60,115 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgAXI3dnfQ1rJM9+IA--.57432S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8Aw1ktF4fAw45GFW5trb_yoWrXF4xp3
+	WDGasxur1DWr1q9wnrZF1jvr1Ygr1Ygr9I9343XF1rXF15A39I9F4kJ343XFZFyFZFgryY
+	gayqq3ZxAayYk37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg-B_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7giX52sNfWjNugAA3S
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Critical] scsi: target: iscsi: incomplete i_state check in
-  iscsit_handle_status_snack()
---
+In iscsit_handle_status_snack(), conn->cmd_lock is released after finding
+cmd and before acquiring cmd->istate_lock, and cmd->istate_lock is
+released before setting cmd->i_state = ISTATE_SEND_STATUS_RECOVERY and
+queueing cmd onto conn->response_queue_list. Concurrently, the TX thread
+handling ISTATE_REMOVE or iscsit_aborted_task() can take conn->cmd_lock,
+unlink cmd from conn->conn_cmd_list, and free it.
 
-commit a8d8126cd528b9066379675b5773847632704322
-Author: Ziheng Wei <zihengw03@163.com>
+In addition, only checking cmd->i_state == ISTATE_SEND_DATAIN allows
+duplicate Status SNACKs for the same StatSN (when cmd->i_state is already
+ISTATE_SEND_STATUS_RECOVERY) to queue cmd onto conn->response_queue_list
+multiple times. When the TX thread completes the first entry and resets
+cmd->i_state to ISTATE_SENT_STATUS, a subsequent ExpStatSN ack calls
+iscsit_free_cmd(cmd, false) while the duplicate queue entry is still
+pending, causing a use-after-free.
 
-scsi: target: iscsi: hold cmd_lock and istate_lock across status SNACK reco=
-very
+Keep conn->cmd_lock held through cmd->istate_lock and
+iscsit_add_cmd_to_response_queue(), require cmd->i_state ==
+ISTATE_SENT_STATUS before transitioning to ISTATE_SEND_STATUS_RECOVERY
+under cmd->istate_lock, and pass ISTATE_SEND_STATUS_RECOVERY explicitly.
+If iscsit_add_cmd_to_response_queue() fails (e.g. -ENOMEM), restore
+cmd->i_state to ISTATE_SENT_STATUS under cmd->istate_lock and return the
+error so the command is not stranded in ISTATE_SEND_STATUS_RECOVERY.
 
-This commit holds conn->cmd_lock across cmd->istate_lock and response
-queue insertion in iscsit_handle_status_snack(), and rejects commands in
-ISTATE_REMOVE to avoid racing with iscsit_ack_from_expstatsn().
+Found by LLM-assisted static analysis and compile-tested on x86_64.
 
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index d8ca06e697d63..22638e0919af3 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -497,9 +497,9 @@ int iscsit_handle_status_snack(
->  				break;
->  			}
->  		}
-> -		spin_unlock_bh(&conn->cmd_lock);
-> =20
->  		if (!found_cmd) {
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			pr_err("Unable to find StatSN: 0x%08x for"
->  				" a Status SNACK, assuming this was a"
->  				" protactic SNACK for an untransmitted"
-> @@ -508,9 +508,11 @@ int iscsit_handle_status_snack(
->  			continue;
->  		}
-> =20
-> -		spin_lock_bh(&cmd->istate_lock);
-> -		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN) {
-> -			spin_unlock_bh(&cmd->istate_lock);
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN ||
-> +		    cmd->i_state =3D=3D ISTATE_REMOVE) {
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			pr_err("Ignoring Status SNACK for BegRun:"
->  				" 0x%08x, RunLength: 0x%08x, assuming this was"
->  				" a protactic SNACK for an untransmitted"
-> @@ -518,10 +520,12 @@ int iscsit_handle_status_snack(
->  			begrun++;
->  			continue;
->  		}
-> -		spin_unlock_bh(&cmd->istate_lock);
-> -
->  		cmd->i_state =3D ISTATE_SEND_STATUS_RECOVERY;
-> -		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
-> +		spin_unlock(&cmd->istate_lock);
-> +
-> +		iscsit_add_cmd_to_response_queue(cmd, conn,
-> +						 ISTATE_SEND_STATUS_RECOVERY);
-> +		spin_unlock_bh(&conn->cmd_lock);
->  		begrun++;
->  	}
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v1 -> v2:
+- Require cmd->i_state == ISTATE_SENT_STATUS instead of only rejecting
+  ISTATE_SEND_DATAIN and ISTATE_REMOVE so duplicate Status SNACKs cannot
+  queue the same command onto conn->response_queue_list twice and trigger
+  a UAF (thanks to Sashiko AI review).
+- Check the return value of iscsit_add_cmd_to_response_queue() and restore
+  cmd->i_state to ISTATE_SENT_STATUS on allocation failure before returning
+  the error.
+- Add Cc: stable@vger.kernel.org.
 
-[Severity: Critical]
-Should this check reject any state where cmd->i_state !=3D ISTATE_SENT_STAT=
-US
-instead of only ISTATE_SEND_DATAIN and ISTATE_REMOVE?
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
+--- a/drivers/target/iscsi/iscsi_target_erl1.c
++++ b/drivers/target/iscsi/iscsi_target_erl1.c
+@@ -473,7 +473,7 @@
+ {
+ 	struct iscsit_cmd *cmd = NULL;
+ 	u32 last_statsn;
+-	int found_cmd;
++	int found_cmd, ret;
+ 
+ 	if (!begrun) {
+ 		begrun = conn->exp_statsn;
+@@ -497,9 +497,9 @@
+ 				break;
+ 			}
+ 		}
+-		spin_unlock_bh(&conn->cmd_lock);
+ 
+ 		if (!found_cmd) {
++			spin_unlock_bh(&conn->cmd_lock);
+ 			pr_err("Unable to find StatSN: 0x%08x for"
+ 				" a Status SNACK, assuming this was a"
+ 				" protactic SNACK for an untransmitted"
+@@ -508,9 +508,10 @@
+ 			continue;
+ 		}
+ 
+-		spin_lock_bh(&cmd->istate_lock);
+-		if (cmd->i_state == ISTATE_SEND_DATAIN) {
+-			spin_unlock_bh(&cmd->istate_lock);
++		spin_lock(&cmd->istate_lock);
++		if (cmd->i_state != ISTATE_SENT_STATUS) {
++			spin_unlock(&cmd->istate_lock);
++			spin_unlock_bh(&conn->cmd_lock);
+ 			pr_err("Ignoring Status SNACK for BegRun:"
+ 				" 0x%08x, RunLength: 0x%08x, assuming this was"
+ 				" a protactic SNACK for an untransmitted"
+@@ -518,10 +519,20 @@
+ 			begrun++;
+ 			continue;
+ 		}
+-		spin_unlock_bh(&cmd->istate_lock);
+-
+ 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
+-		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
++		spin_unlock(&cmd->istate_lock);
++
++		ret = iscsit_add_cmd_to_response_queue(cmd, conn,
++						       ISTATE_SEND_STATUS_RECOVERY);
++		if (ret < 0) {
++			spin_lock(&cmd->istate_lock);
++			if (cmd->i_state == ISTATE_SEND_STATUS_RECOVERY)
++				cmd->i_state = ISTATE_SENT_STATUS;
++			spin_unlock(&cmd->istate_lock);
++			spin_unlock_bh(&conn->cmd_lock);
++			return ret;
++		}
++		spin_unlock_bh(&conn->cmd_lock);
+ 		begrun++;
+ 	}
+ 
 
-Because ISTATE_SEND_STATUS_RECOVERY is not rejected, a second Status SNACK
-for the same StatSN before the TX thread drains the first entry queues cmd
-onto conn->response_queue_list a second time:
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
-RX thread                              TX thread
-iscsit_handle_status_snack()
-  cmd->i_state =3D ISTATE_SEND_STATUS_RECOVERY
-  iscsit_add_cmd_to_response_queue(cmd, ...)  [qr1]
-iscsit_handle_status_snack()
-  /* i_state is ISTATE_SEND_STATUS_RECOVERY */
-  iscsit_add_cmd_to_response_queue(cmd, ...)  [qr2]
-                                       iscsit_response_queue() [qr1]
-                                         cmd->i_state =3D ISTATE_SENT_STATUS
-iscsit_ack_from_expstatsn()
-  /* sees ISTATE_SENT_STATUS */
-  iscsit_free_cmd(cmd, false)
-                                       iscsit_response_queue() [qr2]
-                                         <-- use-after-free of cmd
-
-When the TX thread completes qr1, iscsit_response_queue() resets
-cmd->i_state to ISTATE_SENT_STATUS while qr2 is still queued.  A subsequent
-PDU advancing ExpStatSN then causes iscsit_ack_from_expstatsn() to call
-iscsit_free_cmd(cmd, false), which skips
-iscsit_remove_cmd_from_response_queue() and frees cmd while qr2 remains on
-conn->response_queue_list.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130103511.1384=
-218-1-zihengw03@163.com?part=3D1
