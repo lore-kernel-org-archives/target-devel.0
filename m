@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046200;
-	b=mlePhbr2Op2NyK4FlUClsjkXqPxWqbBwy3vuqElsH6seUlNRnD8/heE9BdBy9hyWQ6MD
-	 m5Hgq0SJgpu/uKeqTZ+vaRx5Wt7ta7XPZrjunsW12G96qYZQwBv/NiaciYGjVqUC5ZfeG
-	 lDaoJiQNHjS6xecApfoeggCI4Ro/wJaHUIU+3dBWcaLBuy5Kq5IVt3O1VwwYPG4lVPKUC
-	 cnlvelHhBhxmoh+y/loxliZLF3cMzcXwtaSjV6CmJK6V1mjPRhNB65DMtgjxNJgJciIXl
-	 SB5MIehhiJthC1TVj3wzfeL3UmyCjaLYC4/B3pZMeKej3b8FmwhuOgnUtfhntV+t6BQ==
+	t=1796105197;
+	b=zjr26w9ZzG//zE+gbMGhICPakXxnbkt9wa47jIj1Jb6X8E1vpPEdr26do3CzugC0cuoN
+	 aXlKTGaVVB1IaFm+GkP57cUdBdWipwOedcXpKi6WefqPibntQUDA+0UnfpLVO1vGZ+Yzq
+	 IzNc/aDwEdB4Z+CKAdf4D0Kyqeo0ik1BjoLbwRZYzUkZBG/eEFvihZ1g6bNOs19nkzDTh
+	 c82hsQHLZc7uVvI1sQGAqcEgrgOGMivOgp1g0gaaaUkoG9KKaZNwYIefilIKwn8DKVZ0N
+	 rGgEECPMROAAIpGPH9MiCViNxWpr/7C58KKlnd3nwpgLA2+gUnUjE1NK9JrHRzuuzgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046200;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=X7InjeMP6Z6ilDi2UZkEnpbOhN5L5NhM9YXUwldTwwA=;
-	b=ur6I5lDP1DBH97ekKXyWmUXk7xZzvzzVZ7Q65US2zIwGUnK88dgs43BxuqErjUkz4LSH
-	 TTezAjb3DZIj9Az1uZMBF/9TwZOWxdGgtt8HmAiaIbmZWzTYLsLh5xh9KWpGvgFOTWHyT
-	 Q+V3/Fi9tOb0ot7mH/4lg3AG2tW7ETRD03er9ClerVi7DlfHQz3AbQAD0y/p1dRrk76WX
-	 RsXSrT9WyNVLHGJIYkOSRwLyO7rA2ju84ElKLxF3NBXbwyja/CtgdbP4s/bUpwtSqFNpT
-	 /owRydt2DeoOwf/7gHK3SbQxmwRiMwV4JMtFoPPQD2I52yREjshPYm0fUzZDGBATilA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105197;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=y0YMo3n5Fy7s/drbW9GbvNEF+91Mj8D1r6jLVBzDYeQ=;
+	b=NEjJOYDR7n1zgB41v2/FlnTFODCx2Ai8tjDhhNmOYfaqIVv3+g1Cu3j5u0yMHlMF5aON
+	 Kd8I3lxJYZ+JZSjWU0VgQVgzw1fXfka74WYYyBLZS5vvliTWIoeINBhkTVV/GZzXhPeOz
+	 szBmsxuChpagN9fvdpVFmM6HN7VMJQgc8Tkjyx2P2mW2DbwUKatuEsxExT1L/FHwflkwE
+	 Yx2mYgdi0EiYuJb2x+dHZngqEsLzBsoYAnRyxhHGxET4/kAiJmONL7fdZlXw/Z0X1Bp3R
+	 atJFFduBD4HpSnEgInlDtDTYWl3xJu/LWqFWeWbQsphl4T0zxzO/hZYShjohZg1jUwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XR+vMHQ0;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwOyKFya;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CC9606A325;
-	Mon, 30 Nov 2026 13:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CC9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A0B606A327
+	for <target-devel@vger.kernel.org>; Tue,  1 Dec 2026 06:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A0B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XR+vMHQ0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X7
-	InjeMP6Z6ilDi2UZkEnpbOhN5L5NhM9YXUwldTwwA=; b=XR+vMHQ0DvgAED+Lw9
-	4hUHVXNObkhgTerzpyRWpmTLb8h+45nW5XHMnWlw4OloG0Gz+KW6Wm/c3g14It6W
-	WinzZ54Aftunfc6IFO/xn4IRc+24Nmw4BxgJK2o07YfjKehVgBT8lVxVG8FYdJ4G
-	fXz91J/0f4NlAFO90iaXvvJYk=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXI3dnfQ1rJM9+IA--.57432S2;
-	Mon, 30 Nov 2026 21:43:04 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwOyKFya
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so2315359a91.1
+        for <target-devel@vger.kernel.org>; Mon, 30 Nov 2026 22:06:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796105196; x=1796709996; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y0YMo3n5Fy7s/drbW9GbvNEF+91Mj8D1r6jLVBzDYeQ=;
+        b=UwOyKFyacpAd3qncBb3CQifKhZDNWuHW3x34nHVEpKEOZ6J0Ah4zmQUwjxSjBipfIf
+         ysqHnONc/Xzqi9FDQJ8/Ln1pqYtFSxymWRxAxj2q5Hb5L9mmKm9/SMURckPtZoRk/NMR
+         Gtoq3YYCqSnTW1qktzSqo7p7KGvwAsYQOw9djXbGhiJn2Rf+TlCFysFcw+PWe9h2RJy/
+         Vmt9CmEtW0LIhcZBeZkWhqCLVF+jxqb993qWrtIdbDtcWnImt1EC1yMVE4Xlr7BWZoCp
+         D+YeC4CDn2/V8rcz38jkC5jAjyNYd8MsgRJIMBPxOTgKeZJVvwggXD2n3Hzlcvc5/v8l
+         dURg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796105196; x=1796709996;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y0YMo3n5Fy7s/drbW9GbvNEF+91Mj8D1r6jLVBzDYeQ=;
+        b=j7MgaM2LHOhCbfYImcM/IjgQHFP3Oi7oyjirrUgWdca+R49etlwtLACCVddWmXSzbO
+         QUQjouDwJhi+n2lBkqPUhQ18zn2Br84CU2V6VWWIrEqsA+F/Kl/dGIxw+XeJ2xcuKaXx
+         XsZu43DgTNTPsiilW9cuSn0fcjQepsx76e1RQHN1MSlDnVGn6jcq6qVmVgxWSmybuDQF
+         nkpy1trkdYd/CE4PWT/8ejMtDVf+1z7R4jaSSb/tJ+XGEVwKoWENNEKD1mi8EKJRa9Uj
+         zv+tsKHHE4bwi6NeWBOlUxpNeFF4vfP/1eZuw5OWZDT+GGxOEHjL+gHfGUhz4SN8q0Oi
+         Uuvw==
+X-Gm-Message-State: APuU4Z/9KvUwRw30q+gAYFiRVfHk4lOjdQ2jCQ4+2mjaB6oFmnhu3C1h
+	+/8ew1WpQrFQeB0S43PTZR+B02xqgOnpnMjqLNusKC85FVhtd5zjShKq0lH+spMW
+X-Gm-Gg: AZFdTZfyysojW6z0o4P1jc3oexkmBwGPC8SCe8PRLboWrojNQ6km5uZN696BtgxZG4H
+	XlAIEUbRwGm+z5iJcAveJVZdLau2gpC43VMMa9yp55ZeZmEe6jT/+tIAty1YhiUM4l9P6+RHkjy
+	CPDOdRlMNhZtrCVsUc94el+67k3PJ5xLUHj0QRxPGpBKYFn20QdX/HgHZ0q6jctG6xXI1YlncZY
+	gcjQEdWKwyMtE5FvqgHlL4dPeUg/VNJfNh1nfz/vGt6uBiI+fj8ZEDDISpEEuZeANhhpfPREefp
+	4Vtb1Nbru1OVnaax6dxWM4HUy3oPasq7+KMTr//m9/8txGEwbGrSHtQgO80vQfznhEgsd116nwT
+	IFAV7miAOHltsaWIkWd82l189b3oDySHmuVe28Kb+yngUlpbtT6nfgHVtXkvI43jAExNLJqMK02
+	4WjivvPp6QLhoDhnSKn9MNQOODPvmy2UdaYhhHvInBDS/JEXmGlEJJxrkuHtRxVZBARozZd3JJi
+	XGoXuwBlkqjDZxptpQ42tyKrUCYza2BlZQIoAUHewUan6/34OoPuOdZDM3nZvtefQY2xbKgmxeR
+	G2oXmG4KILCaYtHqoeoTCdkNWQnbydxkIo8L5cxcrO02s4knTIm/WQ48pvAdGdr6AyRW0/CL21G
+	mkh74iD4=
+X-Received: by 2002:a17:90b:258e:b0:3b4:fd89:5f99 with SMTP id 98e67ed59e1d1-3b4fd896a22mr20992299a91.17.1796105195766;
+        Mon, 30 Nov 2026 22:06:35 -0800 (PST)
+Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm24460178a91.11.2026.11.30.22.06.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 22:06:35 -0800 (PST)
+From: Lin Tzu Yang <rongh7426@gmail.com>
 To: "Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
+Cc: target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] scsi: target: iscsi: hold cmd_lock and require ISTATE_SENT_STATUS in status SNACK
-Date: Mon, 30 Nov 2026 21:43:03 +0800
-Message-ID: <20261130134303.1412211-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH] scsi: target: fix one-byte overflow in dbroot show
+Date: Tue,  1 Dec 2026 14:06:32 +0800
+Message-ID: <20261201060632.880022-1-rongh7426@gmail.com>
+X-Mailer: git-send-email 2.51.1.windows.1
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -62,113 +96,53 @@ List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgAXI3dnfQ1rJM9+IA--.57432S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGFW8Aw1ktF4fAw45GFW5trb_yoWrXF4xp3
-	WDGasxur1DWr1q9wnrZF1jvr1Ygr1Ygr9I9343XF1rXF15A39I9F4kJ343XFZFyFZFgryY
-	gayqq3ZxAayYk37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jg-B_UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7giX52sNfWjNugAA3S
 
-In iscsit_handle_status_snack(), conn->cmd_lock is released after finding
-cmd and before acquiring cmd->istate_lock, and cmd->istate_lock is
-released before setting cmd->i_state = ISTATE_SEND_STATUS_RECOVERY and
-queueing cmd onto conn->response_queue_list. Concurrently, the TX thread
-handling ISTATE_REMOVE or iscsit_aborted_task() can take conn->cmd_lock,
-unlink cmd from conn->conn_cmd_list, and free it.
+dbroot_store() accepts up to DB_ROOT_LEN - 1 = 4095 bytes, as long
+as the string names an existing directory. A path made of 4095
+slashes resolves to "/", so it is accepted and stored as is.
 
-In addition, only checking cmd->i_state == ISTATE_SEND_DATAIN allows
-duplicate Status SNACKs for the same StatSN (when cmd->i_state is already
-ISTATE_SEND_STATUS_RECOVERY) to queue cmd onto conn->response_queue_list
-multiple times. When the TX thread completes the first entry and resets
-cmd->i_state to ISTATE_SENT_STATUS, a subsequent ExpStatSN ack calls
-iscsit_free_cmd(cmd, false) while the duplicate queue entry is still
-pending, causing a use-after-free.
+dbroot_show() then prints it with sprintf(page, "%s\n", db_root),
+which writes 4095 characters, the newline and the terminating NUL
+into the PAGE_SIZE configfs buffer: 4097 bytes. KASAN reports it on
+the first read:
 
-Keep conn->cmd_lock held through cmd->istate_lock and
-iscsit_add_cmd_to_response_queue(), require cmd->i_state ==
-ISTATE_SENT_STATUS before transitioning to ISTATE_SEND_STATUS_RECOVERY
-under cmd->istate_lock, and pass ISTATE_SEND_STATUS_RECOVERY explicitly.
-If iscsit_add_cmd_to_response_queue() fails (e.g. -ENOMEM), restore
-cmd->i_state to ISTATE_SENT_STATUS under cmd->istate_lock and return the
-error so the command is not stranded in ISTATE_SEND_STATUS_RECOVERY.
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff000012a37000 by task cat/109
+  ...
+   sprintf+0xb0/0xec
+   target_core_item_dbroot_show+0x28/0x40
+   configfs_read_iter+0x284/0x46c
 
-Found by LLM-assisted static analysis and compile-tested on x86_64.
+Use sysfs_emit(), which is bounded by PAGE_SIZE. It is already used
+elsewhere in this file.
 
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Fixes: a96e9783e058 ("target: make target db location configurable")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 ---
-v1 -> v2:
-- Require cmd->i_state == ISTATE_SENT_STATUS instead of only rejecting
-  ISTATE_SEND_DATAIN and ISTATE_REMOVE so duplicate Status SNACKs cannot
-  queue the same command onto conn->response_queue_list twice and trigger
-  a UAF (thanks to Sashiko AI review).
-- Check the return value of iscsit_add_cmd_to_response_queue() and restore
-  cmd->i_state to ISTATE_SENT_STATUS on allocation failure before returning
-  the error.
-- Add Cc: stable@vger.kernel.org.
+The bug was found with a small configfs fuzzing script and the fix
+was written with AI assistance (Claude); I reviewed and tested it.
+The patch is against scsi for-next; it was tested in QEMU (arm64,
+KASAN) on configfs-next (2e0fad9d2eae), where this function is
+identical. Before: KASAN report on reading back a 4095-byte dbroot.
+After: no report, the read returns the 4095 characters.
 
-diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
---- a/drivers/target/iscsi/iscsi_target_erl1.c
-+++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -473,7 +473,7 @@
+ drivers/target/target_core_configfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/target/target_core_configfs.c b/drivers/target/target_core_configfs.c
+index 2b19a95600..199e5e79b7 100644
+--- a/drivers/target/target_core_configfs.c
++++ b/drivers/target/target_core_configfs.c
+@@ -101,7 +101,7 @@ static char db_root_stage[DB_ROOT_LEN];
+ static ssize_t target_core_item_dbroot_show(struct config_item *item,
+ 					    char *page)
  {
- 	struct iscsit_cmd *cmd = NULL;
- 	u32 last_statsn;
--	int found_cmd;
-+	int found_cmd, ret;
+-	return sprintf(page, "%s\n", db_root);
++	return sysfs_emit(page, "%s\n", db_root);
+ }
  
- 	if (!begrun) {
- 		begrun = conn->exp_statsn;
-@@ -497,9 +497,9 @@
- 				break;
- 			}
- 		}
--		spin_unlock_bh(&conn->cmd_lock);
- 
- 		if (!found_cmd) {
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Unable to find StatSN: 0x%08x for"
- 				" a Status SNACK, assuming this was a"
- 				" protactic SNACK for an untransmitted"
-@@ -508,9 +508,10 @@
- 			continue;
- 		}
- 
--		spin_lock_bh(&cmd->istate_lock);
--		if (cmd->i_state == ISTATE_SEND_DATAIN) {
--			spin_unlock_bh(&cmd->istate_lock);
-+		spin_lock(&cmd->istate_lock);
-+		if (cmd->i_state != ISTATE_SENT_STATUS) {
-+			spin_unlock(&cmd->istate_lock);
-+			spin_unlock_bh(&conn->cmd_lock);
- 			pr_err("Ignoring Status SNACK for BegRun:"
- 				" 0x%08x, RunLength: 0x%08x, assuming this was"
- 				" a protactic SNACK for an untransmitted"
-@@ -518,10 +519,20 @@
- 			begrun++;
- 			continue;
- 		}
--		spin_unlock_bh(&cmd->istate_lock);
--
- 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
--		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
-+		spin_unlock(&cmd->istate_lock);
-+
-+		ret = iscsit_add_cmd_to_response_queue(cmd, conn,
-+						       ISTATE_SEND_STATUS_RECOVERY);
-+		if (ret < 0) {
-+			spin_lock(&cmd->istate_lock);
-+			if (cmd->i_state == ISTATE_SEND_STATUS_RECOVERY)
-+				cmd->i_state = ISTATE_SENT_STATUS;
-+			spin_unlock(&cmd->istate_lock);
-+			spin_unlock_bh(&conn->cmd_lock);
-+			return ret;
-+		}
-+		spin_unlock_bh(&conn->cmd_lock);
- 		begrun++;
- 	}
- 
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+ static ssize_t target_core_item_dbroot_store(struct config_item *item,
+-- 
+2.47.3
 
