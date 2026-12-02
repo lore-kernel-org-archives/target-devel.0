@@ -1,149 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.76
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796208282;
-	b=TobwgQUuAaCjVwpxQKmDyoLytGIkw61x9GCIY3/ApG7QNjeTyLsE0RmAmcXh2+/+RY7b
-	 byRlRBIUBkPDGu9FtV3HcMzTDobGwM2udGfbuEQJjmYXzBz8Vz7kum8CYlA7s4dPFcR7c
-	 jDJQkWw8SW68TWqBYQ1Fqkb17J14bdMAVqNEDcrO/mNA30P/us7lV8AizP3RTKgbodgHw
-	 sF8+yoiMhEEA4s0X0lEndQbKDO7PF68YJ1DGmEtMIjJlQQ4HNLXXWoROpO6pZhi3Fb5qx
-	 ZJSbQ2wowhRNCnbE6EUUlMtICMiZ80mw4rfTlQOLAIPSxdxRLUEGZGwTQdMzAd8FjJA==
+	t=1796211467;
+	b=m4T03NmEBTq8N8Ht6wEdF5oudCU4KqmLdYcguLW/uhUxY7YJEwbAeIfIbMz2j5p9krFu
+	 cbPCq6kb1l0RCT/q5psY5y9y9cnf2STJruaBznWSgHiG+EbRY+UheVwQJvwbTVrRH/Uu0
+	 o2tE7Ze4f92M+Br41vi1/VieBGxqJs3KFIufBOzYiF8fm1jc/Lbg6vSQED/7XfaKzyZmW
+	 2J7W/zhxk2PKAf3pprQh6n4Gm52xk5c9pbRf9cTdswNg3Za9db4VLUitrg+wJT/iNrpJ7
+	 QmAjuMgyVqkP1TycA+OdIgDOq6zbQk5ZSZ9oDNjJFtFASfhK7QR6hBWP4RPQOj9XjBw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208282;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kpFFNYM+JCmbzyHzbClWwIGAn7JjXT7+JjyCByY/XyU=;
-	b=L08bJNsVwNtpr8ENtFD327cqXYTx7k7SShP6vPVJ53HuDLhYZHNQXPn9H6TMmJQbXHV2
-	 ZH8HLLosrJY/hRrkwh24WrciKuM2HYpLMxYx/MHe6/8OeQCQ3WbKOJJi4UYgN9K/n77Yi
-	 k0ZDgjXO+DGkcHoyykc0+WJkAUQqgKuLRWrrDq4U0j5HEcOHaEkr36BO85shvaK1WAcYY
-	 astS0Zx9YB4l9+g5qLXOYl+wHMqAo5bi2wG2j6ChYuhrv7AVR6V2pAm+GMljzaNOglgVh
-	 aaM8CBQN8SnkY1DvSMUAhCMsvCFkdHO618SkMGJD5H0bI8FSJ2E/uf2r5XX/ku+u17A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211467;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+	b=2qRzDvEM/CGC3nphG/8MH4PiSdN4mT/vOf+k+ZWt4BYxj9ms1zkL6MxEDtvzazXehwhB
+	 gQBl+/YncBAD5PvCQbWGlosrNuqhTN5vh1ljbNq1zYtHt5CJUs1rVFEQeG/VsqOuBEWrn
+	 1LHFDlcqxWfFrilEl03wG1s1XkdmYS+vq9sX3fd0enWCaDAG8eCURgadXQ368xjs3DKzw
+	 rSZcAvoKJCnQGuCinj7hEO9MYrOV4i1RdFcbbOvflHRXL8XAR3WVJOvvo8oe7rFMksqWf
+	 idf4zmVbEYbd+IuT1rdLpjaItn+sMZHAzJ3W7afGxldpGuxUk6uCdGieBXWFsxMQ3pw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VlQfBv+t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.35.76
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazolkn19013076.outbound.protection.outlook.com [52.103.35.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txGO8ybc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27DE8606A68B;
-	Wed,  2 Dec 2026 10:44:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27DE8606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3A7606A31A
+	for <target-devel@vger.kernel.org>; Wed,  2 Dec 2026 11:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3A7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VlQfBv+t
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W9IgEi0bNpSBLX5YxUCSvI6+MBCq3QyscL7ESIUV21L/HoW2Gz7SBxppvJjaaUVkdE1HEfj8vrT7ffy/aP94X/zkj9sEfVuWJnB6Hz6XljVGL3psvZycD2skSr4a07yEru0pOWenLxUyX10sFQTRywoF5BCCxvSlpre+9YZy8ypFWnzHLSlSCVNoNDeyTrwsJ3x9ktB5/6hDj0xDE/yCmSAabH696e5KTU1b77/YuF+jMcwtLgmjdFHNIRbYmFmfzvHHLe1D1jtnV1DtvsJrG2BQma5nV4N4AB5JX9XGGdZSTlVmdbgwnIuc/yO6oEQIwqIOe4o+fMUw2eC/fEPq4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kpFFNYM+JCmbzyHzbClWwIGAn7JjXT7+JjyCByY/XyU=;
- b=e/XnpWbLg16P3x1tyEE3YKb4tFMPmoJnhMFgRUtS2rBQsJ6Fg0rA4aYOVIQBweDoUtEqh7Me+6LEX+kbCNnqp0y9neAbY14XTtbTWcVLFCfc9cT9UTYoWSBmtxGPRIOPiKqEKTPNTStXpRj/8HWSHTbb5T5bBOXe83ascgNO2lUHUPkFvGA0HfR2anK3wXASVxNSz2I+5kQk3BNOJqzvw2CbOtJVHEMtjtOh7BO/dQIjq5RUeqlk4pD0cZ7k+O1FcYTQ9BiUbtPtmQwQIdSzXHK2oLAsxQzQigXo+scb4QRI7fX5fU0IJeGPP1WnLXTR1Gxn0k+TXBxTepA3BqhLbw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kpFFNYM+JCmbzyHzbClWwIGAn7JjXT7+JjyCByY/XyU=;
- b=VlQfBv+tXHGfWb9AMTqp41N6Td4h/mU8SiDUZ5abMN07RIQlIvMX+w7KWTJdi82hsG4vx/FipsUZkcv4pf8FDrJxDYZgKfOO410gT4jCKnGywsy4ATsHWoDMstFZzFIEzs1bk7v8niOxjeNuM/Q02gzBkfWtvUOO7J23PQVYo9uG1HhLSjVdE7JrkhAmDEiw9W/MqJBntkt0qGb/Psj/1SyYdFzjlynhfaYMgpoBZiCWlKP23GmJtualOXiJDGqr6obcBHeQbI7TWeFJZLna7Dp2oq2fJLG9K62TuON5iYYqLL3zuvTJpT/LuFmmQ74G6ANRzHJ2CQG+6eEkeNKdvQ==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by PA1P194MB2283.EURP194.PROD.OUTLOOK.COM (2603:10a6:102:452::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:44:39 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 10:44:39 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-CC: Carlos Bilbao <carlos.bilbao@kernel.org>, Dmitry Bogdanov
-	<d.bogdanov@yadro.com>, "Martin K. Petersen" <martin.petersen@oracle.com>,
-	"target-devel@vger.kernel.org" <target-devel@vger.kernel.org>,
-	"linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>
-Subject: Request: 2f3835771dff ("scsi: target: iscsi: reject invalid size
- Extended CDB AHS") for 6.12.y and 6.18.y
-Thread-Topic: Request: 2f3835771dff ("scsi: target: iscsi: reject invalid size
- Extended CDB AHS") for 6.12.y and 6.18.y
-Thread-Index: AQHdgkohaqH/Mnznl0mW2SltLen1Mw==
-Date: Wed, 2 Dec 2026 10:44:39 +0000
-Message-ID:
- <DU4P194MB2971C69E19F58BC6E04576E9A74C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|PA1P194MB2283:EE_
-x-ms-office365-filtering-correlation-id: caf8c34d-79a2-48d8-8b0c-08df50614401
-x-microsoft-antispam:
- BCL:0;ARA:14566002|22141099003|19110799012|8060799015|8062599012|38102599003|24021099003|39105399006|25010399006|55001999006|37011999003|24121999003|22091999003|25031999004|12121999013|15080799012|4140399003|31061999003|40105399003|102099032|3412199025|440099028;
-x-microsoft-antispam-message-info:
- =?us-ascii?Q?CaNsUd8IptuaVrtGcvew7fPkmBuIjWPW4le7kH9FwD/ib34GTLX20PcqTRVu?=
- =?us-ascii?Q?vTeNgyhnZBjKbilaY+8zCET+cyIhbYK7yPI3VuC3TlCDE863Ka6GOV2A4ca4?=
- =?us-ascii?Q?XLZV7jZggN3ORr+bshBNmoDvAwlkhSBx/akTLBKsUtmUd/+2sbYrxgwhJPDg?=
- =?us-ascii?Q?TKWnRKjB/RhAXSzwpE5TS11kl86sZWU1DuKATK+SFNhoe8EbT1SU/ZWh4oPD?=
- =?us-ascii?Q?PzhaL2xu/bqQTARvptQH7uftIxa/nG4er5DG2tsrAwydHDO0ixA/LzpoYUrb?=
- =?us-ascii?Q?bnx2AJvF1frLGU3iByqSLT6K9MXpFlMk+N+zEBJiQ+R2uPKURlM8NHyErOYH?=
- =?us-ascii?Q?bG7GqhJKxWB7aSw1/K1KpIbCwKxfCIRHSAnJ0zfly2ckEfB4sRLX3m5Wv4lx?=
- =?us-ascii?Q?PnnVz3fbqAk1peF8t/AHG6QwZ7XoesXkiIBoFQyUYRqgayM8F01+lKxNFf2y?=
- =?us-ascii?Q?TylqkiIJFZTbyhDdLF2kYF67X02aGlJ58HcnS+V25Vqkk0WMyQXG5yT31d0F?=
- =?us-ascii?Q?/mT2bcI0qO1KJf+ViprVBEUm7XDNN/yme4bP91gbO5Tl5jr0nNO5ZDt5bTkc?=
- =?us-ascii?Q?sZyM/Uxd+Ru5QkTJPIxCjPZFGmmwaJ37Ez//wIMjLZ+JxF9gwHJCx3sEhGZw?=
- =?us-ascii?Q?XN/v/KR5j5RzwWFRztR2YWXhpyk9exbyI0cC1HPt8ynB/R/gXBd3tnqhKSTr?=
- =?us-ascii?Q?RYnwYAfjzbdrDCVtsQFKNYSqHQkcb051ai/VWtUjdTZODEHhpDaj7BY0OZC2?=
- =?us-ascii?Q?doVVbXdZA3HU1BkXmAee3MztvZPQkuSGLFBXxoO5g8dCSN+iZAXE0SMtFrML?=
- =?us-ascii?Q?jvOyMc6fhnYaRgN9QBp5945aGMRQE/psjgnXln6Zz8vuwyc9LsQE2fv/Gpk4?=
- =?us-ascii?Q?aq/N3RvSV3uagboXwu2cgTV7zcOQOTTmIUITfF8eIx0yc5ExnmcnGko6DEHh?=
- =?us-ascii?Q?fM74jpb7bsEdxFhyr5cujFb3S/zbU4xi2MdWPs1pcpOJV7WQ8fM1sMnaQo4O?=
- =?us-ascii?Q?fHNy4d0Npu5aYLPCeeHYiIdb3c/29Xk9yiP26afR1nuGl+YWuk/zMdA3Rrzj?=
- =?us-ascii?Q?LuMi6kfMoUB3IV6Vw6Stf4PWFHp7Qx39jUYSW4eoF96J2HamqQamgBgxkojo?=
- =?us-ascii?Q?OQ71EZAQP8en41JqunJ++pdAsNJepHSULI0EJcVNL4AKEcbp2Cj1+9cG20bn?=
- =?us-ascii?Q?7w+9Qh2GDcihI60p?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?g/HS3uhbza/1VCX/1N9KmOiaLcsCqT+O+Ob/yioN0Q7yJRfjKX+6tP80FjWo?=
- =?us-ascii?Q?x5RgW4YDRJigui7RJ3WSF35TGbgLJfKe0DY6cygLPqKq4b84UyMdW9RGATgR?=
- =?us-ascii?Q?xO1Xw60fJDKtv/IEi+gacC3EAAnH9f6JakcTPh76354CyZM/86+s/XZP8BqN?=
- =?us-ascii?Q?ZgiIsSK29BlvvsU0gz4KH/4AtO3nYTFEQwJS+gE/FMrroBS+7wDGZ5hUmV6V?=
- =?us-ascii?Q?vBBHEH7iL/D+8ftFFLXLYLx6bfjAcBDF58B0C1bTOs5261iOg7S0oe9rDijW?=
- =?us-ascii?Q?1vkcWDjgbmBDEsJh1nYZBWnYK5cyuGgrzpEHYcnnwho546TCi4F0CMyZ98Wh?=
- =?us-ascii?Q?t6O7+BBOP/qjyrJreekGgv5AXTeGw+Ep3FBDgkOaczdPdeOZijHlKhTYWyo1?=
- =?us-ascii?Q?3hGkVRcn++3dk/pr+0Zw6JVxIbxi2GihozqVIrPfjLKPh1JuGj1Do8m35YFH?=
- =?us-ascii?Q?8wjdZVeA3IIuP4qKgkyDv7iQsWcWYTQj1V0uY5x6Bd1A5ZjH+gmc6kfmwdPl?=
- =?us-ascii?Q?lhN0RnVvYAQrQaSYxApWJo18WVjBhQVdGX7kciaxfLRYwRe8JX1cFW/MoVcO?=
- =?us-ascii?Q?6h42opJRBtnVa7HpjZjFWPZMRKuqTN/E+gS3WlPWFcgn71LRlI1hhCDD7hH3?=
- =?us-ascii?Q?qcfp9iwmhF9pNHhqThwEcFdErS+R9r8D8mWJr0eD85QcNkwEmFhCXQmNY84D?=
- =?us-ascii?Q?S2XoLe2w4rBxb2x/0MPEgGTEbaSXIu4Ix1GAMOAnUwC5M+/ufifE1jMKmmPC?=
- =?us-ascii?Q?RZ+FZnptctDUPcLrMTum9CJJ/kZv4ceIL+YKNybuVT/rU8kjS9nHypIPeKmW?=
- =?us-ascii?Q?7KUfQEErrRnxv1YngBSvj8lTvV+v/55u0BnSFdmDx0uI7QLeGq6bT6uJMNoz?=
- =?us-ascii?Q?9PLfXxMaZYa6jPe16CMztbhO1EidBICjvaeU9t846h5uw3yapXRDy9j0i0gX?=
- =?us-ascii?Q?WYmkIc9SX9tzqO2YtGYyhbZxUqUhl14q5oNVE0JheLgD6cEUVy1fsvXUq7oZ?=
- =?us-ascii?Q?X9XvnS1gwElVPRpfpSp4IkmTx5tYj6Q2gUPVRdKWJkzpZdRdmKK5G/eakEkq?=
- =?us-ascii?Q?wReNJnkiqiiBpe1BhUfynr9sYuU2Lka7H+GJrj7yHD/JJHK25JrSddj327/w?=
- =?us-ascii?Q?/rzTyogeYlWqleqRDTUweCemo2HyEt4cdB8uPVwxS4Z0fexXBmJP94ovn3CZ?=
- =?us-ascii?Q?V1+OQF+y5W/uAZWSKOHyQek+8c2695HGa9E/9QjPgfzu/RfLy+SleX9ZOjrF?=
- =?us-ascii?Q?qWsCSQMd+g8CtJg5X02kofk/Sin9DHXOGDLPVhvkHLJTc4L2HGPP0nLtwvp1?=
- =?us-ascii?Q?zFdpAbhv1LdiYE/hBZ+6AzFuG+Rv4+5A+NsOkmBiSluh2B0O+IWHzf9aXEWe?=
- =?us-ascii?Q?+1Kh1QisUmqOr2uV9BMfbQB5lhTZ?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txGO8ybc
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afa1c39d76so74009061fa.0
+        for <target-devel@vger.kernel.org>; Wed, 02 Dec 2026 03:37:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796211465; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TMJLZjxIzZecp2ZyMJ6VU0i3ZuXoZmSraZDbjW4k0LD2w2EcYMU5WYA097o4b3Kf6H
+         ykDcNWkQDNvaUUGcmikh2ap2i1H/wZl6VZlbkqZRiF95sl39jckewbfx5VGvTT2ONbpC
+         gdu6eli8wTRFNqO/T2ibleoG7DHRzmpdbi7NEXrMTbzxt0JThIgeW9UAmA6L1GaNP+be
+         gr71YQyLtp2ZvsfuN9TnN2Tp/ypOw9l7hQO+6/8qoaaDfDebkqnNfOHNspD+95BrtA3l
+         4eVkMPU1HwP8fiunHFgNNrxIbnS7Jfjjdz8CTgN5wdLdNA5snA5weQbqXJFhTrAWUhUR
+         MOiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :references:in-reply-to:mime-version:dkim-signature;
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        fh=B+izIMTqkiDlnGjooQrZ5KBOBR94hdQ77wVqE+TRLCw=;
+        b=AvBEFv8ebUt4jPQuPviw3zvOKEqKn8J7W2VdXu2tXnP+11stLxmfiUllDKH9bwtBZH
+         /wLaMRQzIfIFqpFP9CutFXDboR9M+DTeIIMJlEVVSOSk8MWCPxv77Szoo7tOg3skaG4W
+         D0eI02MoBQORhDzBLYBeEO5sVwrDxMWK4IP4bIjwyVouj5vLzwYoiY3axCUxTXPuz1/k
+         befDDsC+BSCSHKV5Yp6Nr1RUQe+XSRp+ScIozhC0b8yXZjdwzr2Uqr9emLMv0L4onq00
+         kJFoBk9dPs9wrPl/pLePXuecRpodUim11LozPZzOXEr3qPuSwSNI4PN+rnPuLSFx7DPC
+         BZPw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796211465; x=1796816265; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        b=txGO8ybcE7hnv/ClFOqU6aBSab7NKHZNtkVKfrBibCelQWTIxPsnAGBhMaWkszaxN7
+         +6n/Afm87UPrc17XnJJT8a2iokKVbjRlGO7d9FrIvuN3yjpyC2akQ4k2iBiNUijVTAxl
+         zKHkiTzgn+Ahg2BHnKuz0ZRD4G6790uE2wSvsP0er+EXhlrYoId6oNSd1m3ygXCENYj9
+         q+ls5RSztvt2IA9/rJfqjzqrMxdAc+RV4wooXtXh9zJ6eXmTMcMTUsqaw6rW7fOIi1Tg
+         SpHh9AuSfTSrQ9kOMCZ28YZyvQ2QWQicK7BwH2nUDi4J3Nam+9dgvz8hpc2mGE50Xb3E
+         7yHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211465; x=1796816265;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        b=nDOTiek9xu/nZsP2e4HhtbpCGbz6c6Xj0bHtLZpnSScohWgKyCPqL2nDnZk+fkE1pk
+         Psb/NFLWumSMLvF+ux95i9FeLvT7zYGNMhJQjsgDY9liWs8PYTCnUuHNPs0WZVmWfIEF
+         T83P+bhnrwF898Gs/Y50Gof/B9fQweDG+djeB0D07xUdCwEllFuOeUn/ga62f4B3kI4t
+         kg/qZxJvG5NT+VZDyiwCJvlbitEWfNGcAlF88BUUzoZZyNMMq1Z7fszYWmhMbVet3qza
+         2f2i2y7Lxs+0tylnGIvr83kHG7E60XT2bEMBT65JxuPtglgEWIJQdQKNTK/NOzce4SMy
+         +oZw==
+X-Forwarded-Encrypted: i=1; AL+hErENPj4OIjT1u9S6vDU2wz8mf9p+/dC1ZSuNL/cMksxi9bLn0Hs3NT/7Ki0l7onpQSb8j0a7aNR7afpRAm4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Y80r60/1FyeEmrJy+RA1pVFJtHZoPs6WyiOXVjAzdgxfhnFfV
+	xFD3P4STJWDvgGt8hRhxdrYbh72xOJmCykE446ixpGVna5qKYCVsr6+k4XGqcXut+2PVGrPykIr
+	khjtcVG2uEYKazAdacDt0cxYp4v3XldM=
+X-Gm-Gg: AZFdTZcaYxPfTfW9NWOwYc4dMUMp07TrWzyg1+rXLcd1sXbcaI6T3Cj3hFraHao3TcZ
+	K0vOBZtqvB2eoA7SF38ZXdorOAf1Kz6rw3Yd2KYd0fY/gunn6VW7q0rq69wEKONoP7Gcgrq6uWk
+	vB6s0rR8GBjo0knarggbSV0z4lhxV6++PQQ/NkkSVraX9cveeVjXBC0StygQc55WdNK6azzF355
+	pcb3UNkTNKHxEGQDZ+Ih52uSLA54Y+8Jd9qAEHS5gzBVG6GG6LJeInv9Bp5xWUfHHefqKE0SSf9
+	lQatQXmKsEEDD9fMKonDVqNtOxjCKwcEzOaYqMPzjkE6/22EnoaBH5UjVBEaPWGwvHUeq519og9
+	esHmoRfMh2cbwGBcEhineak0vocMHn+p46yU+Jq0Vi4KcuvISNfygAaV7VpkLuUhe3mAzeJBjjT
+	vPAmM0uVzUkkY/3NEBXJGbvldb/rWyu8bvQe9Wt12dv/Ht3JXcKvKfVDZhzZzPb0VoLVIhYauk1
+	3QfyfRwdYajnRuoqfcdoWvSrkV056tQeXdd9XuOM/cxzLYpO2unwAxLOZpoG9EdhepTi5YhzfjJ
+	a34jFKd6
+X-Received: by 2002:a05:6512:318d:b0:5c1:4e30:7632 with SMTP id
+ 2adb3069b0e04-5c1bc864f53mr12210988e87.26.1796211465135; Wed, 02 Dec 2026
+ 03:37:45 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 06:37:44 -0500
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -153,37 +109,104 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: caf8c34d-79a2-48d8-8b0c-08df50614401
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 10:44:39.2314
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1P194MB2283
+In-Reply-To: <sashiko-outbox-215433@kernel.org>
+References: <cover.1794739041.git.danjwade95@gmail.com> <35c3a401f78f153f5f36cec7072c83da11902664.1794739041.git.danjwade95@gmail.com>
+ <sashiko-outbox-215433@kernel.org>
+From: Daniel Wade <danjwade95@gmail.com>
+Date: Wed, 2 Dec 2026 06:37:44 -0500
+X-Gm-Features: Aa3M54pse25CwexZGUQPQdMQ_mmvVdDgv3ieOAo94VFpNyjbQCRThgf6W3cdvUk
+Message-ID: <CAMn7ay9TYHNhxOoGHSYS5dJwXiMZ7zhgx10g+ozv+Ocff2neJg@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] scsi: target: iscsi: don't attach a connection to
+ a closing session
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hello,=0A=
-=0A=
-Please consider 2f3835771dff ("scsi: target: iscsi: reject invalid size=0A=
-Extended CDB AHS") for 6.12.y and 6.18.y. It is in mainline since v7.1-rc3 =
-and=0A=
-reached 7.3.y by inheritance, but it carries no Cc: stable and is absent fr=
-om=0A=
-6.12.120 and 6.18.66. It applies cleanly to both branches (git apply --chec=
-k).=0A=
-=0A=
-Without it, a zero-length Extended CDB AHS makes iscsit_setup_scsi_cmd()=0A=
-allocate 15 bytes and copy 16, and compute an ahslength - 1 copy length of=
-=0A=
-SIZE_MAX. I reproduced a host panic from one unauthenticated PDU on a targe=
-t=0A=
-without CHAP (Ubuntu 7.0 kernels; panic_on_oops=3D1, oops otherwise):=0A=
-=0A=
-  memcpy: detected buffer overflow: 16 byte write of buffer size 15=0A=
-  __fortify_panic <- iscsit_setup_scsi_cmd.cold+0x1a5 [iscsi_target_mod]=0A=
-=0A=
-Thank you,=0A=
-James Sawyer=0A=
+Ended up checking this. Both leak the session. I was wrong about the
+timer, it doesn't re-arm in this case.
+
+On Sun, 15 Nov 2026 10:59:24 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] scsi: target: iscsi: session leak when login fails on
+>   ISCSI_TF_EXPIRED
+> --
+>
+> commit 2ec69a848adc6f1dace5f53e352fe2730d42d6f2
+> Author: Daniel Wade <danjwade95@gmail.com>
+>
+> scsi: target: iscsi: don't attach a connection to a closing session
+>
+> This commit prevents a non-leading iSCSI login from attaching a connectio=
+n
+> to a session that began closing while the login was negotiating.
+>
+> > diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target=
+/iscsi/iscsi_target_login.c
+> > index f4df551817116..556ae5d2d501b 100644
+> > --- a/drivers/target/iscsi/iscsi_target_login.c
+> > +++ b/drivers/target/iscsi/iscsi_target_login.c
+>
+> [ ... ]
+>
+> > @@ -689,7 +713,28 @@ void iscsi_post_login_handler(
+> >  		iscsi_release_param_list(conn->param_list);
+> >  		conn->param_list =3D NULL;
+> >
+> > +		spin_lock_bh(&se_tpg->session_lock);
+> >  		spin_lock_bh(&sess->conn_lock);
+> > +		/*
+> > +		 * iscsi_login_non_zero_tsih_s2() sampled these before the
+> > +		 * negotiation and never looked again.  Re-test all of them under
+> > +		 * the lock that serialises against the ->nconn test in
+> > +		 * iscsit_close_connection(), and before this connection reaches
+> > +		 * sess_conn_list or TARG_CONN_STATE_LOGGED_IN.
+> > +		 */
+> > +		if (atomic_read(&sess->session_close) ||
+> > +		    atomic_read(&sess->session_fall_back_to_erl0) ||
+> > +		    atomic_read(&sess->session_logout) ||
+> > +		    (sess->time2retain_timer_flags & ISCSI_TF_EXPIRED)) {
+> > +			spin_unlock_bh(&sess->conn_lock);
+> > +			spin_unlock_bh(&se_tpg->session_lock);
+> > +			pr_err("iSCSI session is closing, failing login on CID: %u\n",
+> > +			       conn->cid);
+> > +			iscsi_post_login_fail_conn(conn);
+> > +			/* Last access to @sess: this lets close_session() free it. */
+> > +			iscsit_dec_session_usage_count(sess);
+> > +			return;
+> > +		}
+>
+> [Severity: Medium]
+> Does this leak sess when the login is refused because ISCSI_TF_EXPIRED is
+> set?
+>
+> When the Time2Retain timer expires while the negotiating login holds
+> sess->session_usage_count, iscsit_handle_time2retain_timeout() sets
+> ISCSI_TF_EXPIRED without clearing ISCSI_TF_RUNNING and calls
+> iscsit_close_session(sess, false) in timer context.  Because can_sleep is
+> false, iscsit_check_session_usage_count() does not wait for the login to
+> drop its reference:
+>
+> drivers/target/iscsi/iscsi_target.c:iscsit_close_session() {
+>     ...
+> 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
+> 		atomic_set(&sess->session_logout, 0);
+> 		iscsit_start_time2retain_handler(sess);
+> 		return 0;
+> 	}
+>     ...
+> }
+>
+> iscsit_start_time2retain_handler() then returns early without re-arming
+> the timer because ISCSI_TF_RUNNING is still set
+> (iscsit_stop_time2retain_timer() bails out when ISCSI_TF_EXPIRED is set),
+> and sess->session_reinstatement also remains set.  When
+> iscsi_post_login_handler() later sees ISCSI_TF_EXPIRED and drops
+> sess->session_usage_count, iscsit_close_session() has already returned an=
+d
+> nothing ever closes or frees sess.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794739041.=
+git.danjwade95@gmail.com?part=3D2
