@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211467;
-	b=m4T03NmEBTq8N8Ht6wEdF5oudCU4KqmLdYcguLW/uhUxY7YJEwbAeIfIbMz2j5p9krFu
-	 cbPCq6kb1l0RCT/q5psY5y9y9cnf2STJruaBznWSgHiG+EbRY+UheVwQJvwbTVrRH/Uu0
-	 o2tE7Ze4f92M+Br41vi1/VieBGxqJs3KFIufBOzYiF8fm1jc/Lbg6vSQED/7XfaKzyZmW
-	 2J7W/zhxk2PKAf3pprQh6n4Gm52xk5c9pbRf9cTdswNg3Za9db4VLUitrg+wJT/iNrpJ7
-	 QmAjuMgyVqkP1TycA+OdIgDOq6zbQk5ZSZ9oDNjJFtFASfhK7QR6hBWP4RPQOj9XjBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211467;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230192;
+	b=QlTVtfppFWNF7mAZsSSjmybK4rxAmDksX8YbVqKiapQIks8iLOe6a8zCVuoR866qVwRF
+	 Ak0WkcGF99P+tb/EgopCInzA8qHhmtyVu1M34piVMJGlpHJXwrUNSRRGoKtGJxHRTrNXI
+	 v1q2kyVmgaDnFX1uPRkiWwwxqvCq1BQ9Pn2uQB1sCyvTz5N0lXABt5+mYn43oAj/eXHN8
+	 VloJQiIA7LwIRgL13zh8/RLGB+pFBp/J51hqS0++ig7uHGhtsKZNZjpxTi1MIacytZ4VX
+	 SV4YrJXc+lLRW121A8j7yGtGHkXfvh/sydkiJqEpeXVyT/ZXnWQ9cHzho79aPyiW3Ig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230192;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-	b=2qRzDvEM/CGC3nphG/8MH4PiSdN4mT/vOf+k+ZWt4BYxj9ms1zkL6MxEDtvzazXehwhB
-	 gQBl+/YncBAD5PvCQbWGlosrNuqhTN5vh1ljbNq1zYtHt5CJUs1rVFEQeG/VsqOuBEWrn
-	 1LHFDlcqxWfFrilEl03wG1s1XkdmYS+vq9sX3fd0enWCaDAG8eCURgadXQ368xjs3DKzw
-	 rSZcAvoKJCnQGuCinj7hEO9MYrOV4i1RdFcbbOvflHRXL8XAR3WVJOvvo8oe7rFMksqWf
-	 idf4zmVbEYbd+IuT1rdLpjaItn+sMZHAzJ3W7afGxldpGuxUk6uCdGieBXWFsxMQ3pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txGO8ybc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CB1nHbDsx/qdYN84WiRLuxubj2+Ckl4Xm6dVdejlwDs=;
+	b=1P8uhpPPtbLp43BfKMeKl5gNNsRd+5bMR4BZt4ll6RMZC2Uw1rpYZosIbKXP0fYs+yvb
+	 kZNaudnAMk2lTtjLb/wHKPLJcQ/07meu0/dG3cb/KlKym9YfYxL94LTnika9NfQomljqd
+	 hLXIHfSnMvA9YpZn3Uk/2SEdhLi/PxixaM9usHGgxKrI/SiyQMrS7HZe7OHynpcTJrpQI
+	 1G6rhZZReb0Y3oaQNPnqjJ+ODtiu+n/lhVjpZipkR6vx3CvYLdfHYpGeQEXVBh1rsdeHg
+	 x8TG57BW2HXGbSy4Q+D+O1j8swslMeh2sda1P8tTOMJXgqpKtdcsKANRzPPEhvdUunw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EPgLWtsY;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A3A7606A31A
-	for <target-devel@vger.kernel.org>; Wed,  2 Dec 2026 11:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A3A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B9C606A334
+	for <target-devel@vger.kernel.org>; Wed,  2 Dec 2026 16:49:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B9C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=txGO8ybc
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afa1c39d76so74009061fa.0
-        for <target-devel@vger.kernel.org>; Wed, 02 Dec 2026 03:37:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796211465; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TMJLZjxIzZecp2ZyMJ6VU0i3ZuXoZmSraZDbjW4k0LD2w2EcYMU5WYA097o4b3Kf6H
-         ykDcNWkQDNvaUUGcmikh2ap2i1H/wZl6VZlbkqZRiF95sl39jckewbfx5VGvTT2ONbpC
-         gdu6eli8wTRFNqO/T2ibleoG7DHRzmpdbi7NEXrMTbzxt0JThIgeW9UAmA6L1GaNP+be
-         gr71YQyLtp2ZvsfuN9TnN2Tp/ypOw9l7hQO+6/8qoaaDfDebkqnNfOHNspD+95BrtA3l
-         4eVkMPU1HwP8fiunHFgNNrxIbnS7Jfjjdz8CTgN5wdLdNA5snA5weQbqXJFhTrAWUhUR
-         MOiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :references:in-reply-to:mime-version:dkim-signature;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        fh=B+izIMTqkiDlnGjooQrZ5KBOBR94hdQ77wVqE+TRLCw=;
-        b=AvBEFv8ebUt4jPQuPviw3zvOKEqKn8J7W2VdXu2tXnP+11stLxmfiUllDKH9bwtBZH
-         /wLaMRQzIfIFqpFP9CutFXDboR9M+DTeIIMJlEVVSOSk8MWCPxv77Szoo7tOg3skaG4W
-         D0eI02MoBQORhDzBLYBeEO5sVwrDxMWK4IP4bIjwyVouj5vLzwYoiY3axCUxTXPuz1/k
-         befDDsC+BSCSHKV5Yp6Nr1RUQe+XSRp+ScIozhC0b8yXZjdwzr2Uqr9emLMv0L4onq00
-         kJFoBk9dPs9wrPl/pLePXuecRpodUim11LozPZzOXEr3qPuSwSNI4PN+rnPuLSFx7DPC
-         BZPw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=EPgLWtsY
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55c48582654so145564791cf.0
+        for <target-devel@vger.kernel.org>; Wed, 02 Dec 2026 08:49:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211465; x=1796816265; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        b=txGO8ybcE7hnv/ClFOqU6aBSab7NKHZNtkVKfrBibCelQWTIxPsnAGBhMaWkszaxN7
-         +6n/Afm87UPrc17XnJJT8a2iokKVbjRlGO7d9FrIvuN3yjpyC2akQ4k2iBiNUijVTAxl
-         zKHkiTzgn+Ahg2BHnKuz0ZRD4G6790uE2wSvsP0er+EXhlrYoId6oNSd1m3ygXCENYj9
-         q+ls5RSztvt2IA9/rJfqjzqrMxdAc+RV4wooXtXh9zJ6eXmTMcMTUsqaw6rW7fOIi1Tg
-         SpHh9AuSfTSrQ9kOMCZ28YZyvQ2QWQicK7BwH2nUDi4J3Nam+9dgvz8hpc2mGE50Xb3E
-         7yHw==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230191; x=1796834991; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CB1nHbDsx/qdYN84WiRLuxubj2+Ckl4Xm6dVdejlwDs=;
+        b=EPgLWtsYhUf2F3VdrvepnLfYvLDBaWJd7F1YwXwNXURolsMM9gAlllKGVmO5Q62NYR
+         O1LTtDUvsufNFWv/VL24vjcOhXJzlvW44EtA4BwcAKrXwrikXmlZgcnl+OfP7qmmU+H5
+         KzBr/7jbz9SiWzLPPAsrLBHZXOvYzkjey+nnsG25JUL2n56yejFvgm9+UYB8YGlEUmJ0
+         hzZ7OOFcyO8WO34N338/QKlPbiR98sL8s2y7MmyV+N0ilLDvApfrrwMMDQdopecFt48K
+         D1W/IhGOL0/DqC+0CL5cRKUkRabU4eslrZ+N8Q358OSk3zxADtB7iIr5Ff0qHkfT4nvE
+         gQTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211465; x=1796816265;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        b=nDOTiek9xu/nZsP2e4HhtbpCGbz6c6Xj0bHtLZpnSScohWgKyCPqL2nDnZk+fkE1pk
-         Psb/NFLWumSMLvF+ux95i9FeLvT7zYGNMhJQjsgDY9liWs8PYTCnUuHNPs0WZVmWfIEF
-         T83P+bhnrwF898Gs/Y50Gof/B9fQweDG+djeB0D07xUdCwEllFuOeUn/ga62f4B3kI4t
-         kg/qZxJvG5NT+VZDyiwCJvlbitEWfNGcAlF88BUUzoZZyNMMq1Z7fszYWmhMbVet3qza
-         2f2i2y7Lxs+0tylnGIvr83kHG7E60XT2bEMBT65JxuPtglgEWIJQdQKNTK/NOzce4SMy
-         +oZw==
-X-Forwarded-Encrypted: i=1; AL+hErENPj4OIjT1u9S6vDU2wz8mf9p+/dC1ZSuNL/cMksxi9bLn0Hs3NT/7Ki0l7onpQSb8j0a7aNR7afpRAm4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Y80r60/1FyeEmrJy+RA1pVFJtHZoPs6WyiOXVjAzdgxfhnFfV
-	xFD3P4STJWDvgGt8hRhxdrYbh72xOJmCykE446ixpGVna5qKYCVsr6+k4XGqcXut+2PVGrPykIr
-	khjtcVG2uEYKazAdacDt0cxYp4v3XldM=
-X-Gm-Gg: AZFdTZcaYxPfTfW9NWOwYc4dMUMp07TrWzyg1+rXLcd1sXbcaI6T3Cj3hFraHao3TcZ
-	K0vOBZtqvB2eoA7SF38ZXdorOAf1Kz6rw3Yd2KYd0fY/gunn6VW7q0rq69wEKONoP7Gcgrq6uWk
-	vB6s0rR8GBjo0knarggbSV0z4lhxV6++PQQ/NkkSVraX9cveeVjXBC0StygQc55WdNK6azzF355
-	pcb3UNkTNKHxEGQDZ+Ih52uSLA54Y+8Jd9qAEHS5gzBVG6GG6LJeInv9Bp5xWUfHHefqKE0SSf9
-	lQatQXmKsEEDD9fMKonDVqNtOxjCKwcEzOaYqMPzjkE6/22EnoaBH5UjVBEaPWGwvHUeq519og9
-	esHmoRfMh2cbwGBcEhineak0vocMHn+p46yU+Jq0Vi4KcuvISNfygAaV7VpkLuUhe3mAzeJBjjT
-	vPAmM0uVzUkkY/3NEBXJGbvldb/rWyu8bvQe9Wt12dv/Ht3JXcKvKfVDZhzZzPb0VoLVIhYauk1
-	3QfyfRwdYajnRuoqfcdoWvSrkV056tQeXdd9XuOM/cxzLYpO2unwAxLOZpoG9EdhepTi5YhzfjJ
-	a34jFKd6
-X-Received: by 2002:a05:6512:318d:b0:5c1:4e30:7632 with SMTP id
- 2adb3069b0e04-5c1bc864f53mr12210988e87.26.1796211465135; Wed, 02 Dec 2026
- 03:37:45 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 2 Dec 2026 06:37:44 -0500
+        d=1e100.net; s=20260707; t=1796230191; x=1796834991;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CB1nHbDsx/qdYN84WiRLuxubj2+Ckl4Xm6dVdejlwDs=;
+        b=gNKXhhZqMYnVji4+5vscM/5q/RjZWixDMHhptLa2GwE995wGPr7jY4YJQiMX/mVnGv
+         nghQBid9R7X1vpvC3CniG/8tc3Ptj6m/YgX6CUZc8biod8HsYubK+oqcwrM/b8vCQzpK
+         ePKup7mdcnUsUzkGqzvMSwz8yD3QQln3RZQ2mnuuAJE83RXSLypMQnpvfMPNEwMsUq9S
+         XKhub9CMFyywUlsSgWB24ToaQKpyMR8EMLBCzHBq61n5reOdYlCwzEIJOZ236yqSa8ix
+         PShjFzgvNkjZoPH7FjmpuhKbArMi5u+PIwn2vBCkXoUcS7g/K44CRNjJ15txr5lD5gyf
+         3HJg==
+X-Forwarded-Encrypted: i=1; AL+hErFwuzE8mMSpW9cBkJ3h9LtGi2ZA1+mer4vcSbcB2pvEgJNi4oEks8/wFLDzuOSNw1U3dpgE9vIKmIeOmbI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z99VNOJXdR3vfBXChpOsQgQoA6PhqnFC4X64kXc4kuRKCQPTc99
+	nw4TCuCBYpMvCg5qYlTVgIumC/qKGSXX4YgCzho6q0J8eMxYeRlVujfyLR9rwgy/nhKKu3owZPD
+	2+PtkWpU=
+X-Gm-Gg: AZFdTZfxRYgjDF00tudoLfyO95x8G/qG3ro3L3egUBIhUx8uz/s2kBmvpuS2PLZLkJR
+	oDLX2AggAfKYZvtaU64RlKigwwIVzlVEkgc5v5Fcc0zTHpSl79EyAUDFo486UswO9JtDENu5eKa
+	iyKeEguY0Mv3rgt5i7HaaCP3RDVYeS4UuiKCjReq1ecxscofK6H1Rfa0PT0H7LqdRKCSOB2+/v/
+	tNySAeDT0X7hl4+1Vpax66hSlaL41Q4uH/axnrlOd/ubGepEQlDGCWSZ9cSwOKJ+lBccT2dqgJC
+	zwIP/ryNnv8AQiAEKNCMI3yFHGuA/CyV25Pylca/gsF8z7fEuO9ajSl+Ka4/T1M01eofcqqqyL0
+	EvoNhQ+GFT5TqrE7kMpDcXibNSlEAnPtdjxSqcQ72W+6N4/vWijlsSBZTGsK73lBRnjTRAQFvXB
+	taIwt/n0RJRp2GeesWRkP7Yqr44a41PJSFz4ww0jSeUR0bbb5Cp16nWA2USd31M9BX5GhBZQKHs
+	uwS2LLIcxsjMNqk8ZTDkJnIMDiQs+5GE4+DfiQvWgzei5GSaE1FFVeXJ1PvjlN2qZkBUvlg0mLE
+	3TuN/dRph157TGa8EaGAO1oZG6KtONP5C2lJe2dUpzSz9g3Ls6lZR/o0FjKDwkzacQRsk3G0rSb
+	/NEGowCzGG8mfYPhLGA61ug==
+X-Received: by 2002:ac8:5753:0:b0:55d:2d44:9ae5 with SMTP id d75a77b69052e-55d76a6e9b5mr815683061cf.18.1796230190925;
+        Wed, 02 Dec 2026 08:49:50 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349cdfbasm357074846d6.17.2026.12.02.08.49.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 08:49:50 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: Mike Christie <michael.christie@oracle.com>,
+	target-devel@vger.kernel.org,
+	linux-scsi@vger.kernel.org
+Subject: [PATCH v4 scsi-fixes 1/2] scsi: target: iscsi: Reserve tags on standalone Rejects
+Date: Wed,  2 Dec 2026 11:49:49 -0500
+Message-ID: <20261202164950.49838-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -109,104 +97,127 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-215433@kernel.org>
-References: <cover.1794739041.git.danjwade95@gmail.com> <35c3a401f78f153f5f36cec7072c83da11902664.1794739041.git.danjwade95@gmail.com>
- <sashiko-outbox-215433@kernel.org>
-From: Daniel Wade <danjwade95@gmail.com>
-Date: Wed, 2 Dec 2026 06:37:44 -0500
-X-Gm-Features: Aa3M54pse25CwexZGUQPQdMQ_mmvVdDgv3ieOAo94VFpNyjbQCRThgf6W3cdvUk
-Message-ID: <CAMn7ay9TYHNhxOoGHSYS5dJwXiMZ7zhgx10g+ozv+Ocff2neJg@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] scsi: target: iscsi: don't attach a connection to
- a closing session
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Ended up checking this. Both leak the session. I was wrong about the
-timer, it doesn't re-arm in this case.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-On Sun, 15 Nov 2026 10:59:24 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] scsi: target: iscsi: session leak when login fails on
->   ISCSI_TF_EXPIRED
-> --
->
-> commit 2ec69a848adc6f1dace5f53e352fe2730d42d6f2
-> Author: Daniel Wade <danjwade95@gmail.com>
->
-> scsi: target: iscsi: don't attach a connection to a closing session
->
-> This commit prevents a non-leading iSCSI login from attaching a connectio=
-n
-> to a session that began closing while the login was negotiating.
->
-> > diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target=
-/iscsi/iscsi_target_login.c
-> > index f4df551817116..556ae5d2d501b 100644
-> > --- a/drivers/target/iscsi/iscsi_target_login.c
-> > +++ b/drivers/target/iscsi/iscsi_target_login.c
->
-> [ ... ]
->
-> > @@ -689,7 +713,28 @@ void iscsi_post_login_handler(
-> >  		iscsi_release_param_list(conn->param_list);
-> >  		conn->param_list =3D NULL;
-> >
-> > +		spin_lock_bh(&se_tpg->session_lock);
-> >  		spin_lock_bh(&sess->conn_lock);
-> > +		/*
-> > +		 * iscsi_login_non_zero_tsih_s2() sampled these before the
-> > +		 * negotiation and never looked again.  Re-test all of them under
-> > +		 * the lock that serialises against the ->nconn test in
-> > +		 * iscsit_close_connection(), and before this connection reaches
-> > +		 * sess_conn_list or TARG_CONN_STATE_LOGGED_IN.
-> > +		 */
-> > +		if (atomic_read(&sess->session_close) ||
-> > +		    atomic_read(&sess->session_fall_back_to_erl0) ||
-> > +		    atomic_read(&sess->session_logout) ||
-> > +		    (sess->time2retain_timer_flags & ISCSI_TF_EXPIRED)) {
-> > +			spin_unlock_bh(&sess->conn_lock);
-> > +			spin_unlock_bh(&se_tpg->session_lock);
-> > +			pr_err("iSCSI session is closing, failing login on CID: %u\n",
-> > +			       conn->cid);
-> > +			iscsi_post_login_fail_conn(conn);
-> > +			/* Last access to @sess: this lets close_session() free it. */
-> > +			iscsit_dec_session_usage_count(sess);
-> > +			return;
-> > +		}
->
-> [Severity: Medium]
-> Does this leak sess when the login is refused because ISCSI_TF_EXPIRED is
-> set?
->
-> When the Time2Retain timer expires while the negotiating login holds
-> sess->session_usage_count, iscsit_handle_time2retain_timeout() sets
-> ISCSI_TF_EXPIRED without clearing ISCSI_TF_RUNNING and calls
-> iscsit_close_session(sess, false) in timer context.  Because can_sleep is
-> false, iscsit_check_session_usage_count() does not wait for the login to
-> drop its reference:
->
-> drivers/target/iscsi/iscsi_target.c:iscsit_close_session() {
->     ...
-> 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
-> 		atomic_set(&sess->session_logout, 0);
-> 		iscsit_start_time2retain_handler(sess);
-> 		return 0;
-> 	}
->     ...
-> }
->
-> iscsit_start_time2retain_handler() then returns early without re-arming
-> the timer because ISCSI_TF_RUNNING is still set
-> (iscsit_stop_time2retain_timer() bails out when ISCSI_TF_EXPIRED is set),
-> and sess->session_reinstatement also remains set.  When
-> iscsi_post_login_handler() later sees ISCSI_TF_EXPIRED and drops
-> sess->session_usage_count, iscsit_close_session() has already returned an=
-d
-> nothing ever closes or frees sess.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794739041.=
-git.danjwade95@gmail.com?part=3D2
+iscsit_add_reject() allocates a zeroed command, so a Reject's ITT and
+TTT are both 0 while it waits on conn_cmd_list for its StatSN to be
+acknowledged. After an oversized Data-Out gets such a Reject (the
+connection stays up), a NOP-Out with ITT 0xffffffff and TTT 0 matches it
+in iscsit_find_cmd_from_ttt(), and iscsit_process_nop_out() queues it as
+ISTATE_REMOVE, so the TX thread frees the Reject header before sending
+it:
+
+  ==================================================================
+  BUG: KASAN: slab-use-after-free in _copy_from_iter+0x770/0x10d0
+  Read of size 48 at addr ffff0000e8094780 by task iscsi_ttx/381
+
+  CPU: 0 UID: 0 PID: 381 Comm: iscsi_ttx Not tainted 7.4.0-rc4 #1 PREEMPT(full)
+  Hardware name: linux,dummy-virt (DT)
+  Call trace:
+   show_stack+0x18/0x24 (C)
+   dump_stack_lvl+0x60/0x80
+   print_report+0x17c/0x4d8
+   kasan_report+0xbc/0x124
+   kasan_check_range+0x100/0x1a8
+   __asan_memcpy+0x3c/0xa0
+   _copy_from_iter+0x770/0x10d0
+   tcp_sendmsg_locked+0x16dc/0x33dc
+   tcp_sendmsg+0x38/0x60
+   inet_sendmsg+0x90/0xdc
+   sock_sendmsg+0x144/0x228
+   tx_data+0x140/0x1e8
+   iscsit_send_tx_data+0xb0/0x198
+   iscsit_xmit_pdu+0x62c/0xbb8
+   iscsit_response_queue+0xa84/0x1340
+   iscsi_target_tx_thread+0x404/0x460
+   kthread+0x36c/0x420
+   ret_from_fork+0x10/0x20
+
+  Allocated by task 382:
+   kasan_save_stack+0x3c/0x70
+   kasan_save_track+0x20/0x4c
+   kasan_save_alloc_info+0x40/0x60
+   __kasan_kmalloc+0xb8/0xbc
+   __kmalloc_node_track_caller_noprof+0x1b0/0x458
+   kmemdup_noprof+0x34/0x60
+   iscsit_add_reject+0x94/0x210
+   iscsit_check_dataout_hdr+0x294/0x350
+   iscsit_get_rx_pdu+0x3d4/0x24a0
+   iscsi_target_rx_thread+0x110/0x260
+   kthread+0x36c/0x420
+   ret_from_fork+0x10/0x20
+
+  Freed by task 381:
+   kasan_save_stack+0x3c/0x70
+   kasan_save_track+0x20/0x4c
+   kasan_save_free_info+0x4c/0x80
+   __kasan_slab_free+0x78/0xa4
+   kfree+0x124/0x410
+   iscsit_release_cmd+0xbc/0x2c8
+   iscsit_free_cmd+0x100/0x14c
+   iscsit_immediate_queue+0x104/0x8ac
+   iscsi_target_tx_thread+0x340/0x460
+   kthread+0x36c/0x420
+   ret_from_fork+0x10/0x20
+
+  The buggy address belongs to the object at ffff0000e8094780
+   which belongs to the cache kmalloc-64 of size 64
+  The buggy address is located 0 bytes inside of
+   freed 64-byte region [ffff0000e8094780, ffff0000e80947c0)
+
+  The buggy address belongs to the physical page:
+  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x128094
+  flags: 0xbfffe0000000000(node=0|zone=2|lastcpupid=0x1ffff)
+  page_type: f5(slab)
+  raw: 0bfffe0000000000 ffff0000c00028c0 dead000000000122 0000000000000000
+  raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
+  page dumped because: kasan: bad access detected
+
+  Memory state around the buggy address:
+   ffff0000e8094680: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+   ffff0000e8094700: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+  >ffff0000e8094780: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+                     ^
+   ffff0000e8094800: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+   ffff0000e8094880: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+  ==================================================================
+
+Set the Reject's ITT to RESERVED_ITT and its TTT to 0xffffffff, as
+iscsit_add_nopin() does. This changes existing behaviour for every
+iscsit_add_reject() caller.
+
+Fixes: 561bf1589237 ("iscsi-target: Fix iscsit_sequence_cmd reject handling for iser")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+v3: https://lore.kernel.org/r/20261129155252.2217-1-bugs@stellman-greene.com/
+v2: https://lore.kernel.org/target-devel/20261129001755.78909-1-bugs@stellman-greene.com/
+Tested in arm64 QEMU with KASAN and a test-only 100 ms delay in the TX
+thread: without this patch KASAN reported the above, and with it there
+was no KASAN, refcount or WARNING report.
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook) running Claude Opus
+5.5; the fix was drafted with OpenAI GPT-6 (Codex).
+A reproducer is available on request.
+
+ drivers/target/iscsi/iscsi_target.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 2b4956f46c132..359c66d1051ab 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -797,6 +797,8 @@ int iscsit_add_reject(
+ 
+ 	cmd->iscsi_opcode = ISCSI_OP_REJECT;
+ 	cmd->reject_reason = reason;
++	cmd->init_task_tag = RESERVED_ITT;
++	cmd->targ_xfer_tag = 0xFFFFFFFF;
+ 
+ 	cmd->buf_ptr = kmemdup(buf, ISCSI_HDR_LEN, GFP_KERNEL);
+ 	if (!cmd->buf_ptr) {
+-- 
+2.53.0
+
