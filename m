@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232092;
-	b=SaY9/XSKCE+dvEfL83v/l2U/p39zEky/tKoampshR7Bni+Sibfp+pG9Vi6KYBWBjrHpZ
-	 SV+VulUGJpulycEgSxiH/qES7cdfCiDtQUUo0PDNYe4BldTnhX8v5pyW4nITWVT5mB3JX
-	 LHr6RMIKZ2+/2czPFh7OEVLJmXV13UO/AEoCNdp+DgTcNNtsWrHGi2wBNdvzOfahgy+K1
-	 038vllf5kjAyss4VYOlMfDhtJV/12qyFebst9DBA+RlrZgka8y/bmtNYk5cXvhAbm0TqK
-	 /VhY0TdcLZb28F7YszbtlSlIeYXjJbormuaX8lAUFcYO6+HTgxbC2Ps70d/4KD0RGvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232092;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eu7It/7+ztNu2GQrylfmsCxzXObiUzsOffptDYgvrxk=;
-	b=ExRPzCABMqW5fDkfrrCvm/kCwI19pA04WNRYPa3nwtzU+P+JhpVsWrzkaGbZWV3LjDsV
-	 odUFQ+onMhd1mv9LDuco8saw5IbDWwwRqOT8NrYh6eOInWd/6DoBq4pvmhAj0VWxPuHd6
-	 KbuVRDtAItEH99ooYLMtDb0qBC+scf4rxVfDuy7roCoEQXuPK4+LvZLdKiHsb9//3LdZX
-	 91kIjG8x1Nyl6O2bsvaO1NRIp7Iia6IElLOPq1XPUXsU07QT8fLD5MQgrmB1Gs4IbrjP0
-	 jgCG4fTT0z3Wo9HjGPSbWpAPofCRX99IRop0fiHva9xJhUdasbxLiaFmsMoCeDzK66g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDwcphea;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299173;
+	b=NMucckxrQZdZdgo76Bl0/a8OsrMuoEvSqhKfGykYmMx1Zsy4RIaRF6R/vJ+plWznIXfF
+	 6/at7ZysdKRPEcDP2cjdeIzYkR/tvg/R4HXr2Vn88gUduD1m91+S382ZCfnPYGKdJSOzC
+	 3TGcgtkfrOB81chKn1PlGZcxcY39xTMXtYEjWJXyvo1TAtXukhgDtbUxk73i64agoqlP3
+	 cU0hw1j+Wt9TP0HP+twYXvkxauQofMPDVJi+wji9dLCHphcm+nx6DDJasj/mF1lJgmHXP
+	 qmx6SWrBHXfENiMG76OzW2W3a3Asy7461S68XJH3XwojdbNiZ6VKsbX+KTmUv4SOI6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299173;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	b=aK9AjMJVyIKVXhC9xSkJZpyCZ7laseAHcnMOuKXQPwOhq0xq/WrKRBmg2dZ6xPu+xd9t
+	 sQeJ1uh/Qv1IxoKIgHf2mQYrcuHYLVJ0RsH/MX1ya0uCpZ40Vws+b05xySFURPhn3gv2E
+	 egO7j0e1K7u3BLvHB0kfVv20S0e88fi/rXD0FVWl7MGRPTo6LW2AyIxJtOTx7rhm3z0lE
+	 +AOF4zAM0ckk0kyt+8tKtyQMsT1dm146L8Qa048M7Cs7WtWrrzOXx/tEsQWjhDeVOocot
+	 y12RzKphd1s2/ibG39/M9+655xOY3aSN2KIz6P57RWzHGT99f85j7RVy96Ill31Fe0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44081606A31A;
-	Wed,  2 Dec 2026 17:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E41606A322;
+	Thu,  3 Dec 2026 11:59:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDwcphea
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3001F000C1;
-	Wed,  2 Dec 2026 17:21:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MddxUw0B
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796299173;
+	b=Cnm22XkWat1XVqfYrWh2PIhSzM8ScuW4aN+zntGUUg3vRV0KgNTI7lgb+lA9uSbzJLwK
+	 Tdg7rVnbu8I6NZYWB3CFn9auiFeIO0I2PYDtjn0rmROEH9PkHv0NfaD7nZ99cFwepyzE7
+	 ugTVa718XaKB8JhOWXg2eywU+TqNt3dY9da5OY7A5a14Oye1PCaRKMfKoNcbQcPCdTMuE
+	 dbcwpne6oLn8H8I5UrFogJvNUosMNmUe83UopuoX7+NNtxaRrJ2Py36oQjXQgdb1htZZ9
+	 3KqQwxv0HX9OWZHbuRM0UIIdJllzKpnlxB/O1OYEZkhIO+aC9THeWlPHxvAcQBTH2OA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796299173;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	b=kFqQGIS6UTYbRDdZtfL/miXAHSMPPPVZWmrUE4G28L+oPlmfShZaGmnsYMVw+f+pvNfo
+	 VAIQVmGduy6jRLS80miTRptQnllaFa6+I5BaPCd9DGIU8nb/tF0dx9BURrfg4KM7rdOS2
+	 pU4NYoa9iQPF32X25/P8OE287N0jvc9JoNtezaOfcY1EdS9DM9shrT+jdmWMaFAifkvcX
+	 /O1n2FENWNNULi8jLWCLzemjerF6ipknNO/iEHC5Dq4cBTNiem+XU0AfLgaN2BSp49R8O
+	 SpB92JWTppmIVVwtHPcPwYKnxE7eMnA+g6nstCNUG4peEFhT5kUJ/x+8UMmJylL0tIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F0B3D1F0089B;
+	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232091;
-	bh=eu7It/7+ztNu2GQrylfmsCxzXObiUzsOffptDYgvrxk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fDwcphea11dj1IjQOTznqdpSd0zrgsz6Dsg3pZEUH//5TyKifn0Rus6fH1x2ScSeq
-	 0GcPlGCdpU43isQ97ytAYNDmj9kstC2WKVmgb/ZfnFTLzBqQFJ7PPvxImm8phiB9a8
-	 PXjVKisXoYfHRyaOawoXcibnDCSMG2zAy9V7Ud+7l5a5ADUGJdcSRxzO2XZeb85laz
-	 ioO+B04M1yhI43D5nFP3S2TQY13jYqVQbEAWIjZpr+EsprLP3Oh8dRKbnWwXe8u+0r
-	 xOoGAX81R6e5JDRadxV/U16YTKqIqir5PZTTA4L8UW74uSMt8CoioqKQfhFQZGW13o
-	 ZjJkn4oAwufYg==
-Message-ID: <sashiko-outbox-246323@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live
- command refs on SNACK Reject
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261202165734.51018-2-bugs@stellman-greene.com>
-References: <20261202165734.51018-1-bugs@stellman-greene.com>
- <20261202165734.51018-2-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 17:21:31 +0000
+	s=k20260515; t=1796299173;
+	bh=v81XPVDuhw8OykX+aJSr8eUEaMry/fdgHXrP4+aMLOs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MddxUw0BV6sGMV9y3ou2jSisMNhXIda18w/CyrSaY6o3w6TwrEGhFHZGp+/OeMny5
+	 GNsiYoM4b9Q+07dyBf1xN4YMPdA0u81LKkyoGE034AtTCPx/KNSLjmf2J5ZqeJUO6Q
+	 vE8CccLqUiGU9VsZz103D0OcLVGHQ3C2qNM0FpnINoHiuu1JcfZC+1QiKvNV4co2+Q
+	 2jo0LVtYZPBwsdQ48H2WGmh4eCr0L7I7LHOqrei+wtvJvLku1rp1FPhxkIHCRXMuTb
+	 DWDSfXgUnV3D1ipohh0sUZHj0jfqsPOi3tVBMk64fT/jqpydr+tMjmW7+/wUWIO/KV
+	 RMeTyafoJPj1g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 823CC4F935;
+	Thu,  3 Dec 2026 11:59:32 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 03 Dec 2026 11:59:24 +0000
+Subject: [PATCH] scsi: target: iscsi: do not re-add a listed command on
+ Text continuation
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -60,151 +82,104 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-iscsi-text-double-listadd-v1-1-dff966a10cf0@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqEMAyF4VeRrA3UCl7mVcSFNlEziEpTRRDff
+ eq4/Dic/wJlL6zwSS7wfIjKukRkaQJu6paRUSgarLFFZk2Ook4FA58Bad37mXEWDR0RxtVQbaq
+ yrgqI/83zIOe/3bSvde+/7MIThPv+AQUttRx9AAAA
+X-Change-ID: 20261203-iscsi-text-double-listadd-2030d9087986
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, security@kernel.org, 
+ James Sawyer <james@jamessawyer.co.uk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796299172; l=3320;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=2wN0amuf+/CaIhqKuSBECMgTwMVxwXpZQ2gbFga8oA8=;
+ b=cNWXx3pbvdD9VwH7Dksvax5n6Mjbhy03DfK8fP9jfAErfqtvVv9rH1H3cTqBwDzTjgRDC7kub
+ NtEIhTvYUOQADW6bjMneZr4MBGolD9Zx1rfdNNxUVnqx4zTDUBkEL+s
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] scsi: target: iscsi: uninitialized ITT/TTT in
-  iscsit_add_reject_common()
-- [High] scsi: target: iscsi: tag pool exhaustion deadlock on repeated
-  SNACK rejects
---
+From: James Sawyer <james@jamessawyer.co.uk>
 
-commit ac7c5d5e7e222ab9ec1aecbb97fae0030d00adaa
-Author: Andrew Stellman <astellman@stellman-greene.com>
+A Text Request with TTT != 0xFFFFFFFF reuses the command found by ITT
+through iscsit_find_cmd_from_itt(), which walks conn->conn_cmd_list, so
+that command is already linked there. If the PDU carries a
+"SendTargets=" payload, iscsit_process_text_cmd() calls
+list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list) on it again.
 
-scsi: target: iscsi: Don't drop live command refs on SNACK Reject
+A Text command stays on conn_cmd_list until the initiator's ExpStatSN
+acknowledges it, so the initiator controls whether it is still listed.
+Discovery sessions accept Text Requests and do not require
+authentication by default (iscsit_load_discovery_tpg()).
 
-This commit introduces iscsit_add_reject_keep_conn() and uses it in
-iscsit_handle_r2t_snack() and iscsit_handle_recovery_datain() so that
-rejected out-of-range Data and R2T SNACKs allocate a separate Reject
-command and keep the connection open instead of dropping the live SCSI
-command's reference.
+With another command after it (H -> X -> Y), re-adding X passes the
+CONFIG_LIST_HARDENED checks and leaves H->next == X, X->next == H,
+X->prev == Y. When X is later acknowledged and freed, list_del_init(X)
+also passes the checks and H->next still points to the freed command,
+so the next walk of conn_cmd_list uses freed memory. If X is the tail,
+hardened kernels warn and skip the add; others create a self-loop.
 
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..fbfd8a61ced51 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -784,10 +784,8 @@ static void __exit iscsi_target_cleanup_module(void)
->  	kfree(iscsit_global);
->  }
-> =20
-> -int iscsit_add_reject(
-> -	struct iscsit_conn *conn,
-> -	u8 reason,
-> -	unsigned char *buf)
-> +static int iscsit_add_reject_common(struct iscsit_conn *conn, u8 reason,
-> +				    unsigned char *buf, bool keep_conn)
->  {
->  	struct iscsit_cmd *cmd;
-> =20
-> @@ -812,10 +810,21 @@ int iscsit_add_reject(
->  	cmd->i_state =3D ISTATE_SEND_REJECT;
->  	iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
-> =20
-> -	return -1;
-> +	return keep_conn ? 0 : -1;
-> +}
+Only link the command if it is not already on the list. i_conn_node is
+initialised in iscsit_allocate_cmd() and every removal uses
+list_del_init(), so list_empty() is a valid test. This covers
+iscsi_target, isert and cxgbit, which all reach this function.
 
-[Severity: Critical]
-Does linking cmd onto conn->conn_cmd_list while keeping the connection
-open leave cmd->init_task_tag and cmd->targ_xfer_tag at 0?
+Found by source review only; no reproducer was built. The fix was
+compile-tested only: built with W=1 (drivers/target/iscsi/iscsi_target.o)
+on v7.4-rc1 without warnings; no iSCSI traffic was run.
 
-iscsit_allocate_cmd() zero-initializes cmd, and unlike target-originated
-commands in iscsit_add_nopin() or iscsit_send_conn_drop_async_message(),
-iscsit_add_reject_common() does not set cmd->init_task_tag =3D RESERVED_ITT,
-cmd->targ_xfer_tag =3D 0xFFFFFFFF, or cmd->immediate_cmd =3D 1.  When
-keep_conn is true, cmd remains on conn->conn_cmd_list until ExpStatSN
-acknowledges it, so subsequent PDUs on the live connection can look it up
-by TTT 0 or ITT 0.
+This issue was found and the fix written with AI assistance.
 
-For example, a NOP-Out with ITT =3D RESERVED_ITT and TTT =3D 0 matches the
-Reject cmd in iscsit_find_cmd_from_ttt() and frees it while it is still
-queued on conn->response_queue_list:
+Fixes: e4f4e8016e68 ("iscsi/iser-target: Support multi-sequence sendtargets text response")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+---
+Notes for reviewers (not for the commit):
+- Found by source review with AI assistance and not reproduced: I did not
+  build a trigger. The fix is compile-tested only. Please treat the list
+  analysis in the commit message as reasoning, not observation.
+- Related point I have not analysed: in a logged-in session the same
+  ITT lookup can return a non-Text command (e.g. SCSI), which
+  iscsit_setup_text_cmd() then re-initialises. Rejecting the PDU unless
+  cmd->iscsi_opcode == ISCSI_OP_TEXT in the TTT != 0xFFFFFFFF branch
+  (iscsi_target, isert, cxgbit) would close that too.
+---
+ drivers/target/iscsi/iscsi_target.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-RX thread (iscsi_target_rx_thread)  TX thread (iscsi_target_tx_thread)
-----------------------------------  ----------------------------------
-iscsit_handle_snack()
-  ...
-  iscsit_add_reject_keep_conn()
-    list_add_tail(&cmd->i_conn_node,
-                  &conn->conn_cmd_list)
-    iscsit_add_cmd_to_response_queue(
-      cmd, conn, ISTATE_SEND_REJECT)
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 124ff269b8e7..1cbec5f1447f 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -2226,8 +2226,13 @@ iscsit_process_text_cmd(struct iscsit_conn *conn, struct iscsit_cmd *cmd,
+ 		goto reject;
+ 	}
+ 
++	/*
++	 * A Text Request with TTT != 0xFFFFFFFF reuses the command found by
++	 * ITT, which is already on conn_cmd_list. Only link new commands.
++	 */
+ 	spin_lock_bh(&conn->cmd_lock);
+-	list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
++	if (list_empty(&cmd->i_conn_node))
++		list_add_tail(&cmd->i_conn_node, &conn->conn_cmd_list);
+ 	spin_unlock_bh(&conn->cmd_lock);
+ 
+ empty_sendtargets:
 
-iscsit_process_nop_out() [TTT =3D 0]
-  iscsit_find_cmd_from_ttt(conn, 0)
-  cmd->i_state =3D ISTATE_REMOVE
-  iscsit_add_cmd_to_immediate_queue()
-                                    iscsit_handle_immediate_queue()
-                                      iscsit_immediate_queue()
-                                        /* ISTATE_REMOVE */
-                                        list_del_init(&cmd->i_conn_node)
-                                        iscsit_free_cmd(cmd, false)
-                                    iscsit_handle_response_queue()
-                                      iscsit_response_queue()
-                                        /* ISTATE_SEND_REJECT */
-                                        iscsit_send_reject(cmd, conn)
-                                          <-- use-after-free of cmd
-                                              and cmd->buf_ptr
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261203-iscsi-text-double-listadd-2030d9087986
 
-A subsequent Text PDU with TTT !=3D 0xFFFFFFFF and ITT =3D 0 also matches t=
-he
-Reject cmd via iscsit_find_cmd_from_itt() in iscsi_target_rx_opcode() and
-passes it to iscsit_process_text_cmd(), which re-adds cmd->i_conn_node to
-conn->conn_cmd_list and corrupts the list.  In addition, because
-cmd->immediate_cmd is 0, closing the connection before the Reject is
-acknowledged causes iscsit_increment_maxcmdsn() to increment
-sess->max_cmd_sn for a Reject PDU that consumed no CmdSN.
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index 44b851e4a602d..312e0502b9f0e 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -129,7 +129,8 @@ static int iscsit_handle_r2t_snack(
->  			" protocol error.\n", cmd->init_task_tag, begrun,
->  			(begrun + runlength), cmd->acked_data_sn);
-> =20
-> -		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
-> +		return iscsit_add_reject_keep_conn(cmd->conn,
-> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
->  	}
 
-[Severity: High]
-Can repeated SNACK rejects exhaust se_sess->sess_tag_pool and deadlock
-iscsi_target_rx_thread?
-
-iscsit_add_reject_keep_conn() allocates a command tag via
-iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE).  Once the TX thread sends
-the Reject, the command moves to ISTATE_SENT_STATUS and holds its tag on
-conn->conn_cmd_list until iscsit_ack_from_expstatsn() frees it on the RX
-thread.
-
-However, SNACK PDUs are not gated by the CmdSN window and
-iscsit_handle_snack() does not call iscsit_ack_from_expstatsn().  Every
-opcode that does call iscsit_ack_from_expstatsn() (such as
-ISCSI_OP_SCSI_CMD or ISCSI_OP_NOOP_OUT) first calls
-iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE) in iscsi_target_rx_opcode():
-
-drivers/target/iscsi/iscsi_target.c:iscsi_target_rx_opcode() {
-	...
-	switch (hdr->opcode & ISCSI_OPCODE_MASK) {
-	case ISCSI_OP_SCSI_CMD:
-		cmd =3D iscsit_allocate_cmd(conn, TASK_INTERRUPTIBLE);
-		if (!cmd)
-			goto reject;
-
-		ret =3D iscsit_handle_scsi_cmd(conn, cmd, buf);
-	...
-}
-
-If an initiator sends enough rejected SNACKs to fill
-se_sess->sess_tag_pool, the next rejected SNACK or incoming command blocks
-iscsi_target_rx_thread indefinitely in iscsit_wait_for_tag(), waiting for
-a tag that can only be released by iscsit_ack_from_expstatsn() running on
-that same RX thread.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202165734.5101=
-8-1-bugs@stellman-greene.com?part=3D1
