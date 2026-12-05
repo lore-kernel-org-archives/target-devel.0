@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414201;
-	b=YGaP3yXUvc/sVt/nZSHAfxX54w3/AbvgYrVsLb4ady3DK6NhKkOO/Io+J6uKj3AuzASa
-	 LndjaqO3d7BvB42PKR8sB0OHQXq0efZpkJ3HVdci2mxqnsLhXE3M13L/7ZvfRJFSdg3UY
-	 qEOjYRMtFBADgA8wwteAk6naQ3c066mazw/K6VSeX0om3YCHlEqU+BQgAUJ7BpkpKetN/
-	 KaX81GqhJFvMTGsatZuIW9eoRrbMhbRonTm8b32q9o4WGULjaOorN1Qom+gkjB6SKXu4T
-	 Av0aQ2JkMVUVZfN8tspbb3mJlbhATL8zhsa4vKJOvkqWr5WCamRPP7dV673y36PJWvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414201;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=P0ufok2XSR0/XKm6BtO+3IIFaouI7G9bXeaE9WqGj1E=;
-	b=4QZ52Ps4004Z608yCt1dRf1lcGowHZ6Jq5wpBaJI2MfJx0E45YMfCwFLr/z4eeiApRP8
-	 t8nnYffbSYJ1Xfbdpo2YcguzScOHUJ2MOITnVc3DKh5i4bnspxPKt1+HS4a5yWGSMa3Xo
-	 Bps+yrXXSnWZRnPw7kgyfHXcZ0E/A3e2PF0BvWzdw/LT0Cj8FUwvRfwZioImSKvuayo7U
-	 6a2w+tk5S1uRxlxkBglLhkIMIrHzrf9xBPXXrQK4pzNrCos1LnY7efF1W8TVXDJe8qJwz
-	 ifO7AJJioVNcbVL/ErRj36f5psGmy5rFMgv+KXzn37IPdR9F/ZvOnVYczcT9pG2QWHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT2qA5Cc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796435755;
+	b=x/m+L5SdfsFeebBNyWCgMPpDD5pF1vmXzwZWpx0pNHfo/6YuphESMPqMz64Mnuc7oFoo
+	 XYBEuAvYLDsUq/ASXLr4YxhUB6+CXcbADVmRIKq0MWoENMyzJOB10YQy5toqkfiG0cXfq
+	 MVg1yOAs+FAtQNESqfFaUeuJAd4+X3xEkGtlAW/UjOp4DkFxFOBnUpa0SJL0bdV5bDCNx
+	 MwLULgzM1GXaoCERgKJnedrPASDOUxe82OpEY3n5xdZ6tm0DKN51xgzoGJE48Jd4pYJFO
+	 Rj/SViAPPZcuL3lHMxWQnlEDW1TErowkmD13yKXB4lh7qjjA/mCyQWLnuWc3TfnvgBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435755;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
+	b=n/So5gQx7xt72BZEPPbUePecEdQXirgPRbre/ufygHUpmvwc3AkhhS7udBD7uf8j/sjQ
+	 fcHjRu3f7R3GXITQw3kley5/q5hnvt9mKuWBu6+PpBwcUmAXa9rO/M/7sctR5uo3unEVn
+	 vzfwmedaD8LXr5oYG4Tm8c6YZXZvgeH7weeTX6rBl+fxeoDEgiM4H6BZAayTvQKkb7/0F
+	 xFRlZChJDSO7GLRHuNVtebis8wr3wK7Wywbq6ba9+glkeaQyfCF3TgEUfGYzHOP4BN9cX
+	 I0Dm/+Zfv9GxWbLBj3SVPz9CyMpHQpdyPzB0Vvh7or7ijD2DM/Y/89CmVSDXY9+SNIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw5MqRWD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8F3606A322;
-	Fri,  4 Dec 2026 19:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5146F606A322;
+	Sat,  5 Dec 2026 01:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LT2qA5Cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD911F0093B;
-	Fri,  4 Dec 2026 19:56:41 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hw5MqRWD
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796435755;
+	b=r8YMIHmgR3Bv/WTTl1nWomxgUcvdP7rB5iS+uRYvuJIwXk6W1/zVxaUZmcMmyP6QOKEk
+	 asmJfCvXcojITN7JToJYxhduOZtvYpeNvMwNDmZhwwcv5qA9lUXoPVlewgmYyHxjgJTL0
+	 l8FCnNBx873b8oLUvqBTRAGh1FajdIJ86eQtrZjFaCCASczA3GJTMgO+ujCGNmKqE/mw4
+	 AQiydcJCgBu/MsWq7UL70QNdh829psJFJJdVikVjtdoZ2LVqmQ6sj72XxxLsbL+YoY9d4
+	 sFyQTxJHQ9hZdB6pHIEGetb6rY3mKBMmTWJBFNfQFC+rkQr7f8HmN5jBf+oEXbhPODg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796435755;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
+	b=PPu06UuJS+LS2w+QrebF/uLSTkJcJNtFwsK76wCTtKZcmSxqkV4bepaO4/xfbt+ZWx7Z
+	 oM4W6WUGGl/YwrWi016y40+311kcIsnuH2q9QpcL5eeCGStZffhCHnt5cjs31z8F/zWSy
+	 NJ73s/0pjnUCsEwsn8zd6tTsbMvW3lfyueoLeXZfcAymtwpGL8qk9TWNAx8KLN17k54D8
+	 ffPzVyRqSl221c0Y2k+UPZZ4QRrFUGsTo6rBnshidcZimXd0m6SQNxmbxvXvh1iRqkvxV
+	 sFUDTihTVuwZioU20SNIVdbVtzLegcaIpoIOKdECqVaI+CD6WCE5tFzuWHvjpJeLJew==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 79F521F0092B;
+	Sat,  5 Dec 2026 01:55:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796414201;
-	bh=P0ufok2XSR0/XKm6BtO+3IIFaouI7G9bXeaE9WqGj1E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LT2qA5Ccz9DdwstYlKmq1e8HnQ1tgL+Z9Ny/gKYmszwKxa3zdgcoslmMfLJZvUklP
-	 rLpqxjdgCPBLkJUqj3TNI+5d8y3J7IGACWJzZ7lWTZE8wErEc1XGEteWimEqFMTA7W
-	 XWAWfS57hSwQwwEPTvc4FomiBdMlIL+zhE6FJ8mSh2vD6LS/sOgVa5McyNevW3/Emy
-	 CmoOFvqL4UDAlZChcziwXlc2lJDtyEcT6U2P7iU/U78EP50Abe/IqZinV3qC/bY8wz
-	 UH9HJqi8T2WwM8N9LxdfVsc5Z9KPI6ufbHNCr8hAke8S+hl48nAwRD3RDxyAkkn360
-	 b2/Dg8tm7W11w==
-Message-ID: <sashiko-outbox-250578@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 scsi-fixes 3/3] scsi: target: iscsi: Bound Status
- SNACKs to unacknowledged StatSNs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Andrew Stellman" <bugs@stellman-greene.com>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261204184320.71059-4-bugs@stellman-greene.com>
-References: <20261204184320.71059-1-bugs@stellman-greene.com>
- <20261204184320.71059-4-bugs@stellman-greene.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 19:56:40 +0000
+	s=k20260515; t=1796435755;
+	bh=Xrw0U2yUTrfAEYFE+pKcmECbC6MwUIFz12/r3yj9eNw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hw5MqRWDGBu6ZBc8LAVZhFD4ugeWeqY+BW/sEuC8QDeI0PyuC5/jW+u/lGcns0FJ6
+	 WzL1VxQ/Fz8ZiKha31gldb+X4nO2fTac9jG0MWbQpC6uGvHPOEP6xjkB6k/R4KrtyC
+	 +QintYp+F3xrOuhTm3dZUSv1g4ZppLgIlMCQjn9Y/7T+58pBUSc2XwortWVvQGfRX2
+	 X9D21871joftfxeSne1SsMKgggpMXj68BFbgmu4l4Pv2bFm6o6cQ/GrXiNIctOBO+X
+	 S1mI7eGsaBxo6ivW5VFhdR5KXTU0MOAiZzTBgLeK2ZmLkQ3kMFun3a/PkqFHD7Lm1V
+	 aerID2gTqKJ+g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0056E500DA;
+	Sat,  5 Dec 2026 01:55:53 +0000 (UTC)
+From: Mostafa Amin via B4 Relay <devnull+mostafa.amin.windriver.com@kernel.org>
+Date: Fri, 04 Dec 2026 20:55:53 -0500
+Subject: [PATCH] configfs: avoid root inode lock in
+ configfs_depend_item_unlocked()
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -60,223 +82,237 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261204-fix-krn-2026-0008-v1-1-6dabad0e1a40@windriver.com>
+X-B4-Tracking: v=1; b=H4sIAChvE2sC/x2MSwqAMAwFryJZG0iL1M9VxEWxUYNQJQURpHe3u
+ pzHvHkgsQonGKoHlC9JcsQCpq5g3nxcGSUUBkvWGUsNLnLjrhG/AYmoQ8/euDbMoe8tlN+pXKS
+ /OU45v7Qp9vdjAAAA
+To: Breno Leitao <leitao@debian.org>, 
+ Andreas Hindborg <a.hindborg@kernel.org>, 
+ Krzysztof Opasiak <k.opasiak@samsung.com>, 
+ Nicholas Bellinger <nab@linux-iscsi.org>
+Cc: linux-kernel@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-usb@vger.kernel.org, 
+ syzbot+8277294f653f005e64d8@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Mostafa Amin <mostafa.amin@windriver.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796435753; l=8550;
+ i=mostafa.amin@windriver.com; s=20261126; h=from:subject:message-id;
+ bh=IvE9y2JzfuCBGtC2+0LsBTLDYMT9syKmm7IVi/rWzL8=;
+ b=R2LNau0LMGNhTD2qaP58HO//INQ+4xE7BTFNOzabIRmmhg3EqCbrTIvtpos1Dn5eYUFh7in9I
+ 9TVzq7fkA9ZDhRhbkoLDLq2OpZvWIBQt+/HNRgbBO8CZXJhUokB2UXw
+X-Developer-Key: i=mostafa.amin@windriver.com; a=ed25519;
+ pk=miyC6GYBn9SqytJ6Cgwe1MLT98rhnwuFEIO8ErmAetY=
+X-Endpoint-Received: by B4 Relay for mostafa.amin@windriver.com/20261126
+ with auth_id=1656
+X-Original-From: Mostafa Amin <mostafa.amin@windriver.com>
+Reply-To: mostafa.amin@windriver.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] scsi: target: iscsi: Status SNACK count unbounded via reused
-  Text cmds
-- [Medium] scsi: target: iscsi: premature loop break in
-  iscsit_handle_status_snack()
-- [Medium] scsi: target: iscsi: iscsit_handle_status_snack() skips
-  in-flight status
-- [Medium] scsi: target: iscsi: iscsit_handle_status_snack() rejects
-  BegRun =3D=3D stat_sn
-- [Low] scsi: target: iscsi: missing WRITE_ONCE() on TX conn->stat_sn
-  increments
---
+From: Mostafa Amin <mostafa.amin@windriver.com>
 
-commit b28038ae70262f93815219794ab32a2dc9108ee1
-Author: Andrew Stellman <astellman@stellman-greene.com>
+syzbot reported a circular locking dependency when unlinking a UVC
+gadget configfs symlink after creating a USB gadget TCM target portal
+group (tpgt_1):
 
-scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
+  CPU0 (vfs_unlink / vfs_rmdir)      CPU1 (configfs_mkdir tpgt_1)
+  -----------------------------      ----------------------------
+  inode_lock(target) [i_mutex_key]
+                                     mutex_lock(&target_subsys->su_mutex)
+                                     usbg_make_tpg()
+                                       mutex_lock(&tpg_instances_lock)
+                                       configfs_depend_item_unlocked()
+                                         inode_lock(configfs_root)
+                                           [i_mutex_key]
+  uvcg_streaming_class_drop_link()
+    mutex_lock(&gadget_subsys.su_mutex)
+      [-> func_lock -> tpg_instances_lock]
 
-This commit initializes conn->exp_statsn at login completion, validates
-ExpStatSN updates against the sent StatSN window, bounds Status SNACK
-ranges to unacknowledged StatSNs, and holds conn->cmd_lock while
-requeueing sent statuses for recovery.
+configfs_depend_item_unlocked() was added specifically for configfs
+callbacks where VFS inode locks and caller_subsys->su_mutex are already
+held. However, when target belongs to a different configfs subsystem
+than caller_subsys (as in f_tcm's usbg_make_tpg() depending on a
+usb_gadget function item), it still acquires the configfs root directory
+inode_lock(). That inverts the VFS/configfs lock order (inode_lock ->
+su_mutex -> driver locks), triggering lockdep cycles both across
+subsystems (via tpg_instances_lock into gadget_subsys.su_mutex) and
+within caller_subsys itself on a subsequent configfs_rmdir(). In
+addition, walking target->ci_group without target's su_mutex races with
+concurrent mkdir()/rmdir() of target in the other subsystem, where
+ci_group can be NULL and cause a NULL-pointer dereference.
 
-> diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/i=
-scsi_target.c
-> index 2b4956f46c132..5e46c6e2dc2dd 100644
-> --- a/drivers/target/iscsi/iscsi_target.c
-> +++ b/drivers/target/iscsi/iscsi_target.c
-> @@ -951,6 +951,9 @@ static void iscsit_ack_from_expstatsn(struct iscsit_c=
-onn *conn, u32 exp_statsn)
->  	LIST_HEAD(ack_list);
->  	struct iscsit_cmd *cmd, *cmd_p;
-> =20
-> +	if (iscsi_sna_lt(exp_statsn, conn->exp_statsn) ||
-> +	    iscsi_sna_gt(exp_statsn, READ_ONCE(conn->stat_sn)))
-> +		return;
->  	conn->exp_statsn =3D exp_statsn;
+Since caller_subsys is pinned by the active VFS callback, configfs is
+guaranteed mounted and caller_subsys's dentry gives direct access to
+both caller_sd and root_sd. Perform the subsystem lookup,
+CONFIGFS_USET_CREATING / CONFIGFS_USET_DROPPING validation,
+configfs_depend_prep() traversal, and s_dependent_count increment
+atomically under configfs_dirent_lock without taking the root inode_lock
+or dereferencing target->ci_group.
 
-[Severity: Low]
-Should the TX-side increments of conn->stat_sn also use WRITE_ONCE()?
+Fixes: d79d75b5c518 ("fs: configfs: Add unlocked version of configfs_depend_item()")
+Reported-by: syzbot+8277294f653f005e64d8@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8277294f653f005e64d8
+Cc: stable@vger.kernel.org
+Signed-off-by: Mostafa Amin <mostafa.amin@windriver.com>
+---
+Tested on v7.4-rc4 (x86_64 QEMU/KVM, 4 vCPUs, CONFIG_PROVE_LOCKING=y,
+CONFIG_KASAN=y, CONFIG_UBSAN=y, CONFIG_DEBUG_ATOMIC_SLEEP=y,
+CONFIG_DEBUG_KMEMLEAK=y, panic_on_warn=1):
+  - Unmodified syzbot C reproducer (f_tcm tpgt_1 + f_uvc symlink unlink):
+    3/3 crashes before fix, 0/3 crashes (~1,609 iterations) after fix.
+  - Bounded C reproducer with full configfs teardown: 3/3 crashes before
+    fix, 0/10 crashes (10 boots x 50 cycles) after fix, 3/3 crashes with
+    fix reverted.
+  - Cross-subsystem regression & 4-thread SMP race suite (verifying
+    tcm.usb0 -EBUSY while depended upon by tpgt_1, UVC-free rmdir(tpgt_1)
+    + rmdir(tcm.usb0), and concurrent mkdir/rmdir/symlink/unlink across
+    usb_gadget and target): crashes before fix (lockdep + ci_group
+    null-ptr-deref), 0/5 crashes (x3 iterations) after fix.
+  - W=1 build of fs/configfs/ on x86_64 debug (CONFIG_CONFIGFS_FS=y),
+    x86_64 allmodconfig (CONFIG_CONFIGFS_FS=m), and arm64 Clang: 0
+    warnings.
 
-This patch adds lockless READ_ONCE(conn->stat_sn) on the RX thread here
-and in iscsit_handle_status_snack(), while the concurrent TX-thread
-increments in iscsit_build_rsp_pdu() (and the other response builders in
-iscsi_target.c and cxgbit_tx_datain_iso()) still do plain conn->stat_sn++.
-That leaves a KCSAN data race on the RX/TX hot path.
+Not tested: sparse/smatch/coccinelle (not installed on test host),
+non-x86_64 runtime.
+---
+ fs/configfs/dir.c | 101 ++++++++++++++++++++++++++----------------------------
+ 1 file changed, 49 insertions(+), 52 deletions(-)
 
-[ ... ]
+diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
+index 0c80feec5926..582c43929c00 100644
+--- a/fs/configfs/dir.c
++++ b/fs/configfs/dir.c
+@@ -1223,73 +1223,70 @@ void configfs_undepend_item(struct config_item *target)
+ EXPORT_SYMBOL(configfs_undepend_item);
+ 
+ /*
+- * caller_subsys is a caller's subsystem not target's. This is used to
+- * determine if we should lock root and check subsys or not. When we are
+- * in the same subsystem as our target there is no need to do locking as
+- * we know that subsys is valid and is not unregistered during this function
+- * as we are called from callback of one of his children and VFS holds a lock
+- * on some inode. Otherwise we have to lock our root to  ensure that target's
+- * subsystem it is not unregistered during this function.
++ * caller_subsys is a caller's subsystem, not target's. Since this helper is
++ * meant for configfs callbacks of caller_subsys, the VFS already holds an
++ * inode lock (and possibly caller_subsys->su_mutex), keeping configfs pinned
++ * and preventing caller_subsys from being unregistered.
++ *
++ * Do not acquire the configfs root inode lock here: taking it under
++ * caller_subsys->su_mutex or a child directory's inode lock inverts the
++ * VFS/configfs lock hierarchy (inode_lock -> su_mutex). Also avoid chasing
++ * target->ci_group, which is only serialized by target's su_mutex and may be
++ * NULL while target is being attached or detached in another subsystem.
++ *
++ * Instead, hold configfs_dirent_lock across the subsystem lookup, tree scan
++ * and s_dependent_count update; configfs_dirent_lock serializes against
++ * subsystem registration/unregistration (CONFIGFS_USET_CREATING /
++ * CONFIGFS_USET_DROPPING) as well as mkdir() and rmdir().
+  */
+ int configfs_depend_item_unlocked(struct configfs_subsystem *caller_subsys,
+ 				  struct config_item *target)
+ {
+-	struct configfs_subsystem *target_subsys;
+-	struct config_group *root, *parent;
+-	struct configfs_dirent *subsys_sd;
++	struct configfs_dirent *root_sd, *caller_sd, *subsys_sd, *p;
++	struct dentry *subsys_dentry;
+ 	int ret = -ENOENT;
+ 
+ 	/* Disallow this function for configfs root */
+ 	if (configfs_is_root(target))
+ 		return -EINVAL;
+ 
+-	parent = target->ci_group;
+-	/*
+-	 * This may happen when someone is trying to depend root
+-	 * directory of some subsystem
+-	 */
+-	if (configfs_is_root(&parent->cg_item)) {
+-		target_subsys = to_configfs_subsystem(to_config_group(target));
+-		root = parent;
+-	} else {
+-		target_subsys = parent->cg_subsys;
+-		/* Find a cofnigfs root as we may need it for locking */
+-		for (root = parent; !configfs_is_root(&root->cg_item);
+-		     root = root->cg_item.ci_group)
+-			;
+-	}
++	if (WARN_ON_ONCE(!caller_subsys))
++		return -EINVAL;
+ 
+-	if (target_subsys != caller_subsys) {
+-		/*
+-		 * We are in other configfs subsystem, so we have to do
+-		 * additional locking to prevent other subsystem from being
+-		 * unregistered
+-		 */
+-		inode_lock(d_inode(root->cg_item.ci_dentry));
++	subsys_dentry = caller_subsys->su_group.cg_item.ci_dentry;
++	if (WARN_ON_ONCE(!subsys_dentry))
++		return -EINVAL;
+ 
+-		/*
+-		 * As we are trying to depend item from other subsystem
+-		 * we have to check if this subsystem is still registered
+-		 */
+-		subsys_sd = configfs_find_subsys_dentry(
+-				root->cg_item.ci_dentry->d_fsdata,
+-				&target_subsys->su_group.cg_item);
+-		if (!subsys_sd)
+-			goto out_root_unlock;
+-	} else {
+-		subsys_sd = target_subsys->su_group.cg_item.ci_dentry->d_fsdata;
++	caller_sd = subsys_dentry->d_fsdata;
++	root_sd = subsys_dentry->d_parent->d_fsdata;
++
++	spin_lock(&configfs_dirent_lock);
++
++	if (!(caller_sd->s_type & (CONFIGFS_USET_DROPPING |
++				   CONFIGFS_USET_CREATING)))
++		ret = configfs_depend_prep(caller_sd, target);
++
++	if (ret) {
++		list_for_each_entry(subsys_sd, &root_sd->s_children,
++				    s_sibling) {
++			if (subsys_sd == caller_sd)
++				continue;
++			if ((subsys_sd->s_type & CONFIGFS_DIR) &&
++			    !(subsys_sd->s_type & (CONFIGFS_USET_DROPPING |
++						   CONFIGFS_USET_CREATING))) {
++				ret = configfs_depend_prep(subsys_sd, target);
++				if (!ret)
++					break;
++			}
++		}
+ 	}
+ 
+-	/* Now we can execute core of depend item */
+-	ret = configfs_do_depend_item(subsys_sd, target);
++	if (!ret) {
++		p = target->ci_dentry->d_fsdata;
++		p->s_dependent_count += 1;
++	}
+ 
+-	if (target_subsys != caller_subsys)
+-out_root_unlock:
+-		/*
+-		 * We were called from subsystem other than our target so we
+-		 * took some locks so now it's time to release them
+-		 */
+-		inode_unlock(d_inode(root->cg_item.ci_dentry));
++	spin_unlock(&configfs_dirent_lock);
+ 
+ 	return ret;
+ }
 
-> diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/is=
-csi/iscsi_target_erl1.c
-> index 5d59f409b2256..b4502bdafa0df 100644
-> --- a/drivers/target/iscsi/iscsi_target_erl1.c
-> +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-> @@ -468,28 +468,32 @@ int iscsit_handle_recovery_datain_or_r2t(
->  /* #warning FIXME: Status SNACK needs to be dependent on OPCODE!!! */
->  int iscsit_handle_status_snack(
->  	struct iscsit_conn *conn,
-> +	unsigned char *buf,
->  	itt_t init_task_tag,
->  	u32 targ_xfer_tag,
->  	u32 begrun,
->  	u32 runlength)
->  {
->  	struct iscsit_cmd *cmd =3D NULL;
-> -	u32 last_statsn;
-> -	int found_cmd;
-> -
-> -	if (!begrun) {
-> -		begrun =3D conn->exp_statsn;
-> -	} else if (conn->exp_statsn > begrun) {
-> -		pr_err("Got Status SNACK Begrun: 0x%08x, RunLength:"
-> -			" 0x%08x but already got ExpStatSN: 0x%08x on CID:"
-> -			" %hu.\n", begrun, runlength, conn->exp_statsn,
-> -			conn->cid);
-> -		return 0;
-> +	u32 next_statsn =3D READ_ONCE(conn->stat_sn);
-> +	u32 exp_statsn =3D READ_ONCE(conn->exp_statsn);
-> +	u32 sent, offset, count;
-> +	int found_cmd, ret;
-> +
-> +	if (!begrun && !runlength) {
-> +		if (exp_statsn =3D=3D next_statsn)
-> +			return 0;
-> +		begrun =3D exp_statsn;
->  	}
-> +	sent =3D next_statsn - exp_statsn;
-> +	offset =3D begrun - exp_statsn;
-> +	if (offset >=3D sent || (runlength && runlength > sent - offset))
-> +		return iscsit_add_reject(conn,
-> +				ISCSI_REASON_PROTOCOL_ERROR, buf);
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261204-fix-krn-2026-0008-aea167dcd992
 
-[Severity: Medium]
-Can offset >=3D sent reject a valid Status SNACK when begrun equals
-next_statsn and runlength is 0?
+Best regards,
+-- 
+Mostafa Amin <mostafa.amin@windriver.com>
 
-Because conn->stat_sn is randomly seeded, an initiator sending an
-explicit BegRun =3D ExpStatSN (equal to conn->stat_sn) with RunLength =3D 0
-when no unacknowledged statuses exist skips the !begrun && !runlength
-branch and hits offset =3D=3D sent.  iscsit_add_reject() then returns -1 and
-iscsit_get_rx_pdu() tears down the connection instead of returning 0 with
-nothing to resend.
 
-Changing offset >=3D sent to offset > sent allows offset =3D=3D sent with
-runlength =3D=3D 0 to produce count =3D=3D 0 (while still rejecting nonzero
-runlength) and removes the need for the exp_statsn =3D=3D next_statsn check.
-
-> -	last_statsn =3D (!runlength) ? conn->stat_sn : (begrun + runlength);
-> +	count =3D runlength ? runlength : sent - offset;
-> =20
-> -	while (begrun < last_statsn) {
-> +	while (count--) {
-
-[Severity: High]
-Can a remote initiator still make count arbitrarily large by reusing a
-Text command?
-
-In iscsi_target_rx_opcode(), an immediate empty ISCSI_OP_TEXT PDU with
-ttt !=3D 0xFFFFFFFF reuses an existing iscsit_cmd on conn->conn_cmd_list
-without consuming a session tag, and iscsit_build_text_rsp() increments
-conn->stat_sn++ on each response while overwriting cmd->stat_sn.  With
-ExpStatSN held fixed, next_statsn - exp_statsn can grow well past the
-command depth.
-
-A single 48-byte Status SNACK with BegRun =3D 0 and RunLength =3D 0 then ru=
-ns
-count iterations scanning conn->conn_cmd_list under
-spin_lock_bh(&conn->cmd_lock) with no cond_resched() and prints an
-unratelimited pr_err() for every missing StatSN, repeatable on each
-subsequent SNACK to starve CPU and flood the kernel log.  Scanning
-conn->conn_cmd_list once for StatSNs in [begrun, begrun + count) (or
-capping count and ratelimiting pr_err()) would avoid this.
-
-Separately, the new iscsi_sna_gt() check in iscsit_ack_from_expstatsn()
-also wraps and drops valid ExpStatSN updates if conn->stat_sn advances
-more than 2^31 + 1 ahead of conn->exp_statsn.
-
->  		found_cmd =3D 0;
-> =20
->  		spin_lock_bh(&conn->cmd_lock);
-> @@ -499,9 +503,9 @@ int iscsit_handle_status_snack(
->  				break;
->  			}
->  		}
-> -		spin_unlock_bh(&conn->cmd_lock);
-> =20
->  		if (!found_cmd) {
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			pr_err("Unable to find StatSN: 0x%08x for"
->  				" a Status SNACK, assuming this was a"
->  				" protactic SNACK for an untransmitted"
-> @@ -510,20 +514,22 @@ int iscsit_handle_status_snack(
->  			continue;
->  		}
-> =20
-> -		spin_lock_bh(&cmd->istate_lock);
-> -		if (cmd->i_state =3D=3D ISTATE_SEND_DATAIN) {
-> -			spin_unlock_bh(&cmd->istate_lock);
-> -			pr_err("Ignoring Status SNACK for BegRun:"
-> -				" 0x%08x, RunLength: 0x%08x, assuming this was"
-> -				" a protactic SNACK for an untransmitted"
-> -				" StatSN\n", begrun, runlength);
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->i_state !=3D ISTATE_SENT_STATUS) {
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
->  			begrun++;
->  			continue;
->  		}
-
-[Severity: Medium]
-Can breaking out of the conn->conn_cmd_list scan before checking
-cmd->i_state skip a valid StatSN?
-
-An earlier in-flight command allocated by iscsit_allocate_cmd() has
-cmd->stat_sn =3D=3D 0 until status transmission, and an unsolicited NOP-In
-keepalive in ISTATE_SENT_NOPIN_WANT_RESPONSE copies conn->stat_sn in
-iscsit_build_nopin_rsp() without incrementing it.  In either case the
-loop breaks on the non-ISTATE_SENT_STATUS entry, skips begrun, and
-silently fails to retransmit the later command's status, stalling
-initiator error recovery.
-
-Reading cmd->stat_sn before taking cmd->istate_lock also races with
-concurrent TX-thread assignment of cmd->stat_sn.  Acquiring
-cmd->istate_lock inside the list_for_each_entry() loop and matching
-cmd->i_state =3D=3D ISTATE_SENT_STATUS && cmd->stat_sn =3D=3D begrun (as
-iscsit_ack_from_expstatsn() does) avoids both problems.
-
-[Severity: Medium]
-Can checking cmd->i_state !=3D ISTATE_SENT_STATUS silently drop a Status
-SNACK for an already-transmitted status PDU?
-
-The TX thread advances conn->stat_sn and transmits the status PDU before
-updating cmd->i_state to ISTATE_SENT_STATUS:
-
-TX thread                         RX thread
-iscsit_response_queue()
-  iscsit_send_response()
-    iscsit_build_rsp_pdu()
-      cmd->stat_sn =3D conn->stat_sn++
-    iscsit_xmit_pdu()
-                                  iscsit_handle_status_snack()
-                                    next_statsn =3D READ_ONCE(conn->stat_sn)
-                                    ...
-                                    cmd->i_state !=3D ISTATE_SENT_STATUS
-                                      <-- skips status, returns 0
-  spin_lock_bh(&cmd->istate_lock)
-  cmd->i_state =3D ISTATE_SENT_STATUS
-  spin_unlock_bh(&cmd->istate_lock)
-
-If the initiator sees a digest error on that PDU and its Status SNACK
-arrives in this window, iscsit_handle_status_snack() accepts the range
-but skips cmd while it is still in ISTATE_SEND_STATUS.  The SNACK is then
-lost and recovery stalls until a command timeout or connection recovery.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204184320.7105=
-9-1-bugs@stellman-greene.com?part=3D3
