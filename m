@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796436790;
-	b=TEiRFp055qqPC65Zee4vCgKmywed7WXlRFUpL/nD0JJlMfng/YzFVdmJbAtmroLuXnj1
-	 AfDXqikNpmtWIXUb79Z5IED5JGmx9JQoY+oFoeMsH/G8ft2IJzyxIJfpaxfMHwvZNPvCM
-	 +KANXd9Z2+TTnkwsuQyK/T9q1iMbPqLlSgN061MJ9yNWb08qqPUj/ces7twdGjkaJRBOy
-	 ZGQJXgDuxTzbwq4ZG4i77/f5TQdSUS1kDcUjpudcD9Xt6RxUVZurYGCHzWwHOsmZ7YNzE
-	 dVQVlu7b8O6AzXG3O9K/4smGkKU76NZ+rGslq2Bb1Z2yZkxKykUSEzU8hIxBiVCHi0Q==
+	t=1796451565;
+	b=l0DGJyLDRMRkxKhP3piOjs1zhgeCoMXlsm1UW1hMkEdQ6levHS8c75C90yhEvqX8/G6r
+	 Sb3TJs2tggUwz5b2ehXpkMYYTZ18WKFBcPEzY32knfQIPrzehzSa1BWuj/cPwiUVJeyFC
+	 apNGyADOpwGhPex0vg2x+U7u0FcEMvleJm85KZAs9nOoh0PdS7zCetUu8ZDWJod4QIe7D
+	 U0iIANyH4+r2ECHO9QrKYtPNoEBoFOaFINteAMznEXVaMyETmYc09la/+yXjvPVMM0gTJ
+	 wetun+ixYgQRUmB90pxycLLS4btsdKlskMEUkIraBrXvbiEPn4eR8eeIfFdTQb2il8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436790;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=oggpT4d94/z0xQdTHB3iaCU0UM0ZAUkTH1QnFIqiVQM=;
-	b=QEFcgi7qMZc0168BeSix4/K5ryUGJuPQ3VnIdRWlo1dtx9DkZIbNuL+In+N9BAIsh7E3
-	 JE/0rbvdrWgIkAn277iE5QEb7Ao8sjCWxRqo+G1zmPRJp56JYv0xU71uIjA4X8n03NxMa
-	 xGQG+9LtaT5WfeE2k+KWTRJiRaYpLrNjOVE/qNCqCSSvckyP7hYLJsqHWuFdFYC35Cgpy
-	 9dYO+pBK+46da3INiUCkjIPvZxLn9l9qLdMVmM6E4QGCjqUhj6fAvuj4yUd12sJ83ZQ7F
-	 T/yIXp3aJJvA0VCCtd5uaPId0oTS1DKo10H4dQf+KVaYOXdsAZg1zGcbVIMU3qrTaYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451565;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
+	b=iLoVXI1bGGmlDL2J0NvIAA6vmZF1Xk1lTDUCulkyY6zTaICxUwpR8dg09bWbBfImKj7r
+	 Yn/YtgzkFCw9WMTNMr+HR/J2IypClgM1YEn6UNHAzh3hrb6urlMBL+kM1jlv2PXzwnlry
+	 YseHdonN7Bdp6skUeGRzD8hpVPy8lYGIfVs32jecE+y8utHc+MO8VRqkqOt49jXaZCDvH
+	 OteHl5Cvd3j/FdwM0Ur8tcOPZbKaiPmT9y1xPy2qqNq5P80X28qLSC0sKF10bGC083k89
+	 GrBHdmnpiUkBd5AxmbJ+dM1wf3LhbtzplbdN2ruAPjggAz1DtwBHGTzndd/wLgO7TAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEafcPmU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8450A606A322;
-	Sat,  5 Dec 2026 02:13:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D595A606A322;
+	Sat,  5 Dec 2026 06:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D595A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEafcPmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002A31F0092B;
-	Sat,  5 Dec 2026 02:13:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796436790;
-	bh=oggpT4d94/z0xQdTHB3iaCU0UM0ZAUkTH1QnFIqiVQM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mEafcPmUGUgBqyR1BsLALTH4vRmvHydNQaBrUl3Bue0YSodjv9eqgukB7WZXBxXMm
-	 +a8hpghI8AO0yQjPasDONLEHeU1Da1PCVW2p1lxMq0UZ7/f4lJdLZfqSYR9PXgTRjC
-	 4rsiO//0WR8PAIZ7bCKrhWgayfSuZFaFB2M+yiT/zCKhMG9RA/og0vu+4vorqDSplu
-	 yVO1n5v8kCEop8J/sV0alaiMjuP+ylPqQmYnrPAWZmmWHTv15/LzynR2Rl5IgSzbvc
-	 3OiVI238degF1uTWTdWvykFpBrDd9+U/JqcudryI4ykVIAeIQL+PVlOYjL00Qumma4
-	 o1bNDAg3TAeyg==
-Message-ID: <sashiko-outbox-250936@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] configfs: avoid root inode lock in
- configfs_depend_item_unlocked()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mostafa Amin" <mostafa.amin@windriver.com>
-Cc: target-devel@vger.kernel.org, linux-usb@vger.kernel.org
-In-Reply-To: <20261204-fix-krn-2026-0008-v1-1-6dabad0e1a40@windriver.com>
-References: <20261204-fix-krn-2026-0008-v1-1-6dabad0e1a40@windriver.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 02:13:09 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=XL9ymJYN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796451561; x=1796710761;
+	bh=JVVdgbBsFVp2A4Pce9IozbLZUq8drKzTLUykB1joefw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=XL9ymJYNYMnPDveC24wEcUedLz+vMSIUMTVHm8NViS5CwX6ln7QsXvMTkjg4ojdFL
+	 +feS4ga/Gr3bwFLoCV6afq/4eNkG+sFIgfmSgUh7vJdku6woRV0C9b1fY49dX9Y7pr
+	 W2QmUg5PiuIYPo5Ez/iwxkk1VHVqQO+kIjtGKnENpUjinHAL9KKth0IDhIBjEGSLzW
+	 F4erG+Vy6t5VHb8fcs84G8eAXPmZPzuwTwiS7RYg1IdhWzYYYQlKt7L27aMRDy8sDf
+	 GFwKOT+o1IVACI8KSsyAGn4hVjEotDmhaMFCsr3u6qLhepyPVvSMSF1RLGM75Z+wU5
+	 qc9jmmTAET4zw==
+Date: Sat, 05 Dec 2026 06:19:19 +0000
+To: "mkp@kernel.org" <mkp@kernel.org>
+From: "Shu Takahashi (Velcore Consulting Inc.)" <kq5y@proton.me>
+Cc: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>, "target-devel@vger.kernel.org" <target-devel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: [PATCH] scsi: target: iscsi: Enforce per-ACL authentication on both security stage paths
+Message-ID: <20261205061915.36777-1-kq5y@proton.me>
+Feedback-ID: 166749768:user:proton
+X-Pm-Message-ID: 7c92678752364715cbed9e77250aee7d1981e912
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -59,96 +60,65 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] configfs: unbounded recursive subsystem scan can overflow
-  kernel stack
-- [Medium] configfs: global spinlock held across full multi-subsystem
-  DFS on depend
---
+From: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
 
-commit 6f55b77b8b9ee91025222b4609539b128dd1c300
-Author: Mostafa Amin <mostafa.amin@windriver.com>
+Since the authentication attribute of an ACL was added, a portal group
+that does not require authentication can hold ACLs that do.
+iscsi_target_handle_csg_zero() refuses an unauthenticated login to such
+an ACL on only one of its two paths: a request that goes on to
+iscsi_target_do_authentication() is not checked, so the ACL's
+requirement is not enforced there.
 
-configfs: avoid root inode lock in configfs_depend_item_unlocked()
+Do the same check in iscsi_target_do_authentication() before it hands
+the request to the authentication code.
 
-This commit removes the configfs root inode lock and target->ci_group
-traversal from configfs_depend_item_unlocked(), replacing them with a scan
-across caller_subsys and all other subsystems under configfs_dirent_lock.
+OpenAI Codex and Anthropic Claude assisted discovery, analysis, fix
+preparation, and validation. The submitter reviewed the code and
+results.
 
-> diff --git a/fs/configfs/dir.c b/fs/configfs/dir.c
-> index 0c80feec5926b..582c43929c00d 100644
-> --- a/fs/configfs/dir.c
-> +++ b/fs/configfs/dir.c
-> @@ -1223,73 +1223,70 @@ void configfs_undepend_item(struct config_item *t=
-arget)
+On the fixed kernel, unauthenticated logins to CHAP-required ACLs were
+refused. Correct one-way and mutual CHAP, deliberately unauthenticated
+ACLs, demo mode, and discovery behavior continued to work.
 
-[ ... ]
+Fixes: a6e0d179764c ("scsi: target: iscsi: Control authentication per ACL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shu Takahashi (Velcore Consulting Inc.) <kq5y@proton.me>
+---
+ drivers/target/iscsi/iscsi_target_nego.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-> +	spin_lock(&configfs_dirent_lock);
-> +
-> +	if (!(caller_sd->s_type & (CONFIGFS_USET_DROPPING |
-> +				   CONFIGFS_USET_CREATING)))
-> +		ret =3D configfs_depend_prep(caller_sd, target);
-> +
-> +	if (ret) {
-> +		list_for_each_entry(subsys_sd, &root_sd->s_children,
-> +				    s_sibling) {
-> +			if (subsys_sd =3D=3D caller_sd)
-> +				continue;
-> +			if ((subsys_sd->s_type & CONFIGFS_DIR) &&
-> +			    !(subsys_sd->s_type & (CONFIGFS_USET_DROPPING |
-> +						   CONFIGFS_USET_CREATING))) {
-> +				ret =3D configfs_depend_prep(subsys_sd, target);
-> +				if (!ret)
-> +					break;
-> +			}
-> +		}
->  	}
+diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscs=
+i/iscsi_target_nego.c
+index ccd468e..b7b7c85 100644
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -767,6 +767,17 @@ static int iscsi_target_do_authentication(
+ =09if (!param)
+ =09=09return -1;
+=20
++=09/*
++=09 * A request that carries authentication keys comes here without the
++=09 * AuthMethod=3DNone check in iscsi_target_handle_csg_zero().
++=09 */
++=09if (!strncmp(param->value, NONE, 4) && iscsi_conn_auth_required(conn)) =
+{
++=09=09pr_err("Initiator sent AuthMethod=3DNone with authentication keys, b=
+ut Target is enforcing iSCSI Authentication, login failed.\n");
++=09=09iscsit_tx_login_rsp(conn, ISCSI_STATUS_CLS_INITIATOR_ERR,
++=09=09=09=09    ISCSI_LOGIN_STATUS_AUTH_FAILED);
++=09=09return -1;
++=09}
++
+ =09authret =3D iscsi_handle_authentication(
+ =09=09=09conn,
+ =09=09=09login->req_buf,
 
-[Severity: Medium]
-Can scanning every registered subsystem with recursive
-configfs_depend_prep() overflow the kernel stack?
-
-Previously only target's subsystem was walked, but now any cross-subsystem
-call (or -ENOENT miss) recurses into unrelated subsystems with no depth
-limit.
-
-In drivers/hwtracing/stm/policy.c, stp_policy_node_make() creates child
-groups whose make_group callback points back to stp_policy_node_make(),
-allowing arbitrarily deep directories.  Walking a deep tree there overflows
-the kernel stack while holding configfs_dirent_lock.
-
-> =20
-> +	if (!ret) {
-> +		p =3D target->ci_dentry->d_fsdata;
-> +		p->s_dependent_count +=3D 1;
-> +	}
-> =20
-> -	if (target_subsys !=3D caller_subsys)
-> -out_root_unlock:
-> -		/*
-> -		 * We were called from subsystem other than our target so we
-> -		 * took some locks so now it's time to release them
-> -		 */
-> -		inode_unlock(d_inode(root->cg_item.ci_dentry));
-> +	spin_unlock(&configfs_dirent_lock);
-
-[Severity: Medium]
-Does holding configfs_dirent_lock across the full multi-subsystem walk
-introduce a lock-scalability regression?
-
-Previously the spinlock was held only while scanning target's subsystem.
-Now a cross-subsystem call like usbg_make_tpg() in f_tcm.c walks all of
-caller_sd (the entire LIO target tree) and every preceding subsystem in
-root_sd->s_children, visiting all attribute and directory dirents.
-
-Because configfs_dirent_lock is a global spinlock serializing all configfs
-lookup, readdir, mkdir, rmdir, and depend operations, holding it across
-all mounted subsystems stalls unrelated configfs users and increases
-scheduling latency as configfs trees grow.
-
+base-commit: 28a23309c8e40d651faf4cc3cc9b71458a11b987
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-fix-krn-20=
-26-0008-v1-1-6dabad0e1a40@windriver.com?part=3D1
+2.56.0
+
+
