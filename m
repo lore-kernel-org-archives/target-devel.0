@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453762;
-	b=XkoH8o0UoOUuPHYSEV5Rgq5WridvJFESiIi+kV8XhmNid4GG+YTqsDGzKwVleM1ggvNE
-	 FJi8PZ0phz7ePYVywMX+WJE5PaipYvzncaZ+lX18+x1+DfQbNfVIkon1g3skuJIrMDjvw
-	 s5Ah/DB3MBjdK+x3DRm+V2t17+GbOKJSKmbphuLXUT3LBtPR+oCoIOeFaxEz2LV2ETPN0
-	 EaTsrDRnOnzhzeFaR+Ol+jsnaAIYnwvvCxwAB/O1IDiE7GbOx8e6fePPj9qsChbgioz8d
-	 jJdxMFuJHflB7IPPQ+pO/6bWPq1TUlw+tBqPzkroMBJNiL9WqPiDzKRby7LN6GEkymg==
+	t=1796464492;
+	b=FKnwivFKFCKZVEebyudwtYT+BRIQytNTiTbx3dZiYiaL6sGxlU1IbZjvWLF+Jbh8iXcA
+	 /k3FNtuXWlrIJSjTecwDz3GxXBDtNjFDSC+kdgU0CVzcBn5i/aMX9FfKgHyhOQrKwQvlL
+	 CjM9FmrTX7q6TX3/wV+xX82VTg+NGF3bqXyg25LPIvKS2SYha1ER9YVsXHXqxbticF0SD
+	 7f63HMEX3DEZwaiB5736sfRAA9JuFM40zUsw4QEX76krwztQ46Z3L3S6j3eyujywSq7Lb
+	 PGwNzOOb+U/2fRzLCNEA3YkzhFDRb0oSI5domBVyeGVSzuktI75hf7CLGzxtuWalXzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453762;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=u0+11bN4nPBxmRvo4j2rUlfWNI5wsUgv0mk65c32KO8=;
-	b=yrtvZWJioSOWY6yXCuNBIJa/Grw7PETMiFf+RMIYRSYS4QV6hfSFSgcnxRAHbHHMiLCT
-	 mFAwnE5pc8bR+SsGzPOfzTkWDkjFG+y1lTzGELgnGxMPjueTtJD6DqS/xVROrY4eihXaS
-	 kfC37xkFar1zWH7h41vq3UAvlgE9GFkSl0TUOVScOJdHbKgGjlKfsJ1PHonyAN0bjzJ3V
-	 hIEHBCQNqlqEVwJ8tsRZ0rLQGIblql3uP2WJVQhABGtMSGEdecC7qTj2tn4+6BXRMOXbz
-	 vSQN+JTLTQTu9nMpWxnQeN9J/iTensmSo8ASK+cXlpQAf1YuUzd04oT4VFa5ZPw6Kjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464492;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a7k9iMvANq9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=;
+	b=vPjuPjTHSE4DWfIIt4IwXEr+jhQQLU4N/kpBbH2KQy0Gce/qUM3wxoY5Jq5MyTNwQgIv
+	 CsS/YygqzTsjZLwJdEVcIJRuDSFPFYMH60qHwvgHqr0aAuG+4U3M+YP5kr9SoZY0X7/aS
+	 wcUxi2NDnZWvOBhJuGTtATqjANmVHl0BGEwKEcUTE2kXpmmDUuK2oBoq2Eqg/RmKdsAm+
+	 8FynodUxFqy5+qw+l9trZKRCgssEhJ6egPpB8uAX3fyEPIx3UjOPsGVxsql5PTnxNhf/b
+	 nubCLab/5Y9GnRN0RLipH0HAgk1SC8qQEXa94i9h9gdheCRacomDpVD6c27qiNvsrJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6THnzSc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5863F606A691;
-	Sat,  5 Dec 2026 06:56:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6THnzSc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FFE81F00A13;
-	Sat,  5 Dec 2026 06:56:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453762;
-	bh=u0+11bN4nPBxmRvo4j2rUlfWNI5wsUgv0mk65c32KO8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A6THnzSc4vfKu9tQabyz3EKWYU23c8Mq9Y6IhBFn/HfcZF8Q57X2KaTtKLl0hHEqu
-	 TPIoXLgwk7OmDYzrl7800kQFEd+Dtgxnd97a9AGR3ZZFlwtiPSgXAYGGJ8b3Lq57SZ
-	 jEbnCMolfkgXdUgb2t9/kh3M7D45jW1Qdg55TU1AzAprfWrYH/Ivn3kSs5cSD9oqKZ
-	 Ojk/YWOWUU/sCiZ8e1ekev+KmHsWdjuIphfEO9nj2k2475z4imM/HHnc7ClfX9+UnS
-	 o9xQln9HzuHW0qByQpAGNwlKVuxVOklZ7ylWvqjmnJTE7/PLo1J12SUN6r5CGDVVk4
-	 CmeiL+SL2NV4Q==
-Message-ID: <sashiko-outbox-251163@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 9/9] scsi: target: core: Fix PRgeneration race in
- REGISTER AND MOVE
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Praneeth Balasubramanian" <praneethb2002@gmail.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261205063229.2518424-10-praneethb2002@gmail.com>
-References: <20261205063229.2518424-1-praneethb2002@gmail.com>
- <20261205063229.2518424-10-praneethb2002@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 06:56:01 +0000
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB6D1606A322;
+	Sat,  5 Dec 2026 09:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=a7k9iMvANq
+	9QIWcRxs+aaarV+e7khxH7itN/IRsLKH8=; b=bxPnlonDDvIAfidmd4Fx7StE43
+	pLeeqa+fAJE0ba3N97Z1YGf6A7TZdmSKuMApTZsAuT4CR/ecegdeapDMEin5zpTU
+	Ph3/gI0QGSMoyzx9oHeMIi/48NnCbDR1uu+l3RInhxaKCiGGHMMJVRjbTvLphzRk
+	k0RJszI2W5I/WrFng=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDWFPpY3xNrhhaTAg--.19641S2;
+	Sat, 05 Dec 2026 17:54:41 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ram Vegesna <ram.vegesna@broadcom.com>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] scsi: elx: libefc: Initialize the virtual port list lock
+Date: Sat,  5 Dec 2026 17:54:31 +0800
+Message-Id: <20261205095431.114279-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -60,72 +60,58 @@ List-Subscribe: <mailto:target-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDWFPpY3xNrhhaTAg--.19641S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFWxGFykZrykWF1rZF4kCrg_yoW8Gw13pF
+	4fGryjkF98Ga1xCw4DG3sa9rWjvan29FW2kayq9347ur98CFZa9Fn5t39F9F18tF97Aa95
+	tFyDtF1UJa98AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBjb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j8eOJUUUUU=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUSCWsS11p4HgAAsN
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] scsi: target: Fixes tag cites c66ac9db8d4a instead of
-  80bfdfa92481
-- [Low] scsi: target: commit message misstates why dev_reservation_lock
-  is dropped
---
+The virtual port helpers protect efc->vport_list with vport_lock, but
+efcport_init() initializes only the list head. The dynamically allocated
+efc object therefore contains an uninitialized spinlock. Taking it during
+virtual port teardown can trigger a spinlock debugging failure.
 
-commit e83f3eaab7fd314e9d7dc42d01ed8d39bfaed9af
-Author: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Initialize vport_lock alongside the list before any virtual port helper
+can use it.
 
-> scsi: target: core: Fix PRgeneration race in REGISTER AND MOVE
->
-> __core_scsi3_add_registration() increments dev->t10_pr.pr_generation
-> with no lock held when it runs for a REGISTER AND MOVE. The old comment
-> says dev_reservation_lock is already held in that case. That is not
-> true. core_scsi3_emulate_pro_register_and_move() drops the lock before
-> calling core_scsi3_alloc_registration() because the allocation can
-> sleep. It only takes it back afterwards.
+Fixes: fcd427303eb9 ("scsi: elx: libefc: SLI and FC PORT state machine interfaces")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/scsi/elx/libefc/efclib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[Severity: Low]
-Is this description of why dev_reservation_lock is dropped accurate?
+diff --git a/drivers/scsi/elx/libefc/efclib.c b/drivers/scsi/elx/libefc/efclib.c
+index ceec0e2a0266adb3b3474e080cf0f263a744c28d..94a0022b55ea6eea9b4a8baa7fe98bae595d62da 100644
+--- a/drivers/scsi/elx/libefc/efclib.c
++++ b/drivers/scsi/elx/libefc/efclib.c
+@@ -26,6 +26,7 @@ int efcport_init(struct efc *efc)
+ 
+ 	spin_lock_init(&efc->lock);
+ 	INIT_LIST_HEAD(&efc->vport_list);
++	spin_lock_init(&efc->vport_lock);
+ 	efc->hold_frames = false;
+ 	spin_lock_init(&efc->pend_frames_lock);
+ 	INIT_LIST_HEAD(&efc->pend_frames);
+-- 
+2.34.1
 
-core_scsi3_emulate_pro_register_and_move() calls
-core_scsi3_alloc_registration() with all_tg_pt=3D0, so the registration is
-allocated with GFP_ATOMIC and the sleeping ALL_TG_PT=3D1 path is skipped.
-
-The lock drop came from 80bfdfa92481 ("target/pr: Use atomic bitop for
-se_dev_entry->deve_flags reservation check"), not from a sleeping
-allocation.
-
->
-> The unlocked increment can race with core_scsi3_pr_generation(), which
-> updates the same counter under dev_reservation_lock for a plain
-> REGISTER. Both updates can read the same value and one increment is
-> lost. READ KEYS then reports an incorrect PRgeneration. The effect is
-> functional only and it takes a remote initiator to trigger it.
->
-> Always take the generation from core_scsi3_pr_generation() and drop the
-> register_move special case along with the stale comment. No caller of
-> __core_scsi3_add_registration() holds dev_reservation_lock here. The
-> register_move=3D0 path in the same function already calls
-> core_scsi3_pr_generation() in this spot, so taking the lock cannot
-> deadlock.
->
-> This was found by an LLM-based audit that checks code against the rules
-> stated in kernel comments.
->
-> Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-
-[Severity: Low]
-Should the Fixes tag cite 80bfdfa92481 ("target/pr: Use atomic bitop for
-se_dev_entry->deve_flags reservation check") instead of c66ac9db8d4a
-("[SCSI] target: Add LIO target core v4.0.0-rc6")?
-
-In the initial LIO import, core_scsi3_emulate_pro_register_and_move()
-still held dev->dev_reservation_lock across
-core_scsi3_alloc_registration().  Backporting this patch to a kernel
-before the deve_flags commit would self-deadlock on that lock.
-
-  Fixes: 80bfdfa92481 ("target/pr: Use atomic bitop for se_dev_entry->deve_=
-flags reservation check")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205063229.2518=
-424-1-praneethb2002@gmail.com?part=3D9
