@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796574763;
-	b=ROdKt+9qqOAO1lt+LgBlQEFuzqnXUAeFXQpkgOOu6uthIqAyFSUMZapX4AHrGi3F2whq
-	 61X4GxvM21JSp2Fl4Hn3hUzzvFXBUvJgbuqxkXh/X17YgRYK7VlhJ+s743TXoYPIgX8eH
-	 6HS8C6ha54gIG4Co1eFpXGh7LX7IsoL7pa4rh1mzCRedb/CT7gBMPJwBRRsDiVhukGtNW
-	 8WcORwFBTnC7ItvggpSPsCgZ1VgMrnZI/fcLPeMWLhSJAQz9Hq3nt1iMSnGkQeoTu2G3r
-	 waGKLwAGjS/jDBSRaCS5fKQERWJ7/1ksjovdFXX3X4A8oEh/9wV8JJbJRQ+sXNVwb3w==
+	t=1796574764;
+	b=YCtz/hbuEIRFqiR82U2sdajEaJd3l9hVi8npg761HyXpy1IpPMcP1CKVQX7kTM/2fkIP
+	 skm1ZOxKYV+ZucktT1QSvTplceaCwXEOFqY2lM08s++UIvDUf/oHM3/BLDP4aA70R31s9
+	 AHW8moElZorI+XK63c6X+Ep29tzXvnMpcC9zzDMcmqt34vf7TcIXNtkODWZFpWVW8I/Q2
+	 8om8bXRDO0bZZHCPY+ahd6+dR4Ig4EHPkf6Yuurk8KjAipUAr3hEQsIkEeQhHFSBKns82
+	 GIyP4uEGBhvpY9uqKIRXMuxkGxJnQcyD/u7WPxdZTB22fhc0u/JaPctcSmJbl+46q7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796574763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796574764;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p0WpNUBeyXp17qKYL4BrXKc7bW2ZUUsZAOuH6Ws5Q/8=;
-	b=wPYG4g/+n2b4tfs7IsxVPSd01Ave+Yha+Ff+yuLZhElElejSADjOsG8dOMfqHD/HCjS/
-	 Z7ZsJOZWVQq8hYTKI+mrwIg/pRQEnQl/E8F1NvdN4PFXjehD6irsAvB5oYeyxeIULPqps
-	 y8ptWGMHM7p1q74lTz5UV2bCIKYR2xZ/0B/0bQq7CJjqtxqKCdD/aUNGc79cI0ARbjdww
-	 hiqQr4MvnYD7vw35XcQheCenLekQEW6EogjGRmuIQLTAXcF0grZ6VGF7COpHEhlF3Hw9Q
-	 NmwAneHfJZGoq/Zwg0dZ9J4lviCVgJal2bhvksGAfh31ND7onJzIi5ovqYzYnDyz3HQ==
+	bh=CpBP9u2nP9TuD2vET26W2bW8r1y7CYUMpdmt+uASVuY=;
+	b=lmR6Fsvtpmws2Y1wYgNpTYcXHKuQQ5WoKVk0ZEOsE583Hsxe5/WDPIuVmKJ02iv5DS9x
+	 O9YinG/6Kb8RydoZCsKOzuQ7PRTS+Pf+IAn2XukFNvrr4ApXgb8RubqPNtJje66To8iDg
+	 jZg/r0aCB3cKpQTO5GzQ6Vt7waHSZMrZbeROuPfvTM8tUhQNSNj9OS6f+bOsLa5oEN7Tp
+	 KWIkcWjZBrLyba8cCBmMQkZcaeKv0PTUK9Xcx0tzPP64Ob2OasLfvFMVmuEaIHLlfO/Lz
+	 Zlx6lRQtPllylVJEBRQz4IoKEKRhQHyBMEKPeV/XgtYWCnNBmK7T6TDB/rFT5uoU80Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="QSLNT/h4";
-	arc=none smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QaR8beOQ;
+	arc=none smtp.remote-ip=209.85.222.170
+Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1AD606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF8B606A33E
 	for <target-devel@vger.kernel.org>; Sun,  6 Dec 2026 16:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1AD606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF8B606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QSLNT/h4
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9217fbf97fbso29039336d6.2
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QaR8beOQ
+Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94a7badcc59so252845185a.2
         for <target-devel@vger.kernel.org>; Sun, 06 Dec 2026 08:32:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796574762; x=1797179562; darn=vger.kernel.org;
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796574763; x=1797179563; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p0WpNUBeyXp17qKYL4BrXKc7bW2ZUUsZAOuH6Ws5Q/8=;
-        b=QSLNT/h4H1Yiz/YE3ilbNnm4M8k8HVQ1XXoFWIJVHAK+AWFGDrqvQXQaFZObLd6Sl7
-         k7PDwyIl0gNm+dbXkSI6Ns1Wfb64+oeGWAYBwWq3YUOnH7e0P9ISNvGs0vny1oW+Nh4L
-         Op3Zcmx9BnjkYoNbX4S9OajMUGgtTyRCvjf+XwUUQbtCfSzGAu6oPK+YZuwRK0bA7XnU
-         GYnzRWIec+4WKiAPuMjnGBWtxZ02kc4arzvgusPZjyWgM8E1oxxAitCldrm5AzLmkvL2
-         JhZpiyrWgjhW7JsLEmKrYewMT3ktVAJiQ2Byl6+nWTpQQ6cXiY9vUFJhpo5TZW1nafA5
-         xTvw==
+        bh=CpBP9u2nP9TuD2vET26W2bW8r1y7CYUMpdmt+uASVuY=;
+        b=QaR8beOQMTcewRUpBgzlH66bA1tL3P0DBzqekTE4my3e8+pAdYQ4fXhMtzNvr6smKE
+         GWHrE4uhYL5Pj3fPj801f3wCM9oWsDXtKs2rfFPXmMQYVGlSgNNyNL+Z3eFJT8Vvqn0E
+         ywsgf6iai+9B5cozcUYgdxWHjw8cpkTD+barBanQBgLY12Szz5CqtIcNVul4N/4QuMCe
+         8ZCFsTzEXrm5unPF3C4N2D/U/bkLMMtueEV+tZItcRl53cVWNRH5/I2OwzipCZLQroCD
+         f7IR5P9YsRF6Bld8BJOADwoHX4t6VbUh/TNI4zPkf0gsrCm/LgREucX73ha7DLYR4kO7
+         EnBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574762; x=1797179562;
+        d=1e100.net; s=20260707; t=1796574763; x=1797179563;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p0WpNUBeyXp17qKYL4BrXKc7bW2ZUUsZAOuH6Ws5Q/8=;
-        b=ApLGcOnNssrcDjZp3fD/B9KC4k6iVw7ocjqOG7JEiZ+3W5mxtz1uJRJTd9YVnh5Cjt
-         mwxldBEvmR66wV/L5vcRgHGh2RTXqowq9FcNsqk/v++vU/+T3opu8kQ2SrzpTvQI8Jhj
-         5VoK5KNz10dxFLQ73/gr49zLBozYZSEjO0nJfLwPVKGh5pJumsEDrn103WEFd3UIISUU
-         gHZ/PsGx1I/W80HQTwQ2bTZK7DBQtWiz0Da2CHtY5k5NjOkiEzIkFfGSpWXND5dj4CX+
-         HcH1usScMJDQqwS5imO25On+2+e20IjSFoOZ4DKmmjqIXXNQxMC5x2dNFSgpnmDt8R6R
-         Kamw==
-X-Forwarded-Encrypted: i=1; AL+hErEvcLhFlnd2Ld614pWuLAb+BimWhWv/GvKMxT8FLgF1MyAkt/ixyNOoH4ICoqsCAk3447e+AKGXP/yMVdk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNraA78X1w1+7s9nbiv6A2EOuoTtQGZI8+Y/28URYTUCLF8hPA
-	v8Nx/ZpDC8ebWIhPAIRF6eqLXyeerQvvClKOS1eARImv99p2Il2Taa+5dHYPBb84fLI=
-X-Gm-Gg: AZFdTZcE03rlpYrq5/4fLwZiY7VTtghqyN2eP3KBHOm1OAWFJiNJ/UjwAY/SGmVYLXu
-	OEJpa23kgih2E9+29kZEMBsz8wGfp+PlqKopYuupH5kPkVGnpb2O+POdrbVJdCpeA5c0pVooIVz
-	c8k+M9A3GyiBWkM/ilFmwGv0r3dkbKgz4muiLec550G1asHgQlFZtog37m0oPKd4rBYqyfQ9LkY
-	oJ/Gf48rAmsLyldIHphozBvd4zai7L8NlemW6M3YhhI/yNwvoy+4Yq4BxmGCCOGY2y13Rzxwxwm
-	rdPllmtbqzvilmVfp707iWSOWkm4ZyB5HCYZIBV+SpQIltit2NWrRpf/VX4FGluEzh7RauTRlnA
-	PepuSguVaKqFsuKpovjfLyNnFv0Cq/TYAHCiCYrA/rfko2L2CdW3fi9tyq+GGqaaYT96H0aKAIT
-	lfTlmRlYMGF8uf2zKxqQ9h0Vgk7ZpSrsSRAT6JVr0lUXAzEmSXscPu+n0V/dYkPFavGTTqjmUcj
-	nPBr9/lEfn/QKnQ9aRi3baOX541bpKIEadBbeNeLI1aoYFC/cktCkBrtltY/26IR2zwHYh9iuWx
-	wK4mBxFXThUH8laKyDSH6xXYCGBEIWvpWBEarMwRVcmNFuD4yn1F2zFojm4TI2dMSXhTP/seA0S
-	hxQ==
-X-Received: by 2002:a05:6214:29c6:b0:921:db61:ffc4 with SMTP id 6a1803df08f44-921e24643abmr128713106d6.22.1796574762261;
+        bh=CpBP9u2nP9TuD2vET26W2bW8r1y7CYUMpdmt+uASVuY=;
+        b=WFJN9M/pGmEOpyG0wK3LKOi2u4ONY8g8q/4FB5Mq5DGI89NgZcarDYC7Y/TpZU0C9L
+         EZ9X15CvonXdrc4V7sHszKys/34a4qDx1LJw5S/SW4cI5BvAyPA3mmIkq7DCvXHX7tW+
+         wzovHYmLMHw8PmYwxXIFPeLnPwRJQu0lHntpeuXNeGsTWslW2xrRPOuMUN91QMMe0Eqy
+         e5fS1KtoT+QKb+RO7qeWTzUJrLilYnSWUxumUgATv/9SHQEkAYzg8wjkhQEusUYDVNp9
+         lZyzJvtaRZIo9JMesCo/a4ppmz+MzRw5jrR4xN85iYDVYf4nmg1AL9oQP3ggVdJtDdGl
+         hdgw==
+X-Forwarded-Encrypted: i=1; AL+hErHg5ZU8u+6R3K5E/ge/I3e6IqJiPIZct8eQMpCzYRbrCR4swjMUuz4n+OhHlaFzb2hARxglG/UZ8IIJydQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IlAIEGO98f8BAokDGEQ9XobJxAoFGuUj70B0YAf4ohn8iJnPa
+	BRQiIP9jvEQHc3adjlh+ml7lWQSgq3Y28YCGBxX4hP3whYq/EXmcw2h1O5FYC8RjYwq2odA7Iek
+	lAvHeXC8=
+X-Gm-Gg: AZFdTZf7oLxX7+CT0vq1det1tAEUjVD7nQDKrmJXfCutbS/osMRymP20WaTyGejFnuK
+	buGc/pflMxmJXk9CLhsxq2itHzZ59gEkerENTIylCH/UAHIMqtrpG7f8eE3dpBjJFpWVIaF97ME
+	LTB4WDYcYpFpDWhq/1Esq+ulBy4I9pYdogIVzu4lZ8Xw0l1mY0x7W2SWOwB/bvhFw1iIXhsggtt
+	nDnx5ghUlHAmkAhmtSMo79/Kl1je71UokjMGXZSCwSnHDelksTgfe6gRJAiugRhEM4cstsrdkNa
+	KaxpNlrY5AWJsTrHgTK6e4TXN5Sav9gL7AdxI7P8NPwE0LagHweWL+EcwL49tI/G0XS77Zn6C51
+	s2/8EkbP5pbtJ3v33YvTaFSkkJygilAiiykb7i4eKfMbTJkwxPbLRzAZHQUDZJpHHpGDouLpuQ6
+	OOo4wz8Y+Xd2sssoNZmt5FuzhdGebCAba+agY9hp9rf8Ch55jOtqImWfwIjkHq1fbkHQl/1OIJx
+	LiJ8QjhwBz3P/CstBPV8UJHRAtOWTYclHcJmd27eJ1phP1G1oOxqPs9vhUc4jjZO8FhrU3UAPrt
+	3jylrsqZSauCItfIdH1Ec0WnmYkmtkJoM9qsEj6QsK9YFMsh4CmgZgSEoXFzSef9LDZLe2UCpBx
+	L2iesrB8A0Ychp4U0qcCWBe4=
+X-Received: by 2002:a05:620a:472b:b0:94a:5dbf:ce63 with SMTP id af79cd13be357-94a827e33d6mr1143590085a.19.1796574762800;
         Sun, 06 Dec 2026 08:32:42 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a0a9:e75f:a076:a29c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057db21sm70843306d6.18.2026.12.06.08.32.41
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057db21sm70843306d6.18.2026.12.06.08.32.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Sun, 06 Dec 2026 08:32:42 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
@@ -86,9 +87,9 @@ Cc: Mike Christie <michael.christie@oracle.com>,
 	Ziheng Wei <zihengw03@163.com>,
 	target-devel@vger.kernel.org,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH v5 scsi-fixes 2/3] scsi: target: iscsi: Check Data and R2T SNACK ranges without wrap
-Date: Sun,  6 Dec 2026 11:32:38 -0500
-Message-ID: <20261206163240.88044-3-bugs@stellman-greene.com>
+Subject: [PATCH v5 scsi-fixes 3/3] scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
+Date: Sun,  6 Dec 2026 11:32:39 -0500
+Message-ID: <20261206163240.88044-4-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206163240.88044-1-bugs@stellman-greene.com>
 References: <20261206163240.88044-1-bugs@stellman-greene.com>
@@ -105,53 +106,186 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-In iscsit_handle_recovery_datain() and iscsit_handle_r2t_snack(),
-BegRun + RunLength wraps in u32, letting a huge range pass the check
-against the last DataSN or R2TSN sent. Check the sum in u64 and close
-the connection on an invalid range.
+iscsit_handle_status_snack() can search beyond sent, unacknowledged
+StatSNs, and stale ExpStatSN can move the window back. Initialize
+ExpStatSN, ignore an ExpStatSN outside the sent window, bound the range,
+and queue only sent statuses under cmd_lock. An out-of-window Status
+SNACK now closes the connection; before, it got no reply. A BegRun of 0
+with a nonzero RunLength now means StatSN 0 instead of ExpStatSN.
 
 The issue was found by Claude Opus 5.5, Claude Sonnet 5.5 and Claude
 Haiku 5.5 running Quality Playbook, an LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
-The fix and this changelog were drafted with OpenAI GPT-6 (Codex) and
-reviewed by me.
+The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
+OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
 
 Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
-v4: https://lore.kernel.org/r/20261204184320.71059-3-bugs@stellman-greene.com
-v3: https://lore.kernel.org/r/20261204054748.45560-3-bugs@stellman-greene.com
-v2: https://lore.kernel.org/r/20261202165734.51018-3-bugs@stellman-greene.com
-v1: https://lore.kernel.org/r/20261130062812.56660-3-bugs@stellman-greene.com
+v5: Return without closing on a Status SNACK with BegRun at the next
+StatSN and RunLength 0, matching head.
+v4: https://lore.kernel.org/r/20261204184320.71059-4-bugs@stellman-greene.com
+v3: https://lore.kernel.org/r/20261204054748.45560-4-bugs@stellman-greene.com
+v2: https://lore.kernel.org/r/20261202165734.51018-4-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261130062812.56660-4-bugs@stellman-greene.com
 
-Tested on Linux 7.4-rc5 plus the two prerequisites in arm64 QEMU with
-KASAN and ERL=1: before this change a wrapping Data SNACK got Data-In
-and a wrapping R2T SNACK got no reply; with it, both closed the
-connection, the R2T case after a Reject with reason 0x09.
+Tested on Linux 7.4-rc5 plus the two prerequisites in arm64 QEMU/HVF
+with generic KASAN and ERL=1: an out-of-window Status SNACK closed the
+connection, a valid one was retransmitted, and a Status SNACK with
+BegRun at the next StatSN and RunLength 0 got no PDU within three
+seconds, with and without an unacknowledged status, and the next NOP
+was answered.
 A reproducer is available on request.
 
- drivers/target/iscsi/iscsi_target_erl1.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/target/iscsi/iscsi_target.c      |  5 ++-
+ drivers/target/iscsi/iscsi_target_erl1.c | 54 +++++++++++++-----------
+ drivers/target/iscsi/iscsi_target_erl1.h |  5 ++-
+ drivers/target/iscsi/iscsi_target_nego.c |  2 +
+ 4 files changed, 39 insertions(+), 27 deletions(-)
 
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index a8d44ac00abb..7a6e07b2f521 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -953,6 +953,9 @@ static void iscsit_ack_from_expstatsn(struct iscsit_conn *conn, u32 exp_statsn)
+ 	LIST_HEAD(ack_list);
+ 	struct iscsit_cmd *cmd, *cmd_p;
+ 
++	if (iscsi_sna_lt(exp_statsn, conn->exp_statsn) ||
++	    iscsi_sna_gt(exp_statsn, READ_ONCE(conn->stat_sn)))
++		return;
+ 	conn->exp_statsn = exp_statsn;
+ 
+ 	if (conn->sess->sess_ops->RDMAExtensions)
+@@ -2549,7 +2552,7 @@ int iscsit_handle_snack(
+ 			be32_to_cpu(hdr->begrun),
+ 			be32_to_cpu(hdr->runlength));
+ 	case ISCSI_FLAG_SNACK_TYPE_STATUS:
+-		return iscsit_handle_status_snack(conn, hdr->itt,
++		return iscsit_handle_status_snack(conn, buf, hdr->itt,
+ 			be32_to_cpu(hdr->ttt),
+ 			be32_to_cpu(hdr->begrun), be32_to_cpu(hdr->runlength));
+ 	case ISCSI_FLAG_SNACK_TYPE_DATA_ACK:
 diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
-index 20eef05400e6..5d59f409b225 100644
+index 5d59f409b225..d8b91db0eef3 100644
 --- a/drivers/target/iscsi/iscsi_target_erl1.c
 +++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -134,7 +134,7 @@ static int iscsit_handle_r2t_snack(
+@@ -468,28 +468,32 @@ int iscsit_handle_recovery_datain_or_r2t(
+ /* #warning FIXME: Status SNACK needs to be dependent on OPCODE!!! */
+ int iscsit_handle_status_snack(
+ 	struct iscsit_conn *conn,
++	unsigned char *buf,
+ 	itt_t init_task_tag,
+ 	u32 targ_xfer_tag,
+ 	u32 begrun,
+ 	u32 runlength)
+ {
+ 	struct iscsit_cmd *cmd = NULL;
+-	u32 last_statsn;
+-	int found_cmd;
+-
+-	if (!begrun) {
+-		begrun = conn->exp_statsn;
+-	} else if (conn->exp_statsn > begrun) {
+-		pr_err("Got Status SNACK Begrun: 0x%08x, RunLength:"
+-			" 0x%08x but already got ExpStatSN: 0x%08x on CID:"
+-			" %hu.\n", begrun, runlength, conn->exp_statsn,
+-			conn->cid);
+-		return 0;
++	u32 next_statsn = READ_ONCE(conn->stat_sn);
++	u32 exp_statsn = READ_ONCE(conn->exp_statsn);
++	u32 sent, offset, count;
++	int found_cmd, ret;
++
++	if (!begrun && !runlength) {
++		if (exp_statsn == next_statsn)
++			return 0;
++		begrun = exp_statsn;
+ 	}
++	sent = next_statsn - exp_statsn;
++	offset = begrun - exp_statsn;
++	if (offset > sent || (runlength && runlength > sent - offset))
++		return iscsit_add_reject(conn,
++				ISCSI_REASON_PROTOCOL_ERROR, buf);
+ 
+-	last_statsn = (!runlength) ? conn->stat_sn : (begrun + runlength);
++	count = runlength ? runlength : sent - offset;
+ 
+-	while (begrun < last_statsn) {
++	while (count--) {
+ 		found_cmd = 0;
+ 
+ 		spin_lock_bh(&conn->cmd_lock);
+@@ -499,9 +503,9 @@ int iscsit_handle_status_snack(
+ 				break;
+ 			}
+ 		}
+-		spin_unlock_bh(&conn->cmd_lock);
+ 
+ 		if (!found_cmd) {
++			spin_unlock_bh(&conn->cmd_lock);
+ 			pr_err("Unable to find StatSN: 0x%08x for"
+ 				" a Status SNACK, assuming this was a"
+ 				" protactic SNACK for an untransmitted"
+@@ -510,20 +514,22 @@ int iscsit_handle_status_snack(
+ 			continue;
+ 		}
+ 
+-		spin_lock_bh(&cmd->istate_lock);
+-		if (cmd->i_state == ISTATE_SEND_DATAIN) {
+-			spin_unlock_bh(&cmd->istate_lock);
+-			pr_err("Ignoring Status SNACK for BegRun:"
+-				" 0x%08x, RunLength: 0x%08x, assuming this was"
+-				" a protactic SNACK for an untransmitted"
+-				" StatSN\n", begrun, runlength);
++		spin_lock(&cmd->istate_lock);
++		if (cmd->i_state != ISTATE_SENT_STATUS) {
++			spin_unlock(&cmd->istate_lock);
++			spin_unlock_bh(&conn->cmd_lock);
+ 			begrun++;
+ 			continue;
+ 		}
+-		spin_unlock_bh(&cmd->istate_lock);
+-
+ 		cmd->i_state = ISTATE_SEND_STATUS_RECOVERY;
+-		iscsit_add_cmd_to_response_queue(cmd, conn, cmd->i_state);
++		ret = iscsit_add_cmd_to_response_queue(cmd, conn,
++						       ISTATE_SEND_STATUS_RECOVERY);
++		if (ret)
++			cmd->i_state = ISTATE_SENT_STATUS;
++		spin_unlock(&cmd->istate_lock);
++		spin_unlock_bh(&conn->cmd_lock);
++		if (ret)
++			return ret;
+ 		begrun++;
  	}
  
- 	if (runlength) {
--		if ((begrun + runlength) > cmd->r2t_sn) {
-+		if ((u64)begrun + runlength > cmd->r2t_sn) {
- 			pr_err("Command ITT: 0x%08x received R2T SNACK"
- 			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
- 			" current R2TSN: 0x%08x, protocol error.\n",
-@@ -407,7 +407,7 @@ static int iscsit_handle_recovery_datain(
- 	 * Make sure BegRun and RunLength in the Data SNACK are sane.
- 	 * Note: (cmd->data_sn - 1) will carry the maximum DataSN sent.
- 	 */
--	if ((begrun + runlength) > (cmd->data_sn - 1)) {
-+	if ((u64)begrun + runlength > (cmd->data_sn - 1)) {
- 		pr_err("Initiator requesting BegRun: 0x%08x, RunLength"
- 			": 0x%08x greater than maximum DataSN: 0x%08x.\n",
- 				begrun, runlength, (cmd->data_sn - 1));
+diff --git a/drivers/target/iscsi/iscsi_target_erl1.h b/drivers/target/iscsi/iscsi_target_erl1.h
+index 12472eefe559..81e7f7ad6f93 100644
+--- a/drivers/target/iscsi/iscsi_target_erl1.h
++++ b/drivers/target/iscsi/iscsi_target_erl1.h
+@@ -19,8 +19,9 @@ extern int iscsit_create_recovery_datain_values_datasequenceinorder_no(
+ 			struct iscsit_cmd *, struct iscsi_datain_req *);
+ extern int iscsit_handle_recovery_datain_or_r2t(struct iscsit_conn *, unsigned char *,
+ 			itt_t, u32, u32, u32);
+-extern int iscsit_handle_status_snack(struct iscsit_conn *, itt_t, u32,
+-			u32, u32);
++int iscsit_handle_status_snack(struct iscsit_conn *conn, unsigned char *buf,
++			       itt_t init_task_tag, u32 targ_xfer_tag,
++			       u32 begrun, u32 runlength);
+ extern int iscsit_handle_data_ack(struct iscsit_conn *, u32, u32, u32);
+ extern int iscsit_dataout_datapduinorder_no_fbit(struct iscsit_cmd *, struct iscsi_pdu *);
+ extern int iscsit_recover_dataout_sequence(struct iscsit_cmd *, u32, u32);
+diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscsi/iscsi_target_nego.c
+index ccd468e26fb9..be79f0f9bfa0 100644
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -356,6 +356,8 @@ static int iscsi_target_do_tx_login_io(struct iscsit_conn *conn, struct iscsi_lo
+ 	if (conn->conn_transport->iscsit_put_login_tx(conn, login,
+ 					login->rsp_length + padding) < 0)
+ 		goto err;
++	if (login->login_complete)
++		conn->exp_statsn = conn->stat_sn;
+ 
+ 	login->rsp_length		= 0;
+ 
