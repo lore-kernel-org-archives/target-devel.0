@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521727;
-	b=Givnio/pQSurSjpHKlEYisfF5KWGfWSVeOOweOj3xwDvQ8NxWWXRn/sLeShITySWBwtO
-	 1WBCB2lXaWUIaABOEkzWfTQv6g9S0xA48ONUM9m5NVBJfaR5r49PNDqt6RX+DmM28EbPc
-	 zom8xVyoFTqzRG5474iEmkZQaFIvpXQbmyn8UcxxjMkUg/otowiAjdCWkPE3xljBpI6Jk
-	 BBZRou/mx7eI92lY4TEf5B3PBx1of83xoLh7fk+Mwlv2MbjcpoRFdunKEJTZMbfbZg+SP
-	 QoGgSp2v+WmV3OjFBh+xG5yi7Ul8stjcKqOWcr09V8G3sAKjVzKctwFMVtCb3ykRoqQ==
+	t=1796523216;
+	b=av1LD2sseQjAJhKz8zMSI2AuO0GbBwttt4KyWh3DcIbS/8PMikSBbD3T0WTqLazov1rE
+	 kVnvyvn0jM2AbZYtQ7klQEsOle5Le8TVE8+BbO8UAcyTI4m5qGDPrbysA4O8k37f6/7Ce
+	 DBhsHcgiK3OOxhMpwignCN6W8IcdJbmMoMIyFlu9jnTBUzrd9EBQpymOjg8w5EDO2zbmu
+	 rPgkwxGTlOj3FvCDvWO3bDbd+F9LGnCaNmu+OdCMr1sjktZSBRn2aztOO1zG09C5BzXsN
+	 DE8Ba8b0qxHaB44bR2vb1SOvHYBMDKt6uTXHGTuCBp+ZESTzi+MK8kUCkBCS95voKjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796523216;
 	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
 	 References:Date:MIME-Version:Content-Type;
-	bh=a4pMKIL7oK8VV0yDq6UK/CxuIVQUnU5HMnmAAvrqM8c=;
-	b=Y37+D/6hGcpHybATQpKDjbu58iu0HqXZb5zK3yrw7RFi25m70uBVtFAxc8AoDAXZYFQ9
-	 Sfvgb7uhy5mIhEzNurebWPs0MtsJLKF005De2KESk8Qd60cHYvz+Pej/I59DSizAA36h7
-	 /e3ZOZqdZL7BAteHzB8EqTigLyCiSU7VmrXtmcz3aKFme/mSXkXzjNYO7FjAh148LFDXy
-	 V3TVXGc3/04OeAl2Lrrcqudtt7i5opIYYFag/Wpx21RXq45BrjjaQ+P17woA0BRmpt+12
-	 /Z0lw/Ca3HBMD2vqEmgBfsFg4VKpnHA59BMIk0rC+SSktcUToM3VNsU44A+2MO/uGwA==
+	bh=03LqtU1bTogQgtMN0E2Uh0PeutKsevpNEsZdAlxjiAY=;
+	b=u0wTH+Xe4GTT8NwqgaJfym8B7E4s9q+YmGkJm79pUNLhPoif2Z2kkMdOVHxZMo3GpvW5
+	 fULoiUvtQZ+eDU1UNmr77uAr4a0Sh3OD0wVfZpfd85zuMmRGC4suw5oD0tpkRKt9xpQmI
+	 4LkAv4ZIjJX67ggaPS7ceBL5HTLqSNQsuInYw71MmwQtvMit6M3pBIpM9x4C9HvHKHQX4
+	 QVHCEmLiIr28HoSAMviT+wEfcTMEestHcwyRFp8zfldn9hp5jZ49Eb5d3jm060TNImzZS
+	 mtZKPkH6FTgEjqFCcucInMszqpVEKF5oRQbp6Ptk2kax3XwxUFYEgScWWpWeFXjR4WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D+/7XsiS";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkZp8v63;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF77606A31F;
-	Sun,  6 Dec 2026 01:48:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C96606A31F;
+	Sun,  6 Dec 2026 02:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+/7XsiS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80EA51F0093B;
-	Sun,  6 Dec 2026 01:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkZp8v63
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADE1F1F0092B;
+	Sun,  6 Dec 2026 02:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796521726;
-	bh=a4pMKIL7oK8VV0yDq6UK/CxuIVQUnU5HMnmAAvrqM8c=;
+	s=k20260515; t=1796523216;
+	bh=03LqtU1bTogQgtMN0E2Uh0PeutKsevpNEsZdAlxjiAY=;
 	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=D+/7XsiS2CfBofEl/sXEefc+JzOeDSgIJZ1KZuQBKqYCVcDlpfJJdJN2JOEyNlrVA
-	 gQI+UZfEWlqCQJ+Vc5G/59CPu2i+Xazp7E+3s1E9HEpC0owdJU9x21kHMBsJ94XuWH
-	 4M4mc6SDRgf5Zmgn8GVPD5+mTTv3FIt5vDsuDMeJIWONFPzxdQASALREzgf9z/7rt+
-	 jxzeHVl4MGsIk8DRPj5yat8/YSqZwzyksrvl9ZryPVUOIsYPqwsY24024TQoMtooI/
-	 HsoQnrISSVqLJ8C5hAAEn0nxCbQq9rnvucGeJsAH3+llkQpzpCEL7HYgpq565GiUyD
-	 Q3IlYRnR9Q2Ag==
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Ram Vegesna <ram.vegesna@broadcom.com>,  "James E.J. Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K. Petersen"
- <mkp@kernel.org>,  linux-scsi@vger.kernel.org,
-  target-devel@vger.kernel.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scsi: efct: Fix potential use-after-free on RQ setup
- failure
+	b=SkZp8v63UXUFxBi1eRnKe/u6TRLygdbVaHjY9bGQwtjVkVLNE5Fkg9VUZ07GRmQ+9
+	 N6PiY242zcjifB01CYuO70Wd58MbI5qI4e06O1t9YDAsSnYYaB0dENogOKNG+He9Br
+	 WbuzqzJyie6zaj7MRaLIjbeRuERoJuRWYjEcn8UZdbn0LkizVf6qxOw2LFlZjbcbg4
+	 OHJ1Nb1JhsUL5TeD8Nwh7/PCY2nYksfYnu/2BU9kNNQOv7UnhMBlnN0CNBPkHJIpNg
+	 cnIFedRFv4Is2urZ7UJ1Q613MQRUiUK37w6Oe9G3eCFYifFnJ0sy7jp7ev8BXvoETL
+	 aFnYFj0kLsohg==
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>,  Mike Christie
+ <michael.christie@oracle.com>,  target-devel@vger.kernel.org,
+  linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v2 scsi-fixes] scsi: target: iscsi: Fix the Discovery
+ session opcode check
 From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261112-88a3a7ff32-scsi-efct@mail.sdu.edu.cn>
-Message-ID: <yq1ld63dvri.fsf@mail.kernel.org>
-References: <20261112-88a3a7ff32-scsi-efct@mail.sdu.edu.cn>
-Date: Sat, 05 Dec 2026 20:48:45 -0500
+In-Reply-To: <20261129001752.78860-1-bugs@stellman-greene.com>
+Message-ID: <yq14icrdum5.fsf@mail.kernel.org>
+References: <20261128191735.30260-1-bugs@stellman-greene.com>
+	<20261129001752.78860-1-bugs@stellman-greene.com>
+Date: Sat, 05 Dec 2026 21:13:34 -0500
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -63,11 +63,13 @@ MIME-Version: 1.0
 Content-Type: text/plain
 
 
-Guangshuo,
+Andrew,
 
-> Receive queues are linked to their completion queues before all tracker
-> allocations succeed. On failure, the RQs are freed but CQ teardown still
-> walks their list nodes. Publish the RQs only after all allocations succeed.
+> RFC 7143 section 4.3 limits a Discovery session to Text and Logout
+> requests. The TCP and cxgbit receive loops check this with bit tests,
+> which pass any opcode with bit 0x04 set, so a Data-Out PDU (0x05) sent
+> in a Discovery session passes the check and reaches the Data-Out
+> handler.
 
 Applied to 7.5/scsi-staging, thanks!
 
