@@ -1,84 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796574763;
-	b=jTy6uA6geLyMgwIvFciu4/V+dunGroWyYsLLVHYupAsOJOs1ZHmgnLay9+0ZfWf74zzB
-	 C2pfOaobZYmj1pRFFwB5otg48uq0rfQDURfku9q7UOkJVtijQrc2VOTy0pEex4GRLUm49
-	 5pGY4uuU1neOtr/2iv1lmPLA3bnHtpShFVmo/XgA1eMFOLWvZCh1YXGCZitfTSQ0YKZ2j
-	 Jln9uCm7QVd4jVPGzNeB+d7/J2O3mjToYmQSpMQro1oQrPuH1Wfe3NwIh74rpb53EXVeG
-	 xggX7Sf+5XpB/LkDfmHE2URwtAKW6Cryjg5m5RmF2ZlCln/jLEJIUS71yPOc3da48eg==
+	b=ShGCB9laWsUQMr0G0rAg0qvMjuewf/Vq42xGcd/zJ+uBWS6y/jiX1DJJX/tbczELnYZw
+	 SgxpiIBCXGOjJMUTTvWURAifjtQLVF8dgwSfZb2VY+7bwIbd/VMSONmJEUGo96x9j8b18
+	 52SnEW65nNardkNChFD7pJHV4spMl7hAYJ4/xHOGUpAwI/9Mk0vzUHWSmsmELA8xMI7bj
+	 mnUpmy/UzjPuzEjie71g/KarqQ62ZqHXacE4wOR8goX/GxycdYP/fakOGQdeBdCVooarE
+	 OPlotK3SQbg47fptcxdnFW6uo3tERRugKYyBLsvlmDNPMKW+gGOtKi0hFHx8GJTSjuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796574763;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=T/nevU1NN4HkvxL0Gfqwu4uWLEPPJMV6drfUZfCqFww=;
-	b=S4WrSpL2iQL8LnnvlV95ssldA9mMlDCN3qJXuabHaQc+kqMc6uQxzjCGvNMXeAWvgaxZ
-	 DtcNbmuYXGDUCcTae66Q3zc+I6n0azY+bRKnmhkT+D2I0j5XgP2ONaiUn1EoRRqdgG5Mr
-	 1VmQaPQXseqGNwcHtQJaz4VS7op6hRWP2WPzzZoET+wmiH1pd2Hg2EDUd0ciFI3X/Av/N
-	 5hczlsaOvjm/VLH5WuBEohs8nNtYwNCDr/zyd8GUDeds6rh3cpkMqUEzCA7NwTjzaxY+L
-	 IR3gK9fX6I7PDLvAkpTfMgoSFu1NVymD3yMwGs7A3xqtdCwV5R1QusExMzbhhmyMQIg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+	b=rIraV5T9r5h+W9BMCqY9h6Ctyisx+RBKsqfDMbwHXbiCefAXWVkkW1C/XTY7j5aPx+rH
+	 riGLgk8AQrP3NNGnObhPjygeV8i+HHnxrhc+g/90wKVDX6KkBnUCinIDYBPAz+YDsuhTv
+	 MS3iYsZR3XLeprnj3z8mTGhF6MLDxgM3aCA2RgI1utBKAzE9iBOX62yT+r7ZqfMSAMk1T
+	 Vs5OY40Uf5mKR9k/yWfXVzWhD2P9I5tLKIDU01A7bX07SGT9SKGv5Yt2Uj3/rHZsuWsc4
+	 dYZHHAlrLna8q3c4XHTd0qmDZKXum4QjeetK4nxO5nQNZwAjjdpXxD1y8z21A/HB7YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mNaMQiwE;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CNs6BR+A;
 	arc=none smtp.remote-ip=209.85.219.47
 Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8870606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517BE606A31F
 	for <target-devel@vger.kernel.org>; Sun,  6 Dec 2026 16:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8870606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 517BE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mNaMQiwE
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-91f0274f88cso38918346d6.0
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CNs6BR+A
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921e822b7f1so28335626d6.3
         for <target-devel@vger.kernel.org>; Sun, 06 Dec 2026 08:32:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796574762; x=1797179562; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=T/nevU1NN4HkvxL0Gfqwu4uWLEPPJMV6drfUZfCqFww=;
-        b=mNaMQiwEtABxyiphVwJzcxqtkznjPhIHB9yvMKqPGNhBoLYcR5BBUy8HYb3gM5NJz3
-         kd/zWYa1JCD8+Saf5EJsACghlPysHG3JX+SDspSC6ArpCkYARljv2OaSpI1zhFZ33I2P
-         p4hCyVKdi/j5RUnKAUG8sPduGgUNdnY0Vd8P+0pl7AxqAarcVRoEeCD3FrtkrWgtUotW
-         ul1RNycHuJEwfh+t62BB/WgD/rmKLADsLapq0wP/u0Hmol6CPgmAEMJEkNVmdZCjOmbW
-         Diukd/4rh0uqYWgyvyMwC5TmPICWMTydeKQa0macCQpzjB4TcPdMcSqXauGI9BF7O01v
-         SvoA==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796574761; x=1797179561; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+        b=CNs6BR+Aoo1R0BX3SEC1+bsm/uXLr3Quf1AaHXLRGbQ0qe8E2URVHJtdLXmB1amEuP
+         oinMH8PWq0Zk36xBPsCWdpEmzeuqmHKlATSKbko6Xtw4vMuuGmaWKgKusAjaiHWnS53C
+         S3MJroVWcUNNGUrkYJF9KCZT6ZT9TZFfl9wvbUC89LVzVSkXcLZj+CTPkwY06vinPX6t
+         C7L+KY5BT7t8tt99uywfDZyu/Kn0Gb1sVejqNE6XhHlXyuTXR4uHQ+j+GIFFyR0GTKvt
+         PHo24CUtkBtb8movuVA4tLvpSxizYD5OPl8qeCz8FJK6tsunlMkKZs46Dkhr+5W+05JU
+         Z+ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796574762; x=1797179562;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T/nevU1NN4HkvxL0Gfqwu4uWLEPPJMV6drfUZfCqFww=;
-        b=0EyVMApgE4ljAFLRjow55Dp/6hSm5QOmq1I9E7Irwdo0QixKpT2xp/AxbWc+vvfCWC
-         iDjWBI1DVDqRhMEAhdHSRrTow8j91uZI/TjQjYwXCV7XaqfExnnuG3boNVEei+4tlLSj
-         MOxl6Mlut/LdIHmF0yCliFpikkNU84rYsVrNwDMmWqK6psaZ+iS7O7dheDBfeMynV8cW
-         gxE1ZA0DPKNY2KKamsSEMLn05ycJK0trVu3FWTNC4OfA2Q/HEMsxh+yHPwfGLcBzIqkq
-         LL8kUteCv+Ow0XG12JOu52sw5Jb05MkuTVo1Q3WQDn5/3mxwR9N6XJPSEdMpfVa+7UFO
-         KMew==
-X-Forwarded-Encrypted: i=1; AL+hErGLBwYw4oie6ZPwfB8BHjgDlLZTfHzdoSENwLFNStaaYFLaNTqIXCwggw2NzSR39ktXZdHwv7d6D0A5wTQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpIV7+yVOKCl14554AzOyPcVnJQqpNQFbVZeUaSGDqCcn7DJnL
-	60nIrweh2pbg6xuPg7ahdIFlsaVALUx9F0SLu7rQDk7fUGTJKFy4Ex+v7HYFshDceIo=
-X-Gm-Gg: AZFdTZcwUijLkgpsK7b6D+tw2VQndV/xx6YjKo9eo/3cOSa9JIMCem6f7euvS+Ni0tN
-	XQZJXm24v3nlk1vXyAwMgM/sP1EBZQ1VvHbDGLkofEZa+Zmxw+xkjgVlbCgY8EQCRJHZyr0a8Gu
-	mdusAbK+UD0Ozcz7yEa030Gfv79y4CJDKXbrpOvfQodOSM6H4V5zYlVY04NwuZ+y47s1/Ibu4Jr
-	QmbWJ+JeKfMGKdt/2xR7usHzfk+uc14lDlcf4y+yZwoP5nT8qW9f32aM9QdKxdwzagQI10l57Y5
-	YYcXB7BdOg/N+dADJcDLHpDUgJ0eDz6GtfFrlw+NPGbZPoowANWffZe4Aj70aa70NsXbr8yKwWI
-	bEXTwOPPR4gpH8ZdpPfgbjdf6B+nNPzHaqCOMLXJp8GQ5HRI7jUNqgvg9equjeJ5np9AISjONdy
-	0RmX+PxEfeDXbcxF7GKGeWL7b/ykR5pjAaJzdcm9eIzvS31M5dbOZ4GxvJ2ZDUtcyFr9Mo+aPQi
-	ZXjd+pyu0OE4PEjFhgUG3XVbjakC60G4AwU8Vu3t4WoLJ/3iONzeDzq7aVl9L66WRe/c/eVE/l4
-	dk9xgHg7slJ6bBaytpCOz2eIk3Lnr/wKkWWOWMkwg/KX/ZpKnNWMO0qVOjvS1kLF5yPPPo7eGie
-	FYQ==
-X-Received: by 2002:a05:6214:3288:b0:921:dc2e:f9dd with SMTP id 6a1803df08f44-921e267e9fbmr112299536d6.19.1796574761735;
+        d=1e100.net; s=20260707; t=1796574761; x=1797179561;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wUqudgRzq9082Vu49QorBqb0FjVXGiynRDA7Y8LZDjU=;
+        b=Uxc+DM8rBggdhiouOTUEkRDR/9rKcZ/dUUvGXrd/pUnDjHYi0iOGBwe1Ui2C7G2dwa
+         qRZUhQXjMHJvb1I7T/+5r1z1OX+dIdsKychuKWbfUxximP2b5y9YZCaAX75zXGlQnS/H
+         QAXVPm/zhEKkV/gglsStGR7HiOZQVApdDJz9CzBJOkDp1/hzxniMkKwiNZ+ZY/EgCcRE
+         /EWe08M6JX8F8lGkq5b26klGzMFAqrZDTaIi4VYaZoPGsk8D2NjIntY7AidZ3fZgEFSK
+         gTBqCSOmIHwnWdAdraavqO7wTba745mGrIBDBRDYM5RrZLUHpRisHuCK9V0LI4MtnmsH
+         cFfg==
+X-Forwarded-Encrypted: i=1; AL+hErG8UvYG9AilkhsQTdYJRvBBeQsItwR44fjxpTE+hmde71aNV1GJTyj7rH8moh3I/f84y4y9efUkC3XHUO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCe8dcR3P7xsBgnQKXRKja8AcafgOkrqRh8B5bE9LOLkjLvko8
+	UwU5D+ajIwvGXbKL56ijuBi+lm6KG0HwVL8AQNrl2zmSBIP2L27IwqTkido66r1QPUA=
+X-Gm-Gg: AZFdTZc5Yoe0lneihNqZv6hGcL6wl+4sryyS7S227n01g5ujeTmSPcRsnE6cBLJ3faL
+	ap6URIY/wSLuYxBjzLpspufxUZf4LaEiW3ATaui11+WuYKR6tJ+IwT4+OrGaej7oxtGrDpm3089
+	Pj7rS48GL467HEM1gSCb5mhgep8r+EZWfbmhm/yBVeccbp0iLvDJWTMo9H8o27LGQXViJTa3u8b
+	dhfRq+wIiDfO1UXMPGdJFr73vtq4eZIGmTxIOBNrOcaiip28/NGpp80+lG6gGX/+qERiH9k4DgW
+	PRNFalzAuvPEtvDgRdQ8LF/A8kySTJrQX7VzZHczMaTV1e8rFhdKizkUqbUviRH45TXoBHI0Sjv
+	QPLL9fxr2aq8GA+F/NTJbQ7DrhgxZH6IrT8GxgtseR357gcoBkGpvpGox497fUtGo8znfkKimPz
+	Nso6SZP8mn6kKVBh+42Q23JCdvMSIeDhXBysOiBB3z6ABv0SO7tQqugcx9NxGpu8Kpn0u64Sw2l
+	m1th9hF394jjjOeswKh5CBOdlmj7ImGhhIXQTH4YExgsJnW37weEcJPGoZVXOe95sFQD7rl6a1N
+	bimVai3E58v+RDH2k/7maKQD+vBweQPPOgkhxoduh0vXtq9XFwcdvN9VTR5lXQhwYHI9bETc3E+
+	+kg==
+X-Received: by 2002:ad4:5dc6:0:b0:91f:1b5:c9ab with SMTP id 6a1803df08f44-921e2467841mr126086766d6.23.1796574761135;
         Sun, 06 Dec 2026 08:32:41 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:a0a9:e75f:a076:a29c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057db21sm70843306d6.18.2026.12.06.08.32.41
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e057db21sm70843306d6.18.2026.12.06.08.32.40
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 06 Dec 2026 08:32:41 -0800 (PST)
+        Sun, 06 Dec 2026 08:32:40 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: Mike Christie <michael.christie@oracle.com>,
@@ -86,12 +85,10 @@ Cc: Mike Christie <michael.christie@oracle.com>,
 	Ziheng Wei <zihengw03@163.com>,
 	target-devel@vger.kernel.org,
 	linux-scsi@vger.kernel.org
-Subject: [PATCH v5 scsi-fixes 1/3] scsi: target: iscsi: Don't drop live command refs on SNACK Reject
-Date: Sun,  6 Dec 2026 11:32:37 -0500
-Message-ID: <20261206163240.88044-2-bugs@stellman-greene.com>
+Subject: [PATCH v5 scsi-fixes 0/3] scsi: target: iscsi: SNACK Reject and range fixes
+Date: Sun,  6 Dec 2026 11:32:36 -0500
+Message-ID: <20261206163240.88044-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206163240.88044-1-bugs@stellman-greene.com>
-References: <20261206163240.88044-1-bugs@stellman-greene.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -105,83 +102,33 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-Out-of-range Data or R2T SNACKs make iscsit_handle_recovery_datain()
-and iscsit_handle_r2t_snack() reject a live SCSI command, dropping its
-reference during connection teardown. Queue the Reject on a separate
-command and close the connection as before.
+Patch 1 queues invalid Data and R2T SNACK Rejects on a separate command
+and closes the connection as before. Patch 2 checks their ranges
+without u32 wrap. Patch 3 bounds Status SNACKs to sent, unacknowledged
+StatSNs and closes on invalid ranges.
 
-The issue was found by OpenAI GPT-6 (Codex) running Quality Playbook,
-an LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex), this changelog with
-OpenAI GPT-6 (Codex) and Claude Opus 5.5, and both were reviewed by me.
+The series applies to Linux 7.4-rc5 after this two-patch prerequisite:
+https://lore.kernel.org/r/20261202164950.49838-1-bugs@stellman-greene.com
 
-Fixes: 3e1c81a95f0d ("iscsi-target: Refactor RX PDU logic + export request PDU handling")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Ziheng Wei's patch also holds cmd_lock while queueing in
+iscsit_handle_status_snack(), so it overlaps with 3/3:
+https://lore.kernel.org/all/20261130103511.1384218-1-zihengw03@163.com/
+
 ---
-v4: https://lore.kernel.org/r/20261204184320.71059-2-bugs@stellman-greene.com
-v3: https://lore.kernel.org/r/20261204054748.45560-2-bugs@stellman-greene.com
-v2: https://lore.kernel.org/r/20261202165734.51018-2-bugs@stellman-greene.com
-v1: https://lore.kernel.org/r/20261130062812.56660-2-bugs@stellman-greene.com
+v5: changes 3/3 only.
+v4: https://lore.kernel.org/r/20261204184320.71059-1-bugs@stellman-greene.com
+v3: https://lore.kernel.org/r/20261204054748.45560-1-bugs@stellman-greene.com
+v2: https://lore.kernel.org/r/20261202165734.51018-1-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261130062812.56660-1-bugs@stellman-greene.com
 
-Tested on Linux 7.4-rc5 plus the two prerequisites in arm64 QEMU with
-KASAN, ERL=1 and default_cmdsn_depth=1: a bad Data SNACK got a Reject
-and then a refcount underflow before this change; with it, the
-connection closed with no Reject and no warning.
-A reproducer is available on request.
+Andrew Stellman (3):
+  scsi: target: iscsi: Don't drop live command refs on SNACK Reject
+  scsi: target: iscsi: Check Data and R2T SNACK ranges without wrap
+  scsi: target: iscsi: Bound Status SNACKs to unacknowledged StatSNs
 
- drivers/target/iscsi/iscsi_target_erl1.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ drivers/target/iscsi/iscsi_target.c      |  5 +-
+ drivers/target/iscsi/iscsi_target_erl1.c | 74 +++++++++++++-----------
+ drivers/target/iscsi/iscsi_target_erl1.h |  5 +-
+ drivers/target/iscsi/iscsi_target_nego.c |  2 +
+ 4 files changed, 50 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target_erl1.c b/drivers/target/iscsi/iscsi_target_erl1.c
-index 44b851e4a602..20eef05400e6 100644
---- a/drivers/target/iscsi/iscsi_target_erl1.c
-+++ b/drivers/target/iscsi/iscsi_target_erl1.c
-@@ -129,7 +129,8 @@ static int iscsit_handle_r2t_snack(
- 			" protocol error.\n", cmd->init_task_tag, begrun,
- 			(begrun + runlength), cmd->acked_data_sn);
- 
--		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
-+		return iscsit_add_reject(cmd->conn,
-+				ISCSI_REASON_PROTOCOL_ERROR, buf);
- 	}
- 
- 	if (runlength) {
-@@ -138,7 +139,7 @@ static int iscsit_handle_r2t_snack(
- 			" with BegRun: 0x%08x, RunLength: 0x%08x, exceeds"
- 			" current R2TSN: 0x%08x, protocol error.\n",
- 			cmd->init_task_tag, begrun, runlength, cmd->r2t_sn);
--			return iscsit_reject_cmd(cmd,
-+			return iscsit_add_reject(cmd->conn,
- 					ISCSI_REASON_BOOKMARK_INVALID, buf);
- 		}
- 		last_r2tsn = (begrun + runlength);
-@@ -398,7 +399,8 @@ static int iscsit_handle_recovery_datain(
- 			" protocol error.\n", cmd->init_task_tag, begrun,
- 			(begrun + runlength), cmd->acked_data_sn);
- 
--		return iscsit_reject_cmd(cmd, ISCSI_REASON_PROTOCOL_ERROR, buf);
-+		return iscsit_add_reject(conn,
-+				ISCSI_REASON_PROTOCOL_ERROR, buf);
- 	}
- 
- 	/*
-@@ -409,14 +411,14 @@ static int iscsit_handle_recovery_datain(
- 		pr_err("Initiator requesting BegRun: 0x%08x, RunLength"
- 			": 0x%08x greater than maximum DataSN: 0x%08x.\n",
- 				begrun, runlength, (cmd->data_sn - 1));
--		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_INVALID,
--					 buf);
-+		return iscsit_add_reject(conn,
-+				ISCSI_REASON_BOOKMARK_INVALID, buf);
- 	}
- 
- 	dr = iscsit_allocate_datain_req();
- 	if (!dr)
--		return iscsit_reject_cmd(cmd, ISCSI_REASON_BOOKMARK_NO_RESOURCES,
--					 buf);
-+		return iscsit_add_reject(conn,
-+				ISCSI_REASON_BOOKMARK_NO_RESOURCES, buf);
- 
- 	dr->data_sn = dr->begrun = begrun;
- 	dr->runlength = runlength;
