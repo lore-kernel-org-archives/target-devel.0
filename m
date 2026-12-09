@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662089;
-	b=NKQAc1zwL6fe4a4tB7tyE2YM8f1cMrAtdbMp7UKBE7Ol/CqhjgcMT8ud3XFWy2aF8PlT
-	 UifiHBcUffLl5S1FoIv7OBYI0+onapbIQafQrVzuDgJGkXMAHgLySe8vaXAw/dqnjLVMT
-	 ShTKMSPE2U4w8buod7/hbIA0eoM9qbSZBJyBYN4lJ4NKP0aFiM/reaHXeyp+51jdPhZ6y
-	 vfyMlTymYIaA3iJpWb4cpXDiRQwSSxBulN6vENDUnZYYBeU+H1UzAaS3HWjOIw3EYNV8H
-	 wk2wK6cGsZKT/Ihhcudn46G6IsAEDXEU3iTVuS4NI7nrV8aujK21b3oww+Kfc76M6ZA==
+	t=1796777562;
+	b=rpVTzH7pl8AU0u6Qu9u21gFXm0tx6/xjdI+XztvWUT1iJ72Buzlrf0CBFJoiv8wWMRZJ
+	 5uov58QunW8aug68zhzNaGk97bqcCWfqvodiKuDw5FYMfGM1gBZdSA8M7nLNBMkD5vgxj
+	 PQTlFfz0+A7hAkfX8sa16ZfSzzF4fhemV7iYm+mumwD9zrDFatdA+rGo0jAGQWAwn0DY8
+	 Zb/NUfcfRwZ0WxDVwFiLZsTbzV0xN6/q79YqfF3gMB0U8Nujc5o1soRDOroUlUF7KR7td
+	 ipxrxsVbUZeRfEJsjY+KKweSox75OwDeMSKOjiGYtxMIP7DXWW/UjWm8rhUleiOtV9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777562;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sckGlS8pAFvguaBA3rFG783ypdmW9SM/wBneOxkH5VU=;
-	b=hOfDituT8I3ClU7NEDDntvLAcl2hPUOocgd4IMyFTrRltDZUSWbh49JRdBf+r64VUndP
-	 z8Kk/Fcij87HxnQjw7SEMNg3Yp9KCyIyiLmj7NMbG0aVCY3wmZSxktXKu5wEGoWuQAzO1
-	 sPwxHwihUzpeizOuTTeviV6Q72sV8Mtvz3P3K0FfPv6cKsdNw/oJeoknH6vcdx6lbfpRJ
-	 U/HSww38XKc/4j1JzhVj9LrPnHg0SW8qq1yzLWUxluOOEHftSxtHHLsjeFLkEZgXKcl3h
-	 7Akt04kWp/RcCjfJ8ZbpHzl30bUvu7ZN3Qc2m0dm9pXbjY6UQpy3WurODcTJMt8xuIA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+	b=Xb3ej/4SrmI+89YWf7kpIuRYq53VFnfORtq09pEgXdiRbMUtSCvgefhoMLHjBlCZ7H9C
+	 7F6Q7WJC12E55u4Ba+jFZCAdPB1nBLoAci0tqHgei17SNx32vnnUgFSqIUHAYhUiAyx52
+	 5UrTinA3Kd3gZsd/og/5HHtr+Lu8EwfFXmcdVGLNeazHcQy7PEZmzrg2JE355MZ6VHuUz
+	 HYuwho5qypbROKLuXoW6/EZvuu4GCOZQ8CwDZ1XYPv/5ZSMpm9nr5n0jj9LXR+oRIYdQz
+	 pNY52I/20UZRPqOyGDKFwdZTJbJV9J/c/YGRr2tyTzaL+q+xyN5VOHq3qgFIttvazDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LlAD6Jmg;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dmarc=pass header.from=solveintelligence.com;
+	spf=pass smtp.mailfrom=solveintelligence.com;
+	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=LbboGtL4;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CC9606A31D
-	for <target-devel@vger.kernel.org>; Mon,  7 Dec 2026 16:48:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44CC9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097C8606A320
+	for <target-devel@vger.kernel.org>; Wed,  9 Dec 2026 00:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097C8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solveintelligence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LlAD6Jmg
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so2026654a91.0
-        for <target-devel@vger.kernel.org>; Mon, 07 Dec 2026 08:48:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=LbboGtL4
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e3b22e971so199765f8f.0
+        for <target-devel@vger.kernel.org>; Tue, 08 Dec 2026 16:52:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796662088; x=1797266888; darn=vger.kernel.org;
+        d=solveintelligence.com; s=google; t=1796777560; x=1797382360; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:cc:to:from:sender:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sckGlS8pAFvguaBA3rFG783ypdmW9SM/wBneOxkH5VU=;
-        b=LlAD6Jmgi/ggi5u7oIkU7Ql4++Q1OgaA5k5mbr4h4AcRWTwZAthT8K83u/ybvit/CM
-         /LKwClbu4+yRTNdtP0+yU99Equ0DtGTc2zaqsWsswKmPGpE05t8nazICoXezSYtdX2Fv
-         U2lqtIR6dAeVlPuYfCJkzMSX1iTM20Jby/GreE+0lqzznDeM1XBXI+RtO5Kzk+IkfLGo
-         J4LfcqwHcvYpPtzeAicgCb2EkN70VLOcrUGnBocpxXz5dKtsIXZdFjZGC5/7FjJUrUk7
-         /3O5Vu8RoQnIjYoNj5y5NFQFhlz5OzT/fmjcNpNRx0uGmZhoXfFyM6N6DyrIOSE8bhrh
-         rr0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796662088; x=1797266888;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sckGlS8pAFvguaBA3rFG783ypdmW9SM/wBneOxkH5VU=;
-        b=xNfhMw4aP6ek7FXKEcViy5lqXDMsOMYstxsmXNyWf9zxCJHSj84MZ4U1usLbOzIqk3
-         2o0nS78/EnXXXTXOW5fHHRMlz90MXcPlZ0OEROwanzJevoIL65RbMVwcpFuQ4rWrCvry
-         7l++MqGD56qfUkjCbjB81tRN/Y/KED0nBRR0vIUtWGXQLygJBpFTBZDFAav5QqI+H6p7
-         1AwT7XfE7elGRqz/AaeJCoIan9ErVpA42adpbqprKwhixCFhLxFxKCnIoMakKTFB/IBX
-         8SfMh/YbRfZ7STxRxIQgoEcr10DuVu+sCr8dLBUMAuMXVr29l4rfChADFqTOuFu+C1cI
-         z9Rg==
-X-Forwarded-Encrypted: i=1; AL+hErEFfB2y1JNXZ0FAdPMu+W8MfWQCeVwIe3OqUynL5QKXk3k3swAkMEfZ2m6BW3Kf/GiRjhY9KEWIUyMEnIc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmSzY13YjF8v0KiwO6HvqibqED/Hu+AV+bekc1RyPL+y3hEpRP
-	zjA61kQxmfNVB+/1Hc4InPwbcPYyQUAcCqXlqWFJP0/McowybgMuE3AoiT4irBjOm44=
-X-Gm-Gg: AZFdTZcZS8ICivWXcNOAWNa+xecPFfYm3e6Cy4pmUKhoyWqv+Yxxhd5fhL5YNKmPqri
-	08MiKkIxmcoFlcr5YQcYC4SwnlbrO+MOKRuYujF9ywARERuBV8SBD7ZERylpwPVJqa9wOFe9TB4
-	4yZE4gV9b9a59FjyylPMFoYyPeTY3/o7frRyAF/GVgb6qTtzDnNdjAZ/N9JIfXBtwDEIlqPY/NN
-	2eluvwF9M5N6UfP5B0SmuRmjogk07jyjKy0oElCVPmO9lqEPQg+ZJoKLP2JX1Al/35w6PBjvibE
-	q78ERdsXrRGXnRkKrJqYOcK6mOPAnCw8414/9LCchRpQ0VL+YitASMiRZPMsRtL741feKE1yJmA
-	++mgIot24Mz82idIuQTx9JYf4bVNFTe7E41zXMvYWPe+yZHbigkDnmcJ0ZFO6wS9zq3NeR5gosv
-	E8H48xxdtuWy3VonghlQ82+bsY6B/LB9KAN7Ycf6xLHGbjZyVePVGEWGoPrz8PWZs7tfWH15SUG
-	9a+hIwP0gwn5hedTPg2Fxh4e0pD275RtaxYFc/8lnTSMji1ZyMWALqGMa2+uzfVFaj6wKyfU4aq
-	Z6bQnkFYEkEJ8NYbsCGxpjWlf6k+5NtxFLl8T1VczBD/9ePDMqqDTL+Pz2YGf9zWggMQOSFRhQ=
-	=
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b5e0699768mr11192998a91.55.1796662088432;
-        Mon, 07 Dec 2026 08:48:08 -0800 (PST)
-Received: from nb-x1-03 ([181.120.144.175])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fab9fsm53176445ad.15.2026.12.07.08.48.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:48:08 -0800 (PST)
-Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-To: Ram Vegesna <ram.vegesna@broadcom.com>, "Martin K. Petersen" <mkp@kernel.org>
-Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <0de2a8a5-7f1d-4b9c-b3d8-5fc1c8c05f4c@gmail.com>
-References: <b82e2805-2368-43c6-9686-927fcf8731d6@gmail.com> <0de2a8a5-7f1d-4b9c-b3d8-5fc1c8c05f4c@gmail.com>
-Subject: [PATCH v2 2/2] scsi: elx: efct: report residual for status-only Data-In responses
-Date: Mon, 07 Dec 2026 13:47:44 -0300
-Message-ID: <aa289100-8029-4dba-8a99-a3c70dc15997@gmail.com>
+        bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+        b=LbboGtL4OAN0WtUJu/IedZw8oRAC96gFbQ3FMbwY8wQGkXaCadOUmHNE3lYxuCqB+r
+         cl191q1TA2EAbD5I9wnR3gEuwqH6L53JqmVTauh0lXP47NoiqkdpxlecmIJprtaV07lz
+         NSHmxoWV6JCQvCD8F1M3huuLlUbqNha+4LuIuBjUumMf9rqjyjjJqvch+5HVll7UPHlz
+         PI6LSmbBA7sg9Iqb8bHGgtiS72AJ1CUQG87/mvN63fEXWQ2hcg1VRUEnU3moePTkQnh7
+         LlM7h1CYJFH0cuqUzNqeKJTWIUCMsH7zbrf6vEqGwSMlsBD7s8o6E80jTj8iZBL6FIFe
+         MZ8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777560; x=1797382360;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=j6OG5bIFp9poNYXEbEsClypeJt+kTQGZrfCgcDz5hmY=;
+        b=f1pKGIZiO1YoXUcX4oKPMbOtBWtxDIuVmLKjkRtYHCnhXYNq2iTC83akfVFfcuvruC
+         qTlJsEIDQUsBQnznlKmuDsz+xk6gFDaPYE0Mf5ChJg1jjamzKr1E6GgabEZFt2GNRip0
+         LJNfJ49ML7JWzOKcOwgPBWWmQbv4oNpgY2+RBscFIS6LF3ZjZjV575oza4WBuGXAIaDz
+         v1gWvkqtAVwLQTrapZCFUTPhQXeiBP0QfLfR+qiWnSnM2JjOLuFpxRLXtucXAhY23ysy
+         0B4MWE2j8bLAxMIgoR5Cv7b8a1r0eW0cxuD0fXS5TUC3dcdwWf+DHpV+2yYvNcWsD3dJ
+         SPPg==
+X-Forwarded-Encrypted: i=1; AL+hErEo16ZBPSOn45NsbsazuWGSQsL2RXte0Yzk5LugVSeDHzrjNYUu4x49klhlytZXoZ7Zjc7Kv7e/q/qaWj0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExoYqjsZqLMdlcOmRmhRUzpkn2SRZvo3bJLiHCVYFO60VJVP21
+	KBqZGbn7UREuk8IfXwgzUJWtzFx8jk+tPkjQSF2w00iy/OkfQoRq2evUAchuJOdCpZc=
+X-Gm-Gg: AZFdTZeQBuzxz0huy34MU5/i3Hn1qhE4i45RVwj29gFDB0LlfK7cl5oBMHCXuGYCn/s
+	rv/+m8vumxxGqp7ddj8xYvsHXYtE9yePvC2zeWNrOKF1M136akG2KhB4LTBVcCKUiSgla+UHkT/
+	k/3vop1kMiTttJp0300Nttm8XQ0cEht8w7gqGkbltXs4xKBIgq1EVcl91OH5xTVg1TeFEbjD2Gv
+	X+3uNzfEc6L0M04Bl7AdTFTMZRqS5okF2GP/PyxWIAC77vdm0ic0RZCLC9ODynVwu4OrCKA3nwH
+	1n4QRo4AW7Pw/CHC778P1JayYeVI+JVk7pwclOTXsSDGshXvEKY0Nw+aphOBVTk0sNk64ZPX9mM
+	Ny/ln86suPjUl+g25Ls2zExodNtiCit+sDDmPqFYlPH2GscQLXnnKxFnMGNsGtM7fj2iWZJrIja
+	XaQ7phyIoHrELTnGo7tFxL6tBdy/dKvnhqUa+2DSelyUHIGELWAxUJsFe9ZEci75A+W21l4HJVr
+	3bWy4+CwEE+x5yGLuusCRKmpPsiOnRQ/uJ/bDNXv9y6QXvBrkWKn7I8yHwhPSGRokRTUHWqmFgr
+	HBzKADSlHy0z7JAbfchUKE+cl+5rHzvcWa2VmTBzf/LfMm8FLAFK2PmSUWURIirfvSspsP7pkTm
+	4jrm6PDAGkwXrtarRd2YDtVvildA1zQqg4SiyB2D4+ayTN0jE3Ye3dOVH7zwLjBmVoVxwbLnqvf
+	L3RxJcSvVMElx24UKInT8L8HSH/w==
+X-Received: by 2002:a05:6000:29c9:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4e0453c741emr1407214f8f.11.1796777560382;
+        Tue, 08 Dec 2026 16:52:40 -0800 (PST)
+Received: from localhost.localdomain ([213.86.244.133])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca70e7sm2856613f8f.2.2026.12.08.16.52.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 16:52:40 -0800 (PST)
+From: =?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+To: mkp@kernel.org,
+	sagi@grimberg.me,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	=?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+Subject: [PATCH 0/3] scsi: target: iscsi: fix Text continuation handling
+Date: Wed,  9 Dec 2026 00:52:33 +0000
+Message-ID: <20261209005237.41766-1-tomas@solveintelligence.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -101,67 +105,83 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a Data-In command fails before any data is sent, for example a READ
-that hits a filemark or any command that returns a Unit Attention, LIO
-calls ->queue_status() and the FCP_RSP carries only the status and
-sense. efct_lio_queue_status() copies LIO's residual, which describes
-the command's data buffer (CDB length versus FCP_DL, short backend
-reads), not a data phase the fabric skipped. In the failures reproduced
-here it is 0, so FCP_RESID_UNDER is not set.
+A Text Request with a valid Target Transfer Tag continues a SendTargets
+response that did not fit into one Text Response.  The target matches
+it to a command by Initiator Task Tag alone, and that goes wrong in
+more than one way.  This series fixes the ones I could reproduce:
 
-The initiator HBA saw no data for a command that expected FCP_DL bytes.
-qla2xxx treats an underrun without FCP_RESID_UNDER, or with a residual
-that differs from what the firmware counted, as lost frames:
+  1/3  The request is accepted for any command with that tag, in any
+       state, and also a second time for the same part.  A discovery
+       session, which needs no authentication by default, can use this
+       to make the TX thread free a Text command twice, or use it after
+       it has been freed.  Checking the opcode and the Target Transfer
+       Tag does not prevent that; the state of the command has to be
+       checked as well.
 
-  qla2xxx [0000:01:00.1]-301f:12: Dropped frame(s) detected (0x100000 of 0x100000 bytes).
+  2/3  An initiator that follows the protocol crashes the TX thread when
+       the reply to SendTargets=<name> needs more than one part, because
+       the text of the request is freed when it is continued.
 
-and completes the command with DID_ERROR instead of passing the CHECK
-CONDITION up. On a tape drive this turns every read into a filemark into
-a series of retries, and a Bareos restore failed when the first read
-after a cartridge load returned DID_ERROR.
+  3/3  Every continued part leaks the buffer of the previous one.
 
-For DMA_FROM_DEVICE commands, report the part of FCP_DL that was not
-transferred, computed as efct_scsi_send_resp() does when no response is
-passed (exp_xfer_len - transferred; negative means overrun).
-tcm_qla2xxx_queue_status() handles the same case by adding data_length
-to the residual and setting SCF_UNDERFLOW_BIT.
+Patch 1 overlaps with James Sawyer's "reject Text data on a
+continuation request" [1], and it tries to take into account what the
+Sashiko reviews said about that patch and about two of Andrew
+Stellman's [2][3][4].  The command that was looked up is never turned
+into a Reject, and a request that does not qualify is handled like one
+with an unknown Initiator Task Tag: a Reject from a new command, and
+the connection is dropped, so no data segment is left unread.
 
-Tested on an LPe31004 (efct, two ports) exporting TCMU tape devices to a
-QLE2662 initiator, with 30 reads into a filemark: 120 "Dropped frame(s)"
-messages before, 0 after. A Bareos backup and restore across both paths
-(2.4 GB, three volumes) logged none either.
+Tested on mainline a881f0a88e12 and with the series applied to 7.3.8,
+arm64 under QEMU, iSCSI over TCP, with KASAN and with a non-debug
+configuration:
 
-Fixes: 692e5d73a811 ("scsi: elx: efct: LIO backend interface routines")
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
----
- drivers/scsi/elx/efct/efct_lio.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ - The reproducers for patches 1 and 2 trigger without the series and
+   no longer do with it.
+ - SendTargets=All and SendTargets=<name> complete in one part and in
+   several (12 targets, one of them with 24 portals,
+   MaxRecvDataSegmentLength=512), and SendTargets=All returns the same
+   bytes as before the series.
+ - 3000 SendTargets=All exchanges of five parts each grow kmalloc-512
+   by 12012 objects without the series and by none with it.
+ - About 20000 sessions sending a random mix of valid and invalid Text
+   Requests (15500 of them against KASAN kernels), and 13 minutes of a
+   protocol fuzzer in three guests (about 6500 tests, 60000 PDUs), left
+   nothing in the kernel log with the series.  Without it the same mix
+   triggers the double free of patch 1 within seconds.
 
-diff --git a/drivers/scsi/elx/efct/efct_lio.c b/drivers/scsi/elx/efct/efct_lio.c
-index e502f9b13..f5b70be4f 100644
---- a/drivers/scsi/elx/efct/efct_lio.c
-+++ b/drivers/scsi/elx/efct/efct_lio.c
-@@ -668,10 +668,17 @@ efct_lio_queue_status(struct se_cmd *cmd)
- 	rsp.sense_data = (u8 *)io->tgt_io.sense_buffer;
- 	rsp.sense_data_length = cmd->scsi_sense_length;
- 
--	/* Check for residual underrun or overrun, mark negitive value for
--	 * underrun to recognize in HW
-+	/*
-+	 * Residual: positive for an underrun, negative for an overrun, as
-+	 * efct_scsi_send_resp() expects. For a Data-In command, report the
-+	 * part of FCP_DL that the driver did not transfer, so a data phase
-+	 * skipped because the command ended with a non-GOOD status (e.g.
-+	 * CHECK CONDITION) shows as an underrun. LIO's residual describes
-+	 * the data buffer, not that skipped phase.
- 	 */
--	if (cmd->se_cmd_flags & SCF_OVERFLOW_BIT)
-+	if (cmd->data_direction == DMA_FROM_DEVICE)
-+		rsp.residual = (s64)io->exp_xfer_len - (s64)io->transferred;
-+	else if (cmd->se_cmd_flags & SCF_OVERFLOW_BIT)
- 		rsp.residual = -(s64)cmd->residual_count;
- 	else if (cmd->se_cmd_flags & SCF_UNDERFLOW_BIT)
- 		rsp.residual = cmd->residual_count;
+isert and cxgbit are compile-tested only (W=1, no new warnings).
+
+Not addressed: when a target has several portals, the later parts of a
+split reply repeat entries that an earlier part already carried, as far
+as I can tell because iscsit_build_sendtargets_response() subtracts the
+TargetName line from skip_bytes once per portal.  The series does not
+change that.
+
+The reproducer for patch 1 goes to the maintainers separately.
+
+I used an AI assistant (Claude) to find and analyze these problems, to
+write the patches and to run the tests above.
+
+[1] https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75dd3ef9ce30@jamessawyer.co.uk
+[2] https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org
+
+Tomás Perestrelo (3):
+  scsi: target: iscsi: only continue a Text command that is waiting for
+    it
+  scsi: target: iscsi: keep the SendTargets key across Text
+    continuations
+  scsi: target: iscsi: free the previous part of a SendTargets response
+
+ drivers/infiniband/ulp/isert/ib_isert.c     |  8 ++---
+ drivers/target/iscsi/cxgbit/cxgbit_target.c |  2 +-
+ drivers/target/iscsi/iscsi_target.c         | 24 ++++++++-----
+ drivers/target/iscsi/iscsi_target_util.c    | 39 +++++++++++++++++++++
+ include/target/iscsi/iscsi_target_core.h    |  2 ++
+ 5 files changed, 61 insertions(+), 14 deletions(-)
+
 -- 
-2.55.0
+2.47.3
 
