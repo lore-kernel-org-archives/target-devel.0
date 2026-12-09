@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778533;
-	b=pLZIvpmPzgQaF5p46uF74Ksrg+VWibbPOvxOMwcw7DPs/uDnjX2t66yBD9yPMYSlFpCr
-	 Js2/ctbQX0uIlTnM+smHenpATCkQhjNrll12/Rxysrk+8kQnXAB6lV185ZP6d4bY1jHpJ
-	 Y+Zsmn+3zvl9h21QW79vr9GaIKe7V9/ACtjCuvN80xzyV3Z7bK9qBuOwqzHhvs/8eryrC
-	 /PmuyLjMfc0JFN4gk2DcS79O47MIz0abtS/meRapPSCOBFyRWhAPof+JT12gQj6Qdv+sZ
-	 AGQ8HB/MjMx7SBF2jSoGO78hGi3tKiE2oWKGy33lreFtKB58/OP5jssqqxSajQGGV5A==
+	t=1796785278;
+	b=XSdhyOkf87TiVMFQbi8oYCgh15fqILTBLf2KSjTCRsZpAexXtI6y6PMq1y5uoNAhagif
+	 PI4JTIXSs9iuzomn9OOymHOOeF6x5P6vCjBERIiqEsG6dtN2aRbK3+rSEQM2vBgFuOFjF
+	 rr43DZuS4i2OCNAU62Q+vSunyf3K9MSPKPKJBo9hH08FzGY7mowuIUZ32OM82KKyfZUOQ
+	 6vsRrKPuXeWFybNFH+tPrEGRarT/AjrhC3rRvEA0M95kGlB4Nz06AEARALi29IxRdAElo
+	 QXnlj5kAuBipLKXO7dZOZZwKZQ6ZiBq/gsWnAOrF5IWB3SJ/BbkFgwDFWuyBN9Nxmpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778533;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WCxVVWMyKSctaoc/fHzh7NmuD2f+Pz/NT46EOpHYOIc=;
-	b=b2wwH6WBoCBBMwlAq3vtUYBYPYVgA9irNxOsjBGRt4RV6yCaQcCcvASSVAT6888ekcK3
-	 hXuTBJOmrPh6P7H+rR5+ecRin+nScZRYDDBK34lKnkER9vIR9HDuH6KY9/T9Ekt1n2DUl
-	 ojmGqif8EX0DaqYEjUcaGGKQPVUWTUG1Nsfn6B+xsTcWQ76fNzAfibanu5uyUP23LFVN5
-	 MrdCO7c40BTHsZP1+babbXDVeNX8JEuFasV8JZ7cMHaIAUAQJzejbqi62Q5BEiGipX8cm
-	 b5XiNPgNmHyKMZvZd0TDgLpfENE9nmMZ5I7W8jhRRWQXpkOBPVHNuMsFp2t41XbBqlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796785278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UA6n2xQKlMIkto1oRe+TKGSTPvzIhe0Mm2OO+uhDnnA=;
+	b=aLvPn2p0Yinoe0B3pZz0D1UDfdtI1eAQTWoKdGQqJfZswaXzHXkyQio7DEMN84fISwkC
+	 lnwgOg7j/LQSRPAhsmku2FiyGf2niX3SEb94PW6sNgDSt8uIhnk/NwSPB9bJfsmg17Z+Q
+	 gMnqU9iOxx8JSADeHNvJ6rT8bX+4hhJbkDz2I3KxuRMSKe+u5wYQH5TN/4Erx6RSa5wgn
+	 GJVzSsL8XgSlh29ZsAro2pno9GIFqcesVMX+2zQRH0W3BGXlutSsDH6sjEBtZSRe6Lj5m
+	 wRTdvSfmiGof+ThNH7ughfqm77nQEAZ6/+EJnaxN63gAdnlUxUwVSYEIlEgnJaCj9gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk8PwEiY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=solveintelligence.com;
+	spf=pass smtp.mailfrom=solveintelligence.com;
+	dkim=pass header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=Cv3Rmqk0;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18B4B606A31D;
-	Wed,  9 Dec 2026 01:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56272606A31D
+	for <target-devel@vger.kernel.org>; Wed,  9 Dec 2026 03:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56272606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=solveintelligence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=solveintelligence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yk8PwEiY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9284C1F0092B;
-	Wed,  9 Dec 2026 01:08:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778532;
-	bh=WCxVVWMyKSctaoc/fHzh7NmuD2f+Pz/NT46EOpHYOIc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Yk8PwEiYzgai2c24TM+5xZiUMejxoGxTmS1U7EJ3gowgsU8YOPjp1iVxPc7BNrJ83
-	 nPJkmw4pGrKblFjHZG5TZh1XrSXo8FACQY9BgzqOzNL7lHC8+RKP67R5qrZ2ve1Qrr
-	 Nyxsot8sB6cO3VWQNhCMW38LufJdFQ0lobPgxyTiTBBuS0rHuwR1rAnMbYyAMxitMl
-	 VaMHCfg9sZv2D5SchgtJS5vLCJxLwO+UJRab3q0Am2tChigccOi7N1coIyomj0ejPh
-	 8mLods63tkfoSZ6tEkaOG+332RTYT3iY8TFOjq7FXdpZB9/KwDo5bDcW9Z/E6fvYUv
-	 dFZIF0+mIG8RQ==
-Message-ID: <sashiko-outbox-257758@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] scsi: target: iscsi: only continue a Text command
- that is waiting for it
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?VG9tw6FzIFBlcmVzdHJlbG8=?= <tomas@solveintelligence.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261209005237.41766-2-tomas@solveintelligence.com>
-References: <20261209005237.41766-1-tomas@solveintelligence.com>
- <20261209005237.41766-2-tomas@solveintelligence.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=solveintelligence.com header.i=@solveintelligence.com header.a=rsa-sha256 header.s=google header.b=Cv3Rmqk0
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so296141f8f.3
+        for <target-devel@vger.kernel.org>; Tue, 08 Dec 2026 19:01:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=solveintelligence.com; s=google; t=1796785277; x=1797390077; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UA6n2xQKlMIkto1oRe+TKGSTPvzIhe0Mm2OO+uhDnnA=;
+        b=Cv3Rmqk0QcIvP5MmFPaJINJO04zCzOyLzltVyMtP7pdGzsatJB7Mvg6cjlEyi52pOL
+         aXwUACepu/gESS8aTHj8ax3+KIa9wqGJr3MFehUCW8/rV6ImPT59F/kaKAKUX8KI+s2w
+         uBJnwurG7kN1zMMMxeNEZmrUUcP6DnV8Dl4fVxM7K/PR8Z2PdJa9jLBGNj2sUKYZfWMc
+         9W4VQ55E2l8+HG/TRjbowtEurbK85OiKUK5E07FEWx8fkwfKdQAtT/qWU0atFAfmGG7W
+         qAVy0b1pL5KMtQEmLvTTivx2MClO5e3mlT1qft0OfZSEiA8QEUwJzSaZkuWcg2PGM4e9
+         W1Ig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796785277; x=1797390077;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UA6n2xQKlMIkto1oRe+TKGSTPvzIhe0Mm2OO+uhDnnA=;
+        b=ZXjPLiixFMYfDQySl0DebJr8/v9SuL30YOZeDnDdFDEUFrUeSThoEalIPnmtyX4pgm
+         /TqVeIfbbSqRmBhMNmwsFJ9fmNHOdnREzvauR2kUjWdM/KaS704M2wFySjQOdAFFqOb8
+         7rjXRQ4IEiqzU4VP3Vit+lMHgcOsenCvK2tGYihRBUrGG2afXrKQL4BaDhMy0W8reuxV
+         3useGbSKYKjjy4Cc/7k8e61gf9Dc4C5iVplrqeqlMqgeYkDMQZBN2vfKt5/isS4F/NZn
+         Z5r9FA5ShgLGqtJS1T9FThbTQtMNLhJQOOwsElWUE58Ya2nXVtWltdAQnyZYeGqXS8yj
+         iQwg==
+X-Forwarded-Encrypted: i=1; AL+hErHldK2Bbusb2piTlMWjjF1lrXpvkrxc8wZRWrbGldWcH0vcdwf86xaUAwKcMlOkrJW/pDkIHeOPQxBgNeU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgJq9s+Q7yH1JGVDYDDksx19X0rRV9ZFAOdeYXsg9sxhlTZbBC
+	8IPuGEfz/wMO1UV7AaReksUi7DNiQhsgBxs7osA7hVs4Vp9VRPnQdhmKGQ39DGphJqg=
+X-Gm-Gg: AZFdTZcdrxXrt/cJp6Wi9mgbcvWmwaV9+6Yv0SUdKbPb3tqtBv0HxBkYeVbMzjQPgIx
+	Y+hCDlLSZL378nP0LnzSjyUAN6xiEQEqME7TVc9o8EDB/7MeC3mUHaqwR26MXRmwSG8UqjPKRYA
+	TZNtBehwyS1D+NzwO1Pt7q0GOewycBzulyxi6UBC4npRtMmHWDS+JiBknoNElBxgM71LiJXCdLp
+	yUfEGhTAqDct75w5Csq1QugwEC2mieaTm6gyw2O31mE2SFQI3JOwCUistXTd2S9JOLY1uVSVzRu
+	bt2T9+DNe4g9GeUVhghfYhuvBc2UTIV9KU043KsKS9+xMSSe2wDtwJ63uaIF7tW9TN7EoNlcVlL
+	8O4M2oRs6sgyGXZ0vuOwVEuqjqCYtiKc2WJpU6Mazx0w0sjVZbGi9m9VZS1MUMt7khpU6+IO+re
+	AWpxEnxWXIixbK55pEMxUAUv0GIKvlMc173c6PlfB9z1TQuSaL1+79jnGoPH5jGMMGx6XRNpNNL
+	2hZSBEpCw3DJgGtZdma/NrvIC4MZBYLt2NhrfzCUgTVNjSRhChz8h+ZgX11b5IKdsMMyx6XFdCO
+	9LBqAOonCLghPCWIF6Zo9dx8LUqsWTs9CWLj1AlOYjexCmAFboOz7Ij0rl+nVhUHUVy/kec0LSP
+	589Nkx2b9ZIwVsvDMTmsoCKHyE3zjyI5LGT81eLzJnJo5bEY7758tSAGC8Zp5QiKGLm9LwUTK3c
+	T+P5fNEhai2tGaNxGEun52JFLTkA==
+X-Received: by 2002:a05:6000:40c8:b0:498:1a65:50ce with SMTP id ffacd0b85a97d-4e0466ffd73mr2653652f8f.22.1796785276658;
+        Tue, 08 Dec 2026 19:01:16 -0800 (PST)
+Received: from localhost.localdomain ([213.86.244.133])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm2846664f8f.26.2026.12.08.19.01.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 19:01:16 -0800 (PST)
+From: =?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+To: mkp@kernel.org,
+	sagi@grimberg.me,
+	jgg@ziepe.ca,
+	leon@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	=?UTF-8?q?Tom=C3=A1s=20Perestrelo?= <tomas@solveintelligence.com>
+Subject: [PATCH v2 0/3] scsi: target: iscsi: fix Text continuation handling
+Date: Wed,  9 Dec 2026 02:55:39 +0000
+Message-ID: <20261209025542.89773-1-tomas@solveintelligence.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -61,178 +102,94 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 01:08:52 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Critical] RDMA/isert: premature unlocked ISTATE_SENT_STATUS in
-  isert_do_control_comp()
-- [High] scsi: target: iscsi: ISTATE_SENT_STATUS check races with Text
-  Response TX
---
+A Text Request with a valid Target Transfer Tag continues a SendTargets
+response that did not fit into one Text Response.  The target matches
+it to a command by Initiator Task Tag alone, and that goes wrong in
+more than one way.  This series fixes the ones I could reproduce:
 
-commit 4b5af2895b1f15c89a4ed6a6760525370ed80cec
-Author: Tom=C3=A1s Perestrelo <tomas@solveintelligence.com>
+  1/3  The request is accepted for any command with that tag, in any
+       state, and also a second time for the same part.  A discovery
+       session, which needs no authentication by default, can use this
+       to make the TX thread free a Text command twice, or use it after
+       it has been freed.
 
-scsi: target: iscsi: only continue a Text command that is waiting for it
+  2/3  An initiator that follows the protocol crashes the TX thread when
+       the reply to SendTargets=<name> needs more than one part, because
+       the text of the request is freed when it is continued.
 
-This commit adds iscsit_find_text_cmd_from_itt() and uses it in iscsi_targe=
-t,
-isert, and cxgbit so that Text Request continuations only match a Text
-command in ISTATE_SENT_STATUS with a matching Target Transfer Tag and empty
-payload.  It also resets targ_xfer_tag to 0xFFFFFFFF when the final Text
-Response is built.
+  3/3  Every continued part leaks the buffer of the previous one.
 
-Link: https://lore.kernel.org/r/20261203-iscsi-text-double-listadd-v3-1-75d=
-d3ef9ce30@jamessawyer.co.uk [1]
-Link: https://lore.kernel.org/r/sashiko-outbox-247965@kernel.org [2]
-Link: https://lore.kernel.org/r/sashiko-outbox-246280@kernel.org [3]
-Link: https://lore.kernel.org/r/sashiko-outbox-250522@kernel.org [4]
+Changes in v2, after the Sashiko review of v1:
 
-> diff --git a/drivers/infiniband/ulp/isert/ib_isert.c b/drivers/infiniband=
-/ulp/isert/ib_isert.c
-> index efa8d7b7844c9..7cff1fafe649c 100644
-> --- a/drivers/infiniband/ulp/isert/ib_isert.c
-> +++ b/drivers/infiniband/ulp/isert/ib_isert.c
-> @@ -1287,7 +1287,7 @@ isert_rx_opcode(struct isert_conn *isert_conn, stru=
-ct iser_rx_desc *rx_desc,
->  		break;
->  	case ISCSI_OP_TEXT:
->  		if (be32_to_cpu(hdr->ttt) !=3D 0xFFFFFFFF)
-> -			cmd =3D iscsit_find_cmd_from_itt(conn, hdr->itt);
-> +			cmd =3D iscsit_find_text_cmd_from_itt(conn, hdr);
->  		else
->  			cmd =3D isert_allocate_cmd(conn, rx_desc);
+ - Patch 1 no longer requires ISTATE_SENT_STATUS.  The TX thread sets
+   that state only after the part has been sent, and isert only in its
+   completion work, so a request arriving earlier was rejected: on TCP
+   the connection was dropped, on iSER the request was dropped without
+   a reply.  A part is now marked ready to be continued when it is
+   built (ICF_TEXT_CONT_READY), a claim is recorded with
+   ICF_TEXT_CONT_CLAIMED, and a claimed command is not moved to
+   ISTATE_SENT_STATUS after the send.  With a test-only msleep(200)
+   between the send and that update, v1 rejected a well-behaved
+   initiator's request over TCP and v2 completed the exchange.
 
-[Severity: Critical]
-Can using iscsit_find_text_cmd_from_itt() in iSER race with
-isert_do_control_comp() and cause a use-after-free and live DMA unmap on
-cmd?
+ - isert set ISTATE_SENT_STATUS, without istate_lock, before the part
+   had been unmapped, so the next part could be built and mapped over
+   it, and patch 3 could free the mapped buffer.  isert now builds the
+   next part, and frees a command on ISTATE_REMOVE, only after the
+   completion of the previous part has unmapped it, and handles that
+   completion as a Text Response even if a claim changed i_state.
 
-iscsit_find_text_cmd_from_itt() assumes that cmd->i_state =3D=3D
-ISTATE_SENT_STATUS means the previous Text Response completion and cleanup
-have finished.  In iSER, isert_do_control_comp() publishes
-ISTATE_SENT_STATUS without holding cmd->istate_lock and before calling
-isert_completion_put():
+ - Patch 1 also requires F=1 and C=0, so that iscsit_setup_text_cmd()
+   cannot turn the live command into a Reject.
 
-drivers/infiniband/ulp/isert/ib_isert.c:isert_do_control_comp() {
-    ...
-	case ISTATE_SEND_TEXTRSP:
-		cmd->i_state =3D ISTATE_SENT_STATUS;
-		isert_completion_put(&isert_cmd->tx_desc, isert_cmd,
-				     ib_dev, false);
-		break;
-    ...
-}
+Tested on mainline a881f0a88e12, arm64 under QEMU, with KASAN and with
+a non-debug configuration with SLAB_FREELIST_HARDENED, LIST_HARDENED
+and INIT_ON_ALLOC_DEFAULT_ON:
 
-Because Part 1 of a multi-part SendTargets response has already reached the
-initiator by the time isert_do_control_comp() runs, a continuation Text
-Request from a remote peer (including over an unauthenticated discovery
-session) can race with it:
+ - The reproducers for patches 1 and 2 trigger without the series and
+   no longer do with it.
+ - Over TCP, SendTargets=All and SendTargets=<name> complete in one
+   part and in several (12 targets, one of them with 24 portals,
+   MaxRecvDataSegmentLength=512), also with the msleep() above.
+ - iSER over soft-RoCE (rdma_rxe, open-iscsi in the same guest, KASAN):
+   33 of 35 discoveries returned all 57 records in five parts.  In the
+   other two the initiator timed out although the target had sent the
+   parts it asked for and their sends had completed; v1 showed the
+   same.
+ - W=1 builds of drivers/target/iscsi/ (cxgbit included) and
+   drivers/infiniband/ulp/isert/ add no warnings.  cxgbit is
+   compile-tested only.
 
-isert_comp_wq                  CQ / tx_thread
-isert_do_control_comp()
-  cmd->i_state =3D
-    ISTATE_SENT_STATUS
-                               isert_rx_opcode()
-                                 iscsit_find_text_cmd_from_itt()
-                                   cmd->i_state =3D ISTATE_SEND_TEXTRSP
-                               isert_put_text_rsp()
-                                 iscsit_build_text_rsp() (sets FINAL)
-                                 ib_post_send() (Part 2 WR)
-  isert_completion_put()
-    unmaps Part 2 DMA          <-- live DMA unmap
-    isert_put_cmd()
-      !ISCSI_FLAG_TEXT_CONTINUE
-      iscsit_release_cmd(cmd)  <-- frees active cmd
-                               isert_send_done()  <-- use-after-free
+Not addressed: when a target has several portals, the later parts of a
+split reply repeat entries that an earlier part already carried, as far
+as I can tell because iscsit_build_sendtargets_response() subtracts the
+TargetName line from skip_bytes once per portal.
 
-When isert_put_text_rsp() builds the final part, it overwrites
-isert_cmd->tx_desc.iscsi_header (clearing ISCSI_FLAG_TEXT_CONTINUE) and
-maps new DMA buffers.  isert_completion_put() then unmaps Part 2's live
-buffers while the HCA is reading them, and isert_put_cmd() sees the
-overwritten flags and frees cmd while Part 2's Send WR is still in flight,
-leading to a use-after-free and double free when isert_send_done() runs.
+The reproducer for patch 1 went to the maintainers separately.
 
-The unlocked write to cmd->i_state in isert_do_control_comp() is also a
-data race with iscsit_find_text_cmd_from_itt() and lacks release-acquire
-ordering with cmd->targ_xfer_tag.  Setting cmd->i_state under
-cmd->istate_lock only after isert_completion_put() finishes its cleanup
-would avoid this.
+I used an AI assistant (Claude) to find and analyze these problems, to
+write the patches and to run the tests above.
 
-[ ... ]
+v1: https://lore.kernel.org/r/20261209005237.41766-1-tomas@solveintelligence.com
 
-> diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/is=
-csi/iscsi_target_util.c
-> index c1888c42afdd5..fd110089e3e80 100644
-> --- a/drivers/target/iscsi/iscsi_target_util.c
-> +++ b/drivers/target/iscsi/iscsi_target_util.c
-> @@ -354,6 +354,45 @@ struct iscsit_cmd *iscsit_find_cmd_from_itt(
->  }
->  EXPORT_SYMBOL(iscsit_find_cmd_from_itt);
-> =20
-> +struct iscsit_cmd *iscsit_find_text_cmd_from_itt(struct iscsit_conn *con=
-n,
-> +						 struct iscsi_hdr *hdr)
-> +{
-> +	struct iscsit_cmd *cmd;
-> +
-> +	spin_lock_bh(&conn->cmd_lock);
-> +	list_for_each_entry(cmd, &conn->conn_cmd_list, i_conn_node) {
-> +		if (cmd->init_task_tag !=3D hdr->itt)
-> +			continue;
-> +
-> +		spin_lock(&cmd->istate_lock);
-> +		if (cmd->iscsi_opcode =3D=3D ISCSI_OP_TEXT &&
-> +		    cmd->i_state =3D=3D ISTATE_SENT_STATUS &&
-> +		    cmd->targ_xfer_tag =3D=3D be32_to_cpu(hdr->ttt) &&
-> +		    !ntoh24(hdr->dlength)) {
-> +			cmd->i_state =3D ISTATE_SEND_TEXTRSP;
-> +			spin_unlock(&cmd->istate_lock);
-> +			spin_unlock_bh(&conn->cmd_lock);
-> +			return cmd;
-> +		}
-> +		spin_unlock(&cmd->istate_lock);
-> +	}
-> +	spin_unlock_bh(&conn->cmd_lock);
-> +
-> +	pr_err("Text Request ITT: 0x%08x TTT: 0x%08x does not continue a Text R=
-esponse on CID: %u\n",
-> +	       hdr->itt, be32_to_cpu(hdr->ttt), conn->cid);
-> +	return NULL;
-> +}
-> +EXPORT_SYMBOL(iscsit_find_text_cmd_from_itt);
+Tomás Perestrelo (3):
+  scsi: target: iscsi: only continue a Text command that is waiting for
+    it
+  scsi: target: iscsi: keep the SendTargets key across Text
+    continuations
+  scsi: target: iscsi: free the previous part of a SendTargets response
 
-[Severity: High]
-Can requiring cmd->i_state =3D=3D ISTATE_SENT_STATUS here break legitimate
-multi-part SendTargets discovery across all three transports?
+ drivers/infiniband/ulp/isert/ib_isert.c     | 65 ++++++++++++++++++---
+ drivers/infiniband/ulp/isert/ib_isert.h     |  2 +
+ drivers/target/iscsi/cxgbit/cxgbit_target.c |  2 +-
+ drivers/target/iscsi/iscsi_target.c         | 43 ++++++++++----
+ drivers/target/iscsi/iscsi_target_util.c    | 49 ++++++++++++++++
+ include/target/iscsi/iscsi_target_core.h    |  4 ++
+ 6 files changed, 147 insertions(+), 18 deletions(-)
 
-In TCP and cxgbit, iscsit_response_queue() transmits the partial Text
-Response via iscsit_send_text_rsp() before acquiring cmd->istate_lock and
-setting cmd->i_state =3D ISTATE_SENT_STATUS.  If the initiator's continuati=
-on
-Text Request arrives on the RX thread before that transition, this
-regression rejects it and tears down the connection:
+-- 
+2.47.3
 
-tx_thread (iscsit_response_queue) rx_thread (iscsi_target_rx_opcode)
-iscsit_send_text_rsp()
-  (partial Text Response on wire)
-                                  initiator sends continuation
-                                  iscsit_find_text_cmd_from_itt()
-                                    sees ISTATE_SEND_TEXTRSP
-                                    returns NULL  <-- false rejection
-                                  iscsit_add_reject() -> closes conn
-spin_lock_bh(&cmd->istate_lock)
-cmd->i_state =3D ISTATE_SENT_STATUS
-spin_unlock_bh(&cmd->istate_lock)
-
-On iSER the race window is even wider because isert_send_done() defers the
-ISTATE_SENT_STATUS update to isert_do_control_comp() on isert_comp_wq.  If
-isert_recv_done() -> isert_rx_opcode() runs first,
-iscsit_find_text_cmd_from_itt() returns NULL and isert_rx_opcode() returns
--EINVAL, which isert_recv_done() ignores without sending a response or
-reposting rx_desc, hanging discovery and leaking the receive descriptor.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209005237.4176=
-6-1-tomas@solveintelligence.com?part=3D1
