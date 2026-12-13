@@ -1,93 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181650;
-	b=d/7rRsIeIWJziJWTbUP7+UFd7bXttLJwLMGefV6DZDAZ/uVdKG5Qm6nrUeyamMs3ZfK9
-	 nqMEvA8vXDROT6k4SdMtWAbb1yjZ002R8Azw9AZdspS/V27GKayH/6Wsb9XqguCk2MMXc
-	 1BG1yWiJUETNwWz2XIKLDCJYYN90gNpETzGSj0ogu4eCk7QfwRLr0n2XD/NsFeb1MFB0Z
-	 lL9AQ4wfzb+IQanKQ0QK0xolnqqEnG1t9E7suK2Z18y2MCKUDNl5hoMsVpdysACqxWDtT
-	 k+GQhytQ5L0/iAIqG2H1mTGNWkBTtOwYFOa8ZM1jyRgRbHNY7EluE6SxD37UJOchP+A==
+	t=1797181647;
+	b=xOEFM46tAOLQ84k2rJTvD1DvOmp3nMMBrP8O5Icmu0oIDd6thgmSMjYheOJ/gwB3gRq0
+	 Cnxfp/x4d3BJTHY2MiRC6xCE68UiGaGMamRpQ1Oqn16o/LEWHd4W/QUgI7pp13Gb0Q3Wp
+	 XH5UejI8bAg1Ja+EpBaby+h6Zwx8zlLMnWhswWDrXY+w4pCIxCJfgspk8PcmJbpShEU1C
+	 sManVh8dTeX01pnJJi0R0bJmL4xFolxnk9I32MpFZuJAQjOAlHRZ+HGiNAf+2Ervuz/WB
+	 4UWYNdwSAaJETte+y7AjN2u4wvFUq5hKOD1hQtdLh5ljlrCqzFoHtqDm164fZ9YenXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181650;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tQ6N3q0SQinDfOCFqG4Tg0iHIql+AyPMje4T0hTwWVM=;
-	b=Td91cVEAnVZCouk1OUnmHU0/9jDWZX5ZCKqSNjG0qt2yGALxYFhYKnQyQgn3GLTB6+Ow
-	 VxkV5fYljo4U+Fma+i2nHamYzvxHqp4EnWJiKy3KZQ/fHKsAgJR/aGzeDEerZ0gpITVra
-	 +yN6yiuqxw5yLQ2A6tuIzRvFxNvCGfLXIYOh1MQB3hD8YuzeU1TcWgaSkuYNccBYcrak/
-	 L2qoE5zyvt5EzUjFdpH7ixr9HabOxE4Xf6SqoHA18rHa1rrOIPOa20KWC8HqNo48OTy+T
-	 XBH8gsRlcVkUVspN2mwyZdgEk1i26ifAoqo9ww6ThiOpm9leeuNy1+qjDqWriLfWy1Q==
+	 Sender:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
+	b=ymf6nqZS9OAY01a9PSN8PrDaMHLDIwVKsP8c/NyLFMC2YT2Zgl7X0+CYMTnSlpX+qe5P
+	 pmhKxfZ4YrPx41Ity+7mOBXc+mP6uSHqChSjspcpMVOwzvW5rI5ftmk0QZiBKebTGpX8z
+	 zwLNOrg9CbjlPn36AJyId/FNBxhiUPRMQbtoxJpCZmk9J78pTr4vm+bLqmNbuwlvgv5yG
+	 WKUTDQZcfkvECo3kxQAMloEk+xMm8s69xWIDr8Neum1Yt+f5jWVunOxGzxJpmjVzyxama
+	 eTF4bfEi+4wKrOPzcK32G2n0QeD+DCRcNA0zJvwaPh0YgmnIIs3oThwKbhF/a/C3miw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAVZIWJI;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMdLK4wI;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 425E0606A327
-	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 17:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 425E0606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0DA606A31D
+	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 17:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0DA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAVZIWJI
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389b2887035so2821168eec.1
-        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 09:07:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMdLK4wI
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4563610c88.1
+        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 09:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181649; x=1797786449; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797181646; x=1797786446; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:cc:to:from:sender:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tQ6N3q0SQinDfOCFqG4Tg0iHIql+AyPMje4T0hTwWVM=;
-        b=yAVZIWJIKgPrKMHHg0kDauVwVTCUfmNJNdMyO3xAH0Zk6bG2/5WB83J8AebKBm1xBh
-         h2uE0RHQFklSI5rp6vOq0yYgGAFcOOca0HKN2qhbkAPToRh2mU+H9LtP93IVl6TlFk5g
-         7HSa72wlfOGlkQLCBsUW+AU5N86ZnLMFsKrQICqOcTTMd9Mzs0xEXoqQ8ynSl1+jvk/M
-         jp1jThWoROeDXjR/DYq7SmhYIanfEwNwddylIjho/7abnFZN0QjtM+FIYpuD0S96c98r
-         DkUhxYN3GikzCAiOyw8QiTUdJilXI/yv/ddaFnlZfEJzsAAL62Kxlv1Yi+zniwEZWQJM
-         kRBg==
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
+        b=HMdLK4wIJTwjLUtCLZhqsVKmQoSfWPF6xgdwCwdfOq/nOYqAyC6bSyaLARYqeeR9zX
+         tOCaUM7Xti1hyFuWOnGwxqZkYHrA/JW6mUfRIY3dBvW33y4VE4kL+HI5EdQHM5NUUqRu
+         Yhm3Wa0X3dQmj1OrtXNXYRy6qKvrijjLKUW6RvEwf1cIRb78HzBuRvSFKAYZOu/inzc7
+         E/gYTVDjd7zmKqdu3cgJqXQYgCGCJcji6JIyX1zJQSXvQLzuI53KB8sdNVRhZh2kAf/g
+         ioQrLtJhYYGBbBLgWcplgz1Lh5CONpY7rponuYcDjsZTnv5Gc2mg1zPo01yDpIoHL2Ie
+         TiqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181649; x=1797786449;
+        d=1e100.net; s=20260707; t=1797181646; x=1797786446;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:references:in-reply-to:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tQ6N3q0SQinDfOCFqG4Tg0iHIql+AyPMje4T0hTwWVM=;
-        b=zNZ6ygdcwkYn6DONsr+I5ixOsO1gKJN32+55VZGppRMJaMBkgSjBFZOMb9J0Nc0BLI
-         nK/ahzErcRnbCchJtoBLuqRQuDuZ/EI5O/sYJmU7awu1wTOCYKnvRrfV9g9yMU+VIwxh
-         csi/NczI/qy3JWTqNw63tvWJvA2lIr8uSuxcB9pJJXvUbGygxILMEKbYxKEBbeZFgvq4
-         pNO9b4HA5N/xIcniWU0a23RDhOfx6tnCuRdyDI5qnsxFedukB1Abefbfw3H3pMtjciRn
-         7xm3G3oWDkr4D/aO5TCE9oT8IlhHxYeyjCIHGlXlOM9rnLykbk9kYf7Z7IvmC+4U8jG6
-         0+fg==
-X-Forwarded-Encrypted: i=1; AL+hErGyvcXdOVn2i3P48ya2EPTjHF7vHvxTB6ytlJM4a3hAw29uk2GLeRk0S1Ii360yDUeqBBRoSIWE7yTqFAQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8411xqcaW4arV65VtyQjxBqOtHfWBjKpcRAs7spBOKzGTFZXVq
-	5jHuGm9ekJzDb3nJTgR5NGhy++IGz0ZIardb672O7FWf3cyht9Y7X3YF5tKZfoQ6
-X-Gm-Gg: AZFdTZeHX68Y1cwJn6P7n2uy0+UcpWsxorDUeHGpZHrzkVK87U9Reo+6RuKtjl0CmiL
-	K5zEGrDHavO1qax8V8rCNvLeTBTmYlNfFxLHODIyqWZETcPCSr2OxefPIT8T0lGp6RA8zR7M0nq
-	2XpCaIsRT8EocEKXdygSrErUEk//2gRMvWsGCZpZTaQzQQwQF0UejsDIR/XjnZNXAguQoMOoB4A
-	ZRD3izxUT4Gfha4O/fzugijvZQ+FRMqYBOSKd73eFs0QunMt7nz1vcO6NkPjptusqfA/W086/iI
-	adQ7TyyNV7Ltufo7WqZlUX1uTsc/vpWOK3yWxcwmB7mT045PmrWuJEuileGVt5qwZLJkG/P0wce
-	n6/GwnrZX3qcRwZ3KE0iK8jCFjRwcmfkNZ/EgulZ4zeYy56n+fIC2Nh72BTTa8++Ui62pki3e09
-	7NnmzqtwGNPKBtAOxATJnR2xS79D2dxNLLurgPnj4h7kztzMOOBWOPGE8quXvVTmUOhkRR+suH1
-	YsNrPEtAbIGGIvS7fHXgR4lI7og5gG6IUVFZCgLtjdW6CUp3Dt2Ys3E5YqvWRZlVNKVX+8jKpG8
-	8RktAQu+F3A1KwcXsVI28IGjTymVauPi7O1oVwEjkL3b3GjQi3fTyxO0u8gGNOIQMCA8aX4=
-X-Received: by 2002:a05:7300:5b89:b0:387:490c:a366 with SMTP id 5a478bee46e88-389fc9b2ffbmr4902582eec.41.1797181649355;
-        Sun, 13 Dec 2026 09:07:29 -0800 (PST)
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
+        b=ae1b2QT9Akzoz9CtAD/UD2zwsjBYhjeNDS2S6TvxGgi5ZYxLLGeJtq6gn2lycubsal
+         yAVfrvtAUmp9nkI8hv7yfpN6xYLBhYmLwV28v3rMInwh/ZSZuAU5Sv4MDJxH3iB2OERP
+         mUtD6I4q0MmJdf1z94EyM11jiw5LDY9nKrRzPTLVTpOwvFs/LyP0+YYMxm7t/1eW66s5
+         Sq6NP2FRrfw4UK3TEn4IXeVvu58OMosEJvHo9hFh1MYdfRIu+/gunEtuKK8TNVNRNtzM
+         IVRunFrMllhfDCHsfrx41SaJRszj3RyXVPXH8HoW4CPmMHZmPTk8JUAqfFd0cm1ZZ1IR
+         Afdg==
+X-Forwarded-Encrypted: i=1; AL+hErG0iZ998i4OQJo24BdzVeQURiKfVNZeT7Xjn8mVDWIXUuSuKSWSR+bIGoMDDJCzOCGzgj+CAhBDiGCQ5G0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcPVxusXUJohzL6x5+wpGm31stPmBjygN5vVypsJ8BNDud1Pte
+	brdv12/TcOUWzvRgQcT4bZzV4BqhyP1IBA0YiQZbZGG6dX9SH1/V/a2IxKRmeFzU
+X-Gm-Gg: AZFdTZchnZsO7vMom+ZQLpsAS7yMQ812fBPqKzlhV08cd5mrDc55ReBjvVt/dKSg0CT
+	9Kgz4VBbfFrO1yc/0S/ninRW5jgwE0kZQXtFpRk1mh2wQG4frRESXMyRWkv7qiWcT0jlz55uPQB
+	GDOqsbdmgIAn48JYpK8yST5ndUNGIZvT10QxhYYoKhvtyfOrr0jjuJWvYXVjJ4Ngbj4QaNdR63m
+	6It4ovJS+el1+71hlrQ80fAfC6G9sk/7f736URXh7NNr9vXnc4TpI6EzgZPYG3qkAs8XmliE2qU
+	OeiBPNVnrHgMihCbk9JkQBJAzHJ+ZnCGeJ8xBmX2xIbK67EFLP2B7D6NAjQEqY4GaIr7LBsGzdZ
+	6C9w2mcJGYNmIF3acdaq9Y4X+vrTSwGCRudvWmB3aPc9+O9sNLaJOmZoFXisofCpSf+wNeqfeDq
+	Uwlnv05+EBI3juvgvN+Tk7ODI2dqYpuAyHzywPp6qhHc5JsGys3nv99URnF0jSgBURcdvezP1oS
+	LTRRO5DKXR1kIaJN5ZhTqXHGpVB/CY6QzL0aLGnLl94mAGkXyHudNdsVEErPbpM1kcpo3bwcUX/
+	zbtzfqN8vC/kB1kxaNsjRNthZCzE3OaUTsvkNVR14w6zyW8825L9eI6alWjjbH31aNjxUmjtHFS
+	BQaDD+EpVMIGHHxQ/
+X-Received: by 2002:a05:7300:231c:b0:385:3595:5e87 with SMTP id 5a478bee46e88-389fc944554mr4616997eec.16.1797181645652;
+        Sun, 13 Dec 2026 09:07:25 -0800 (PST)
 Received: from nb-x1-03 ([181.94.226.15])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm24517715eec.19.2026.12.13.09.07.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm21710272eec.3.2026.12.13.09.07.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:07:28 -0800 (PST)
+        Sun, 13 Dec 2026 09:07:25 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Ram Vegesna <ram.vegesna@broadcom.com>
 Cc: "Martin K. Petersen" <mkp@kernel.org>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
-References: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
-Subject: [PATCH 1/2] scsi: elx: libefc: Compare WWPNs when picking the point-to-point winner
+Subject: [PATCH 0/2] scsi: elx: efct: Fix point-to-point login and short Data-In
 Date: Sun, 13 Dec 2026 14:07:22 -0300
-Message-ID: <a7a29822-df53-4bf0-a10d-e994df20de74@gmail.com>
+Message-ID: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -100,47 +98,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On a point-to-point link, the port with the higher N_Port_Name sends
-PLOGI after FLOGI; lpfc implements this rule in
-lpfc_cmpl_els_flogi_nport(). efc_rnode_is_winner() compares the local
-WWPN with efc_get_wwpn(), but efc_get_wwpn() returns the remote port's
-WWNN (fl_wwnn), not its WWPN.
+Two efct target fixes found while exporting an mhVTL tape library over
+FC with direct-cabled (point-to-point) links. Both reproduce on
+hardware: an LPe31004 (efct, target) cabled to an LPe16002 (lpfc,
+initiator) and to a QLE2662.
 
-When the peer's WWPN is lower than the local WWPN but the peer's WWNN
-is higher, efct decides the remote wins and waits, the peer decides
-efct wins and waits, and no PLOGI is ever sent: the link stays up with
-no session.
+1/2: efct compares the peer's WWNN with its own WWPN when deciding who
+     sends PLOGI on a point-to-point link. When the peer's WWPN is
+     lower than efct's but its WWNN is higher, each side waits for the
+     other and no session ever forms.
 
-Seen with an efct target (LPe31004, WWPN 10:00:00:90:fa:cc:8d:7c)
-directly cabled to an lpfc initiator (LPe16002, WWPN
-10:00:00:90:fa:73:80:94, WWNN 20:00:00:90:fa:73:80:94). With this
-change the lpfc initiator logs in straight away. A QLogic peer with a
-higher WWPN and WWNN was unaffected, since both compares agree there.
+2/2: Data-In passes the count of mapped segments instead of the SGEs
+     it filled. A short Data-In can fail when its final phase leaves
+     mapped entries unused; seen with READ ELEMENT STATUS and
+     PERSISTENT RESERVE IN, which fail with 08/00.
 
-efc_get_wwpn() has a single caller, so this covers both the received
-and the completed FLOGI. The "r:" debug message prints fl_wwpn, not
-the value the comparison used, so the debug log did not show the
-mismatch.
+A separate, untested concern found by reading: efct_lio_write_pending()
+sets seg_cnt from t_data_nents but advances cur_seg over seg_map_cnt.
+If DMA mapping merges entries, cur_seg may never reach seg_cnt, so the
+last write phase would not be marked EFCT_SCSI_LAST_DATAPHASE and
+efct_lio_datamove_done() could call write_pending() again with nothing
+left to send. I could not trigger a merge on my systems, so I have not
+confirmed the failure or tested a fix.
 
-Fixes: ffc3d500930f ("scsi: elx: libefc: Fabric node state machine interfaces")
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
----
+Ciro Iriarte (2):
+  scsi: elx: libefc: Compare WWPNs when picking the point-to-point
+    winner
+  scsi: elx: efct: Pass the filled SGE count for Data-In
+
+ drivers/scsi/elx/efct/efct_lio.c     | 2 +-
  drivers/scsi/elx/libefc/efc_fabric.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/elx/libefc/efc_fabric.c b/drivers/scsi/elx/libefc/efc_fabric.c
-index 12e82deb2a..193781d0e9 100644
---- a/drivers/scsi/elx/libefc/efc_fabric.c
-+++ b/drivers/scsi/elx/libefc/efc_fabric.c
-@@ -1083,7 +1083,7 @@ __efc_fabctl_wait_ls_acc_cmpl(struct efc_sm_ctx *ctx,
- static uint64_t
- efc_get_wwpn(struct fc_els_flogi *sp)
- {
--	return be64_to_cpu(sp->fl_wwnn);
-+	return be64_to_cpu(sp->fl_wwpn);
- }
- 
- static int
 -- 
 2.55.0
 
