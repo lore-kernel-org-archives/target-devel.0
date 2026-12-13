@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181647;
-	b=xOEFM46tAOLQ84k2rJTvD1DvOmp3nMMBrP8O5Icmu0oIDd6thgmSMjYheOJ/gwB3gRq0
-	 Cnxfp/x4d3BJTHY2MiRC6xCE68UiGaGMamRpQ1Oqn16o/LEWHd4W/QUgI7pp13Gb0Q3Wp
-	 XH5UejI8bAg1Ja+EpBaby+h6Zwx8zlLMnWhswWDrXY+w4pCIxCJfgspk8PcmJbpShEU1C
-	 sManVh8dTeX01pnJJi0R0bJmL4xFolxnk9I32MpFZuJAQjOAlHRZ+HGiNAf+2Ervuz/WB
-	 4UWYNdwSAaJETte+y7AjN2u4wvFUq5hKOD1hQtdLh5ljlrCqzFoHtqDm164fZ9YenXQ==
+	t=1797181654;
+	b=Kvf552uesXo1k5G1zySOOFGsSiiXUc0C7mbCMDolylTl7m1bbI+mEO+DNduCfFzNtkAb
+	 XvRPuOinHSV/ClP2lbBXz5SHGA/1k9ZQrK38cvNBxNurqsy+kiOV1Mg0svCzGTwKLgZV+
+	 R4JXp0KIAIk2hNt+rI3YZDFMKWYmkdjCPrZ4ESy08cutTq9FKbcLf170fx0KSquqS1yg2
+	 Y+MxqcApx0B6ASSdApkTqPUZKLq5BxDbHEtWgy4uf4bv3Rsu/OV7uujuU243vT7mduEkM
+	 W5jw+frP9iOz339IX8wdrKDDdaNo37MVxAM2bSp25sD6z6K3X+v9MZEINO9R4ddquqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
-	b=ymf6nqZS9OAY01a9PSN8PrDaMHLDIwVKsP8c/NyLFMC2YT2Zgl7X0+CYMTnSlpX+qe5P
-	 pmhKxfZ4YrPx41Ity+7mOBXc+mP6uSHqChSjspcpMVOwzvW5rI5ftmk0QZiBKebTGpX8z
-	 zwLNOrg9CbjlPn36AJyId/FNBxhiUPRMQbtoxJpCZmk9J78pTr4vm+bLqmNbuwlvgv5yG
-	 WKUTDQZcfkvECo3kxQAMloEk+xMm8s69xWIDr8Neum1Yt+f5jWVunOxGzxJpmjVzyxama
-	 eTF4bfEi+4wKrOPzcK32G2n0QeD+DCRcNA0zJvwaPh0YgmnIIs3oThwKbhF/a/C3miw==
+	 Sender:From:To:Cc:In-Reply-To:References:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=brsgZ2JztdjNEjuAA269CfeI/sh+cl5E+SGgBWhMXzE=;
+	b=wr94b6q+C/oi+5MBAiY2lZ8rT4zDSWBBmIW/hmRhftVU5FsH2aM93Ty9gqteig6akyy3
+	 FCNZuixMH2r5lP8T5Twk3ruPLxNRx+svdoGh8SH6VwwihROmi++CfeUHB/FVV1+8PNU34
+	 2sstk8IcQ9lEbAANMRLPPlGKUgyo7BEoLxKZUOQqdMN4eS6elT1RPSCYx1IJrKp+kn3vL
+	 qAqfwVFOkMYWNCHpxqgrgClDr+wfNfhTyzF3ASh3P7UlHI7in/s720ZJW0xi93VrEZXq6
+	 gdyHAkAApoGyok5obEQB6zh5A9NmPyWpw9GkF98JV2K3alj2up17Wij7OZdkl08pxoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMdLK4wI;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHbtQDnn;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0DA606A31D
-	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 17:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0DA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D045606A31D
+	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 17:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D045606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HMdLK4wI
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4563610c88.1
-        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 09:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xHbtQDnn
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386d1859e1cso2075444eec.0
+        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 09:07:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181646; x=1797786446; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797181653; x=1797786453; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
-        b=HMdLK4wIJTwjLUtCLZhqsVKmQoSfWPF6xgdwCwdfOq/nOYqAyC6bSyaLARYqeeR9zX
-         tOCaUM7Xti1hyFuWOnGwxqZkYHrA/JW6mUfRIY3dBvW33y4VE4kL+HI5EdQHM5NUUqRu
-         Yhm3Wa0X3dQmj1OrtXNXYRy6qKvrijjLKUW6RvEwf1cIRb78HzBuRvSFKAYZOu/inzc7
-         E/gYTVDjd7zmKqdu3cgJqXQYgCGCJcji6JIyX1zJQSXvQLzuI53KB8sdNVRhZh2kAf/g
-         ioQrLtJhYYGBbBLgWcplgz1Lh5CONpY7rponuYcDjsZTnv5Gc2mg1zPo01yDpIoHL2Ie
-         TiqQ==
+         :subject:references:in-reply-to:cc:to:from:sender:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=brsgZ2JztdjNEjuAA269CfeI/sh+cl5E+SGgBWhMXzE=;
+        b=xHbtQDnnEQ1QYyTrLzwZIco7mBj3/0juiO01AB3jgKX0zJf7F///k8ocgTq9s5Cd95
+         Gdq+BpjvBITsk2vYtmjkB/5mVKgXwlTgHKg1BVwbzsd8ohP7DhkkMQoFIvvTCvou1dft
+         BiRTuIZ+YeIVWpH+4OQEe5CeY1Q6n/rW8KObGXmDJ9pqLeQlwzSGUnTHWZuYhV9XZC6R
+         tRhKdCau/tn6PfJFd78GNWp8LDIMIVk4T+grCTtty3MUg+GEMxc5+fZZFeiR3s4mZDo3
+         c+xH5k7APliwPPQR779+8Tz86gWs3IwM/o08YYX5DmpyE9teU30fs/DmM+nyl5tSv3Bf
+         krig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181646; x=1797786446;
+        d=1e100.net; s=20260707; t=1797181653; x=1797786453;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NVFhbsArubBqYyL1Zq4a/CDxpgVnU1iQ4Nu0+QThyjU=;
-        b=ae1b2QT9Akzoz9CtAD/UD2zwsjBYhjeNDS2S6TvxGgi5ZYxLLGeJtq6gn2lycubsal
-         yAVfrvtAUmp9nkI8hv7yfpN6xYLBhYmLwV28v3rMInwh/ZSZuAU5Sv4MDJxH3iB2OERP
-         mUtD6I4q0MmJdf1z94EyM11jiw5LDY9nKrRzPTLVTpOwvFs/LyP0+YYMxm7t/1eW66s5
-         Sq6NP2FRrfw4UK3TEn4IXeVvu58OMosEJvHo9hFh1MYdfRIu+/gunEtuKK8TNVNRNtzM
-         IVRunFrMllhfDCHsfrx41SaJRszj3RyXVPXH8HoW4CPmMHZmPTk8JUAqfFd0cm1ZZ1IR
-         Afdg==
-X-Forwarded-Encrypted: i=1; AL+hErG0iZ998i4OQJo24BdzVeQURiKfVNZeT7Xjn8mVDWIXUuSuKSWSR+bIGoMDDJCzOCGzgj+CAhBDiGCQ5G0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcPVxusXUJohzL6x5+wpGm31stPmBjygN5vVypsJ8BNDud1Pte
-	brdv12/TcOUWzvRgQcT4bZzV4BqhyP1IBA0YiQZbZGG6dX9SH1/V/a2IxKRmeFzU
-X-Gm-Gg: AZFdTZchnZsO7vMom+ZQLpsAS7yMQ812fBPqKzlhV08cd5mrDc55ReBjvVt/dKSg0CT
-	9Kgz4VBbfFrO1yc/0S/ninRW5jgwE0kZQXtFpRk1mh2wQG4frRESXMyRWkv7qiWcT0jlz55uPQB
-	GDOqsbdmgIAn48JYpK8yST5ndUNGIZvT10QxhYYoKhvtyfOrr0jjuJWvYXVjJ4Ngbj4QaNdR63m
-	6It4ovJS+el1+71hlrQ80fAfC6G9sk/7f736URXh7NNr9vXnc4TpI6EzgZPYG3qkAs8XmliE2qU
-	OeiBPNVnrHgMihCbk9JkQBJAzHJ+ZnCGeJ8xBmX2xIbK67EFLP2B7D6NAjQEqY4GaIr7LBsGzdZ
-	6C9w2mcJGYNmIF3acdaq9Y4X+vrTSwGCRudvWmB3aPc9+O9sNLaJOmZoFXisofCpSf+wNeqfeDq
-	Uwlnv05+EBI3juvgvN+Tk7ODI2dqYpuAyHzywPp6qhHc5JsGys3nv99URnF0jSgBURcdvezP1oS
-	LTRRO5DKXR1kIaJN5ZhTqXHGpVB/CY6QzL0aLGnLl94mAGkXyHudNdsVEErPbpM1kcpo3bwcUX/
-	zbtzfqN8vC/kB1kxaNsjRNthZCzE3OaUTsvkNVR14w6zyW8825L9eI6alWjjbH31aNjxUmjtHFS
-	BQaDD+EpVMIGHHxQ/
-X-Received: by 2002:a05:7300:231c:b0:385:3595:5e87 with SMTP id 5a478bee46e88-389fc944554mr4616997eec.16.1797181645652;
-        Sun, 13 Dec 2026 09:07:25 -0800 (PST)
+         :subject:references:in-reply-to:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=brsgZ2JztdjNEjuAA269CfeI/sh+cl5E+SGgBWhMXzE=;
+        b=eQ8AFaoGnVk4PIGDe/DBzk/cHblv5o3y1v54OBI5rWIqcmVJziRyTswqagXLZO4rkT
+         ImxDDMZQgMVqstC/ESdPdo8WAJiyAnhlNC+zsRlaB8y8YIbVBFkUMnP405EU91tn73/f
+         oSfhPnD1aq5mODWuatXujLm9MSIYPQUnO3BcH6a3l8OUF27oR2KxYawfMefN4suvT3zz
+         PnbPloSsgw/M6xjuOqxxzZzyhyT3bC3D2P5q2YWwUaL1/AXT5z3khYErB66ZilIPQJ94
+         DeqzOZsLJCLsMfEGJZNKe4xCzzSn5bNva5sK4MAUAgKRdAnDVwqbbaQRft+dXBf9YdW8
+         Qbyw==
+X-Forwarded-Encrypted: i=1; AL+hErG3NBmSGwQl6ECbUZsJgoeQeeouaFXz+b0sYVe0UMz/7m4wI5iepst7Zsqs0ZxVgy/muvTox/jsOaLvWkg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyDOxltht+5jRxTur6hGt52NvKRVmYpoYFHAN2Z2tJ/3sR22hn
+	Y6FrYqjDVnewKZ2zVCpcJyPrXbarfSl/yOkN3alOY1mSeXje5VBeHb48r2agGcCl
+X-Gm-Gg: AZFdTZdb3xyy+x6gDCMgHP9fsN6uG2Yla4bGKNqwjanO1J7eGgV5rr4rBr+MndVdGJP
+	jw2X4B6Xh1ScY6AmlYlRjuB0AVnIYwDCbAaPSyX5QOzuU1a4laS+/M/F99uFWcz4gJuLzijObcB
+	asyIy6fFhIUFmdza9EtagMVlrKu4D7qPO3aovsnFLo4p/DlWCB+jKYmjCR2EBdR1gbW8ATxlh73
+	GWsxCQesgRtah5v1PLK/T4MI62aup+eCUZI8qeJoqS+CDPbxf3vphwbA8y/fUiAkGe6emUPvcKY
+	IUmE06rcLbzGlFjFWfMPv2FHZT9gJBz9Hwyy4EDfvUfIkvT4zOQ/pgriyraGdRwTM5d8Dh/u8wy
+	knATFV7MTqjp0jc8FjcGbV+uGgbe2TSF0ijda4QEa9fyUI4AEbVctWhN2ggEAKvrpNQDT3RKzkR
+	quqom7PHiaM9gba1VFTEU+XSc28NOGA2JONCwqy5vRWvlzgrWEcrWYbHDedAua+1vedETg631S8
+	Znwo8HvSHixCcSinp+wG5QdLWaLCMgkMlgzuGQzlDYM9icajYgM0hggguXGtJQJDus6lgvQyjTF
+	iXouWIZbGvt0vOVjVX20cfb7/CYfr5+P6TzxlY04Npn2Maxs74toyl1M5lCTo9PbWrJiiWzS
+X-Received: by 2002:a05:7301:192c:b0:382:75b5:e77 with SMTP id 5a478bee46e88-389f496166amr4397807eec.25.1797181653094;
+        Sun, 13 Dec 2026 09:07:33 -0800 (PST)
 Received: from nb-x1-03 ([181.94.226.15])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm21710272eec.3.2026.12.13.09.07.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm21822260eec.17.2026.12.13.09.07.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:07:25 -0800 (PST)
+        Sun, 13 Dec 2026 09:07:32 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Ram Vegesna <ram.vegesna@broadcom.com>
 Cc: "Martin K. Petersen" <mkp@kernel.org>, "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-Subject: [PATCH 0/2] scsi: elx: efct: Fix point-to-point login and short Data-In
+In-Reply-To: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
+References: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
+Subject: [PATCH 2/2] scsi: elx: efct: Pass the filled SGE count for Data-In
 Date: Sun, 13 Dec 2026 14:07:22 -0300
-Message-ID: <2e2c18bf-6600-487c-a96e-f592340d3af1@gmail.com>
+Message-ID: <9bb686be-d2cb-4dd4-95d4-20d641635091@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -98,38 +100,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two efct target fixes found while exporting an mhVTL tape library over
-FC with direct-cabled (point-to-point) links. Both reproduce on
-hardware: an LPe31004 (efct, target) cabled to an LPe16002 (lpfc,
-initiator) and to a QLE2662.
+efct_lio_queue_data_in() stops filling sgl[] once transferred_len
+reaches cmd->data_length, but then passes curcnt, the number of mapped
+segments in the current batch, to efct_scsi_send_rd_data() instead of
+cnt, the number of entries it filled.
 
-1/2: efct compares the peer's WWNN with its own WWPN when deciding who
-     sends PLOGI on a point-to-point link. When the peer's WWPN is
-     lower than efct's but its WWNN is higher, each side waits for the
-     other and no session ever forms.
+Target core can reduce data_length on underflow
+(target_complete_cmd_with_length() -> target_set_cmd_data_length())
+without shrinking the original scatterlist, and
+efct_lio_queue_data_in() then DMA-maps that scatterlist in full. The
+counts differ when the shortened transfer ends before the last mapped
+segment in the batch. The unused sgl[] entries can hold zero or stale
+values. In the failures seen here, efct_hw_io_add_sge() rejected zero
+entries ("bad parameter ... addr=0 length=0", "add sge failed cnt=2
+rc=-5") and the initiator got CHECK CONDITION, 08/00 LOGICAL UNIT
+COMMUNICATION FAILURE.
 
-2/2: Data-In passes the count of mapped segments instead of the SGEs
-     it filled. A short Data-In can fail when its final phase leaves
-     mapped entries unused; seen with READ ELEMENT STATUS and
-     PERSISTENT RESERVE IN, which fail with 08/00.
+Seen with an mhVTL tape library (TCMU backstores) exported through
+efct: READ ELEMENT STATUS with a 64 KiB allocation length failed 40
+times out of 40, and PERSISTENT RESERVE IN with an 8 KiB allocation
+length failed as well. With this change both succeed (40/40 and
+120/120), a variable-block tape read into a larger buffer returns the
+expected residual, and 64 MiB writes and reads still verify. The same
+commands through tcm_qla2xxx were never affected.
 
-A separate, untested concern found by reading: efct_lio_write_pending()
-sets seg_cnt from t_data_nents but advances cur_seg over seg_map_cnt.
-If DMA mapping merges entries, cur_seg may never reach seg_cnt, so the
-last write phase would not be marked EFCT_SCSI_LAST_DATAPHASE and
-efct_lio_datamove_done() could call write_pending() again with nothing
-left to send. I could not trigger a merge on my systems, so I have not
-confirmed the failure or tested a fix.
+For a read sent in several phases, cnt equals curcnt on every phase
+but the last, so only the final phase changes.
 
-Ciro Iriarte (2):
-  scsi: elx: libefc: Compare WWPNs when picking the point-to-point
-    winner
-  scsi: elx: efct: Pass the filled SGE count for Data-In
+Fixes: 692e5d73a811 ("scsi: elx: efct: LIO backend interface routines")
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+---
+ drivers/scsi/elx/efct/efct_lio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/scsi/elx/efct/efct_lio.c     | 2 +-
- drivers/scsi/elx/libefc/efc_fabric.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
+diff --git a/drivers/scsi/elx/efct/efct_lio.c b/drivers/scsi/elx/efct/efct_lio.c
+index 67d686dd6f..64197d0559 100644
+--- a/drivers/scsi/elx/efct/efct_lio.c
++++ b/drivers/scsi/elx/efct/efct_lio.c
+@@ -523,7 +523,7 @@ efct_lio_queue_data_in(struct se_cmd *cmd)
+ 
+ 	efct_set_lio_io_state(io, EFCT_LIO_STATE_SCSI_SEND_RD_DATA);
+ 
+-	return efct_scsi_send_rd_data(io, flags, sgl, curcnt, length,
++	return efct_scsi_send_rd_data(io, flags, sgl, cnt, length,
+ 				    efct_lio_datamove_done, NULL);
+ }
+ 
 -- 
 2.55.0
 
