@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182276;
-	b=WFv6GBWswKVGyFgOLpm5UEO1BpEKkBb7XQbE4KLfKmlTK8PGziz0K4CANEb7by5Yytbh
-	 Rl1LMrrUIjQRKFCh4JeK9ViEinRIdmRysBWsYheWCc8K6+sGANGRVV5t9RFmCTTXPeA9N
-	 VNStdjOTW61SLzsDiJ5J4tatnWClV1YpfAHB+9Lm/Qg8IZ/yLiASPKUtfxyv1nZXHFtFk
-	 WeX9mjM2OmdTjP8CTZ8Pqbl9zcq7glwpUxHgFOnbsbC0GCPAV1m8I3VxevNCTZa2A2Ay6
-	 tEqQHz86weYt1ut1GLpGm74VlicYjLYYAh4aPxjPqsAHvOiF6A8fgSONrB8JRwLw85A==
+	t=1797203729;
+	b=LmfiLpV2UMrULeSYxVHlSqReIrJ3jtQMl3CrcoqpGPDDWz4AsE7ElqpFCvwkdYN4bL82
+	 7pg5vaBAGoxDW/N4Uj8IFvGg+RSweDw2l1R+kFfQRds8vmVSRH0XHSwItTpZvf8rllwMv
+	 5ywpmdEQRwiuZd6nqaLM4GRF4LmdT1N+qMLjYLZ7zhF62fJTZqiR9YTyfaSWlR9wFVtQF
+	 jC7TwshW1LCqeJo3cIl4iE1HfzC9g2EdTSsUAXtMguXGmKboU+tLgl6PspzGUTZSq4hhA
+	 JoUSn6+VYKPZ3gWqVt5fCEMt9cA8SOJyp1rc9P+Qt8xOMsN+4yA6VxTtlEli5jIuaVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182276;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Qps2kxslK4x2brgeiLM9Uu87DgdggaxH41ct8awxtGg=;
-	b=vF0BknH61esI8+e5hOsYM7QutlYRQ1xD5xwmokWbz7x5dMAdo20E6vi7lPyBBKNVEQCi
-	 sPv4hnhc8CBFnwDAUXc6kEMI003CZKq2/V+MkLU0IfZkNdq+3snpIwW4N+5H2Qk2pI7CS
-	 jF54I6PFWkcgKj4AX5Kvy/6cXI3AuKWW6pnGK71RCsxGuD3aoQnEbOPdRNcM4tH2l+0Rk
-	 aMENYRgo7y2pphfKN9KJ3QyApZsm906uxpkH/nd8YInwEgbdnoZJR9oeRSTbHGjL5b1x1
-	 N03TdHzemBLMaf6X+bLRRLZx/4K/Xtl6J7G8z+h6bTYyOYUYC6VppZUZNT6XRmnSb6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+	b=xm5tUbyTEHKkdYrBT/EirvFb+7mT/o3VLgXwtY9sd57jt9EBfvFO7NHMeLncra36U6aY
+	 ni6LrmZxgj1xgYW2i6H+YdyzXQby7QyxLt2E47exSCpHwuOZvdrV7MhrLbUsrMnTiEdH8
+	 vQWoGJOFemuEQm9exL8jOyNAuKS2nt4xv5qkJn8m6qtGCnsFAnD4jpuZFP7I8sUDVcqY4
+	 gIXN/uZC3l5ZjEtIEXxpcKO04b0MtG2+N0VuNPeD1XsPsA+w7b7ICQXu0RTtcaV40lg+J
+	 o9m7YPnB8PC36nHUo7oP21rkJUwuiUDonE2Jy7nu0OalU38/T43r5Ye0MfpoN1JlScA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ksi7mXF9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22674606A6B4;
-	Sun, 13 Dec 2026 17:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F9E606A32C
+	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 23:15:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F9E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ksi7mXF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E271F01562;
-	Sun, 13 Dec 2026 17:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182275;
-	bh=Qps2kxslK4x2brgeiLM9Uu87DgdggaxH41ct8awxtGg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ksi7mXF9MwVUpv9IeWB5RAxlhXMF2k+S4i0CD7O3/0hdRmiis6YjUEhJ2l56BOGzh
-	 DBhRwtNMtLkATjKHPkK24E40BOW+Zwy7HnQSdc7DJT0mQKA1v8ntepyyPrtGTWYFeM
-	 wFofAXwqRcGO5hMDgBJn2y8sCUbszQdUZVDGNbmtnmokMME8DlC5lUfaIc4gJtLKF0
-	 AXiSErsRZCQ1YWeSxu6dTLFlPTfa2jVKjY9IoeB8pjUXCpj6J1I7EuR5cKRy98SkII
-	 xgXZ18KwoniNWBeGoMjp/8sHeny4gwo797A65MiQIxMVUhHqXqoFsi34ecgwqB+n0b
-	 evjrkKHGUC6sA==
-Message-ID: <sashiko-outbox-267052@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] target/iscsi: reject transfers that overflow list
- offsets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20261213170426.632154-1-shawnq1@163.com>
-References: <20261213170426.632154-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2300858c88.0
+        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 15:15:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797203727; x=1797808527; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+        b=0qEbmZK92k6LV4RqmP90DAf9nHsU8ovoQg7C81ggWGVrD8Yz6hU1HEq0g3noo6ZeDb
+         VSsw8gnIKBUeawYCnYnsvYMX7V/UZO8VHt4ociRWMpchcVOy4HX1mcnp0ARzmNmboULj
+         co4rW5qoq0/FwUto01MeQTMj7IZjXNEp7LGrvdNsr8I0ofF/xUHTuEMKGJnGX1tgCAfb
+         nH/OHQBvMvM9m1CjP2gcWUuVuaaYvkHG6eKGqDX8rFX00NBhCGejdJDdFuuoQMn6NsWS
+         +dx3uqiZXlmKIVHs+03UKFqS/16bUPw0G88zqc2M7W/OKskYrYEkKQIXTRWt9XYCkirh
+         4Kdg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797203728; x=1797808528;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
+        b=OKLGCuhxP5lT+cll2uA70jzv3JCtfoITCvz8uDzNl8JPqKevnlZQ7K1eTrBt0KHBb3
+         +GW/NMfxyTFxk2p25fxLFXmMXJIuuK6ENCwDVEY21DVJsfVRfBEyDqwg3SFJ1esNPVnT
+         X5TUjAcXVgBSngp+8ls+xkyHp71GXe9nBQBfPzs90Ec47z3J+B+D1ka5nEOeSX1Py+1N
+         h+XqyJ9tKioKF/DMby4VwtxY7nNJpd7t9p0Yy5eaFh8NlfRWMHF8fz+mwg/hSYd9fa/P
+         ESe2RZoOoWbzaXyp3qwfFGo6gnyPJvQWQnzEVK3YUOEANk5jGTaOGbDZSRQpBOKSmJVZ
+         pZ1A==
+X-Forwarded-Encrypted: i=1; AL+hErH7jvvhlh8xSqXZrMLxRQRKT6J/5NNCiFgXyH0U38i4p7IUQmR9GeIgiAsM3OiiljyRrZ658iz8d2pe7Rs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9591n6A14pMUpWI2DMU6tlb9QNxYGINQ1fvGvMxtUeLiBsaJgx
+	9RwrD7erxSVEargR7FjBZfqam9vrlD5ICBb7iHyD6tCnNccRQ6A7cyEP
+X-Gm-Gg: AZFdTZfcaq9Bp6CCw48yQ8R5xoH450RKdlUK7LSNwRP5LdzFWZi88IohGRggGc26IgT
+	LFK+6Uw7Zj8YW9/0FSM+qkmx+TRfh6TdtaNAle9SQfCgMMv35s+thQsIFx+Tqa7ykrHvNsSwMdr
+	RwXZ9NmunlQLcTD60pzHgoIZe9Lq7ym+mz0IcHzjwQOOsbrAjOe62wqmLpq4qdpPHTWekF48IvI
+	oYVeOF3cmmTBvQcUPj+ZD3o9qijzBrkQJALU7S26xd+aGDEv545eGQxFQ9cVItSoPX0pHzBwWBZ
+	0b/Axl1XqD2w3VxXPRWN0438SwnxehEwQY4SznyYyAX7awTA3vCSBocIJm4xCOUw97+a5Ucya3Z
+	9WDkwAk2YoC/oMZ1XlgJ4Un3QOLQTyKg9R314Tf0otSjmpdl4MyIBDckE82R0FX/28aD0jwdNpk
+	fBbpzhE5u5ESDOyKTfMOMgU7v+OX/NQOVmt8TNP5msn9UHdOQn4Uq5ZWw26jz5SezWcUf07oe6Z
+	fI1jgWRONjZwrQ+7Zj2GA98fQ+la7+kk0xQuIzxUGlLi4fSMiMt5UgRiyif9Rz7b+v1lZjMJsbG
+	eWTo8f2km20DWBH4gTMITm7MqhdkfJzwYrZIgFJu
+X-Received: by 2002:a05:7023:e54:10b0:1b5:43f6:74ee with SMTP id a92af1059eb24-1b6250e20e4mr2885065c88.1.1797203727525;
+        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
+Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622138eabsm17068229c88.7.2026.12.13.15.15.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
+From: Zhengchuan Liang <zcliangcn@gmail.com>
+To: Bodo Stroesser <bostroesser@gmail.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	Andy Grover <agrover@redhat.com>,
+	Nicholas Bellinger <nab@linux-iscsi.org>,
+	Zhengchuan Liang <zcliangcn@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: target: tcmu: Fix kernel address leak via UIO sysfs
+Date: Sun, 13 Dec 2026 15:15:19 -0800
+Message-Id: <20261213231519.1506827-1-zcliangcn@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -60,123 +99,57 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:17:55 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] target/iscsi: unread ImmediateData desynchronizes TCP stream
-  on -E2BIG reject
-- [Low] target/iscsi: Fixes trailer cites b094a4bd840e instead of
-  e48354ce078c
-- [Low] target/iscsi: rejects valid near-4 GiB transfers instead of
-  fixing u32 wrap
---
+TCMU copies the mailbox pointer returned by vzalloc() to
+uio_info.mem[0].addr. UIO exposes this value through the world-readable
+maps/map0/addr sysfs attribute, leaking a live kernel virtual address
+after a TCMU device is configured.
 
-commit 42f7a82ca290e79c7971b5a5add986f7cd3dcc3c
-Author: Shawn Shao <shawnq1@163.com>
+This copy is unnecessary. TCMU handles mmap faults itself and already
+keeps the pointer in udev->mb_addr. Use that pointer in tcmu_vma_fault()
+and remove the assignment to mem[0].addr, which remains zero-initialized.
 
-> target/iscsi: reject transfers that overflow list offsets
->
-> When either DataSequenceInOrder or DataPDUInOrder is negotiated as No, the
-> LIO target builds sequence or PDU lists using u32 byte offsets. A valid
-> READ(16) near the 4 GiB byte limit can wrap offset + mdsl in the list-cou=
-nt
-> loop. The loop then fails to reach the transfer length and keeps the
-> command-processing thread busy indefinitely.
->
-> Reject a transfer before list counting or allocation when its length leav=
-es
-> no room for one negotiated data segment in the u32 offset space. The exis=
-ting
-> caller turns the error into an iSCSI resource Reject.
->
-> Fixes: b094a4bd840e ("iscsi-target: Change iscsi_target_seq_pdu_list.c to=
- honor MaxXmitDataSegmentLength")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+UIO uses only the address's page offset bits for its mmap length check.
+Since vzalloc() returns a page-aligned address, zero preserves the mapping
+behavior.
 
-[Severity: Low]
-Should the Fixes tag cite commit e48354ce078c ("iscsi-target: Add iSCSI
-fabric support for target v4.1") instead?
+Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+---
+ drivers/target/target_core_user.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Commit b094a4bd840e ("iscsi-target: Change iscsi_target_seq_pdu_list.c to
-honor MaxXmitDataSegmentLength") only factored out mdsl for DMA_TO_DEVICE;
-the wrapping u32 offset additions in iscsit_determine_counts_for_list()
-were present since the original import.
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f3e61e..6348a5ef0457 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -1892,7 +1892,6 @@ static void tcmu_vma_close(struct vm_area_struct *vma)
+ static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+ {
+ 	struct tcmu_dev *udev = vmf->vma->vm_private_data;
+-	struct uio_info *info = &udev->uio_info;
+ 	struct page *page;
+ 	unsigned long offset;
+ 	void *addr;
+@@ -1910,7 +1909,7 @@ static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+ 
+ 	if (offset < udev->data_off) {
+ 		/* For the vmalloc()ed cmd area pages */
+-		addr = (void *)(unsigned long)info->mem[mi].addr + offset;
++		addr = (void *)udev->mb_addr + offset;
+ 		page = vmalloc_to_page(addr);
+ 		get_page(page);
+ 	} else {
+@@ -2258,7 +2257,6 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	info->version = __stringify(TCMU_MAILBOX_VERSION);
+ 
+ 	info->mem[0].name = "tcm-user command & data buffer";
+-	info->mem[0].addr = (phys_addr_t)(uintptr_t)udev->mb_addr;
+ 	info->mem[0].size = data_size + udev->cmdr_size + CMDR_OFF;
+ 	info->mem[0].memtype = UIO_MEM_NONE;
+ 
+-- 
+2.34.1
 
-> diff --git a/drivers/target/iscsi/iscsi_target_seq_pdu_list.c b/drivers/t=
-arget/iscsi/iscsi_target_seq_pdu_list.c
-> index dcae93e5c5ac7..c866893548362 100644
-> --- a/drivers/target/iscsi/iscsi_target_seq_pdu_list.c
-> +++ b/drivers/target/iscsi/iscsi_target_seq_pdu_list.c
-
-[ ... ]
-
-> @@ -202,7 +203,8 @@ static void iscsit_determine_counts_for_list(
->  	struct iscsit_cmd *cmd,
->  	struct iscsi_build_list *bl,
->  	u32 *seq_count,
-> -	u32 *pdu_count)
-> +	u32 *pdu_count,
-> +	bool *length_overflow)
->  {
->  	int check_immediate =3D 0;
->  	u32 burstlength =3D 0, offset =3D 0;
-> @@ -215,6 +217,10 @@ static void iscsit_determine_counts_for_list(
->  	else
->  		mdsl =3D cmd->conn->conn_ops->MaxRecvDataSegmentLength;
-> =20
-> +	*length_overflow =3D cmd->se_cmd.data_length > U32_MAX - mdsl;
-> +	if (*length_overflow)
-> +		return;
-
-[Severity: Low]
-Does this need to reject valid transfers in (U32_MAX - mdsl, U32_MAX]
-instead of fixing the wrapping comparisons directly?
-
-When mdsl is negotiated to 16777215, this rejects a ~16 MiB window of
-valid RFC 3720 transfer lengths and adds a length_overflow out-parameter.
-
-Rewriting (offset + mdsl) >=3D cmd->se_cmd.data_length as
-(cmd->se_cmd.data_length - offset) <=3D mdsl in
-iscsit_determine_counts_for_list(), iscsit_do_build_pdu_and_seq_lists(),
-and iscsit_set_datain_values_no_and_yes() avoids the wrap.
-
-The in-order path in iscsit_set_datain_values_yes_and_yes() already
-handles transfers up to U32_MAX this way.
-
-[ ... ]
-
-> @@ -532,7 +539,10 @@ int iscsit_build_pdu_and_seq_lists(
->  			bl.type =3D PDULIST_IMMEDIATE_AND_UNSOLICITED;
->  	}
-> =20
-> -	iscsit_determine_counts_for_list(cmd, &bl, &seq_count, &pdu_count);
-> +	iscsit_determine_counts_for_list(cmd, &bl, &seq_count, &pdu_count,
-> +					 &length_overflow);
-> +	if (length_overflow)
-> +		return -E2BIG;
-
-[Severity: Medium]
-Can returning -E2BIG here desynchronize the TCP stream when a large WRITE
-carries ImmediateData?
-
-iscsit_get_rx_pdu() reads only the PDU header before calling
-iscsi_target_rx_opcode() -> iscsit_handle_scsi_cmd() ->
-iscsit_setup_scsi_cmd().  On -E2BIG, iscsit_setup_scsi_cmd() calls
-iscsit_add_reject_cmd() and returns -1 without draining ImmediateData:
-
-drivers/target/iscsi/iscsi_target.c:iscsit_handle_scsi_cmd() {
-	...
-	rc =3D iscsit_setup_scsi_cmd(conn, cmd, buf);
-	if (rc < 0)
-		return 0;
-}
-
-Because iscsit_handle_scsi_cmd() returns 0 without calling
-iscsit_dump_data_payload(), iscsit_get_rx_pdu() stays in the receive loop
-and reads the unread ImmediateData bytes as the next iSCSI PDU header,
-either parsing write data as iSCSI opcodes or dropping the connection.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213170426.6321=
-54-1-shawnq1@163.com?part=3D1
