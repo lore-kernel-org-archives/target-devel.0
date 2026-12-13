@@ -1,90 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129258;
-	b=2xZ5+md8uzUoONlapNtm5dTQVi7ZVLu+loAmvM9A3N32sa5M4Ng4xTR1OBZSMZs3JeSG
-	 Nm1aY8em2Bgr+kBNmifyEl17akCeorb8bkOy1ihNBdwzSSSZS+fSogKFwL5nAXiMlb+uY
-	 XIA3ORYoqLl48ec4TgXfukAT8Wf9uVQSD8xa9n32zA+v9xWfCBHY8M08wo6ElCmakhndU
-	 +ythKG9auOxXLS2OCxruOKjRJLfJCOmEZhtb23znCDkIAyfp/N/pUDkR8x6f4tlHVE30A
-	 BlcMv7eisJ+hF0P3ql3/1kz7RzLQNsujxLlH6juPTLs7SqeF6pvlDciiQSKcwaP8O/w==
+	t=1797129987;
+	b=abK0rrcI35P8Eo24w59QHptDxx72jOfixkot+ehjFtpSzW9Kl3M+FpxhbdKWRBr+ZKgj
+	 ArZQBmF8d3URN+2nMPjEWySJLXttohfWOKFI44SjGNxhPukSiGzqkenihaSCuiqmzSSkQ
+	 eJry0NbZwqmjbwTzuxavN2Rn+3hcrvkB5hSK7SEXVcsT3TMbF4p2jlyuDhIskD+xirICz
+	 Mr7wnutpQHz52FTHGju9P3YrqlMLEsmG6YHw7lz0q6nNbJs1vx9EuL4RP0+5bFbwAriN3
+	 xX0Spu5zPxKuikw2STpXN/8ixsf73S8sy+2e9pQZxXYsCvxKGp8Me0ln/Ytom/Wy9Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129258;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
-	b=jT17teOW5RgmHrt4zdtlstaogKPetJ+oazVuorpNGxb6Bj0HCTA22LZGH50U4cKTdW05
-	 057eb+GRyyKM3ZYlnVkkteVaugGIfg1snRBUAYew87hinYCRUhqY3i8cTHxu+vxVkt+Es
-	 Yv2evJIuvDgWVTo/tOQP+q6kQ+25qk+yVIGQRdcCMlGGg/JV2yjysordgTnr9jOzGcKy0
-	 DWfm4aIXagbGvRhaqM7zBzw0QtKvS9tCTbBE6DrUWdNm2yrKZitJ8iYygwQkEZVhKZUnx
-	 pvV8KtA9TYEwE8ged3DZOgEnaVc1z6uCc61Jhvnv8MLRsZp9F9ol561AafTIZYWRFKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129987;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9Mg8QRBpuztFQFp7Y5UHjlK0j02fAtfD0bzrkCB1J5A=;
+	b=vATwEmTKzd0/iblTFcQP37gMAizESU2IEl57fq1/651UhLpF39FJ2v2/Yt10E5MPbVTR
+	 aKPXl3oQ1yXHJfoMhsG+yG/oBn04kjpNJvJw5b3CqY+fQtQ791p/wvBCNjxFZLTP2gJpv
+	 oJI1o5I+5PXlnKg2gXrdA0q568JBfLZ9L57IkbfVzBzgfP5T+b845Xq5No/Wl1ZaAtInZ
+	 qvir0onObsUWYN04F0u3tzfmXz22T1bWClBg+Csevz9/RUJPDvOJzoxUEx+oA32sVvOrN
+	 cF2GO3HoykFfjjv+xnVnLNcXPugBc+9CVLfg6ojnmKgmPaGF5v1Nf4+IfsbVFXyuV3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TxmoyCWF;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="E/KYt+Gh";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E9A606A32E
-	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 02:34:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E9A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A327;
+	Sun, 13 Dec 2026 02:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TxmoyCWF
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55eba406428so3036331cf.0
-        for <target-devel@vger.kernel.org>; Sat, 12 Dec 2026 18:34:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797129257; x=1797734057; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
-        b=TxmoyCWFbaBQYluKYv8g3iOKYsrr4yfB4K9natWTPXw0s1FLEKVMHanj/2vj6HGX2Q
-         1XKCYrqaI9qhDg83x2KA/Q5+UrtyI5gUsBHQJ4OZLs2Slt/8y6XQpFUuaaVoBusIn1az
-         Dx0as9hbi2/X6OcEKXthNjwcDqkxT8fod2CR7BUb93ZA3mnYGPz5/Hqeq54vWFnf01Vq
-         Gbeklfg/TPRY3UdcnKnTEMF/lEzIIqr6Wov1tzENDMoF/MvHXKkvh8C5QcA+oSfwkoQN
-         4E//7Q5NXTrcnckvcX8gPgH7PfAd9tjJJsUQ9EN5lOJ+CJ1G4nffw/hWzlo7cPrfccbc
-         Hheg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797129257; x=1797734057;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qOGhdsRka6bPXlvqcSgSBXRiNUgpKH7dFbPLW3bFvJA=;
-        b=EwufVA/UCyHUOUbKi4TcG+d+0MP2Ovzg2pJA8ykHS0WEJWl9s6zDPUJbQcNxvyhutL
-         vmwzUr0CeHytTfZ/iPNt1fNxARxFkJIXowUUCzeosy+/cojzDnpvfuWOuEdyL9ki8fiU
-         U8PDjOYpWW50tD6V+ue+hMjGLFRnDTpLAPiintaaoTakB6kSSXN55UoUFSGuyCAq0Sro
-         6UbIlN1VxEMWiAHW0CnfnLLTCX98SL+8h+VFghR3e+CQrg5YJDlWJw7Ld2K7s3e5MnA5
-         ZZGxVxLn/QFPwL0gjn62a5TTeGXWQAhM0mCKRa/bOFHVZTUvsBRwkl5p73GVAmdWwtzh
-         OO0Q==
-X-Gm-Message-State: APuU4Z9udzAS26GUVTqcrMI4gOt5xJLh2O2gom1q3371oxplnulmdIiL
-	ztO2em9ahSH+VvPQr79li9+JBE+sj6mgNwH6xTfhnbG62n/IrxfKiyWfef7uU4Bo5NQ=
-X-Gm-Gg: AZFdTZdUUz6O5xKjv79EGxscXwSDJpT67OOMVEnVR+XrX2FnA6Wx05ItEDfmB7vppXU
-	SgvnKOz1Aclzhb3VmbyUJ8Vq5teXm69I8kqO+PFE9RvnnKcKPq2g/R4FHhZtnwdqKfQkiWYTOVm
-	b/2pjS5syeATo/MvJy0U+7JY1dhzjwyeNBxXQCL67l1667HE7w+ywjVH6AGYLGUyX7dZw4J+aeN
-	cqrKQ1Yj5pK4BP5hbbxIPDTv0XB/AKu3V2eL0AN+tEMiTuOy2b2F3THy4D7aYyAhTLnb+Qv2dRa
-	l1B96owhNT5ws8dIxZjeyaIkyImDHqLo5jFH22uQyhYvCzOZhUDDjzQyl2LmcHuJLIdaLuuEh5G
-	dgD2Rn8RmUrfHIV/jHAgaBfXageV+sabgBstIOv/yUO/K+9yGptw/ZGcEo3VDkz3YbYf1Qd7Ubq
-	BnAgAy3Q4DUjniymm6QjLwomhu+RRWsvkijH6XXzXlzTFxCo0uNH6QgRT93zwxb1TIhCZGZVLFc
-	kYCN48NsalXPXHdqkJdn9mgfNf0VbpGcvtAI/dsxS4KnPwEH9OAjPnPyLwMG3F+plsRnEoFGLSv
-	z6BmSGDee6XNg7Je6Q1tNtam1D0LWmS8M6KmVJVSp1cRkFcWBIoOXqP+FFR08+VlXSTlYVcHxjf
-	H2Q==
-X-Received: by 2002:ac8:5a4b:0:b0:55e:ee19:b2b8 with SMTP id d75a77b69052e-55eee19b5f6mr15288251cf.26.1797129256968;
-        Sat, 12 Dec 2026 18:34:16 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:296d:bead:b9ad:301b])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd28d1fsm4684791cf.9.2026.12.12.18.34.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 18:34:16 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: "Martin K . Petersen" <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 7.5/scsi-staging] scsi: target: core: Reject SPEC_I_PT REGISTER of a registered nexus
-Date: Sat, 12 Dec 2026 21:34:15 -0500
-Message-ID: <20261213023415.86861-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E/KYt+Gh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841281F01562;
+	Sun, 13 Dec 2026 02:46:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797129986;
+	bh=9Mg8QRBpuztFQFp7Y5UHjlK0j02fAtfD0bzrkCB1J5A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E/KYt+Gh6CLYoromkB3pUldxMnKehtTltQ4InQWdcLoi4kCzTXRW91JsG66m7bMpM
+	 ehmGM5CKLDU53a72RQdIPMZ4P3Mjc/EHiGPCf8jlQSfUc1H7h/sjxJF62FHme7PUub
+	 DANhqz16QMqBUtuxe87QrZO7W3dS3+Agkhrv5eurX/H/dW5diqr+vH6qnFXUlwkVvU
+	 ADaGYuHofV6ba/bmzEooxOufLsxoLOccOiBQ1Ht6VX+07GwxuWlwXdf++oUKHUsIYD
+	 E6o4E3YpNwaBjvyqZZzWHKcGydYjk8FBGj2s/3wXCpWkW7pJ1D+JdMRehIF2MkF+Gv
+	 uGMtR8yhb0nxg==
+Message-ID: <sashiko-outbox-266239@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 7.5/scsi-staging] scsi: target: core: Reject SPEC_I_PT
+ REGISTER of a registered nexus
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
+In-Reply-To: <20261213023415.86861-1-bugs@stellman-greene.com>
+References: <20261213023415.86861-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -94,59 +60,79 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 02:46:26 +0000
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] scsi: target: core_scsi3_decode_spec_i_port() leaks local
+  pr_kref on out_unmap
+--
 
-core_scsi3_decode_spec_i_port() skips a TransportID if its I_T nexus is
-already registered, so PR OUT REGISTER with SPEC_I_PT succeeds and
-registers the requesting nexus. T10 proposal 08-025r4 requires the
-command to fail with CHECK CONDITION (ILLEGAL REQUEST, INVALID FIELD IN
-PARAMETER LIST) in this case. Return TCM_INVALID_PARAMETER_LIST instead
-of skipping the TransportID. The status of that command changes from
-GOOD to CHECK CONDITION.
+commit 2cb79963584a1fc1e651c0301c4c6cd8abd508bf
+Author: Andrew Stellman <astellman@stellman-greene.com>
 
-The issue was found by Claude Opus 5.5 running Quality Playbook, an
-LLM-driven code review tool:
-https://github.com/andrewstellman/quality-playbook
-The fix was drafted with OpenAI GPT-6 (Codex); I wrote this changelog.
+scsi: target: core: Reject SPEC_I_PT REGISTER of a registered nexus
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
----
-Tested on 368c8aaaef5e in arm64 QEMU with KASAN: the REGISTER returned
-GOOD and added a key before the fix, CHECK CONDITION and no key after.
-A reproducer is available on request.
+This patch changes core_scsi3_decode_spec_i_port() to return
+TCM_INVALID_PARAMETER_LIST instead of skipping TransportIDs that already
+have a registration on the target port.
 
- drivers/target/target_core_pr.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+> diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core=
+_pr.c
+> index 7b0a328766109..996397482aadf 100644
+> --- a/drivers/target/target_core_pr.c
+> +++ b/drivers/target/target_core_pr.c
+> @@ -1731,7 +1731,7 @@ core_scsi3_decode_spec_i_port(
+>  			dest_node_acl->initiatorname, dest_se_deve->mapped_lun);
+> =20
+>  		/*
+> -		 * Skip any TransportIDs that already have a registration for
+> +		 * Reject any TransportIDs that already have a registration for
+>  		 * this target port.
+>  		 */
+>  		pr_reg_e =3D __core_scsi3_locate_pr_reg(dev, dest_node_acl,
+> @@ -1741,10 +1741,8 @@ core_scsi3_decode_spec_i_port(
+>  			core_scsi3_lunacl_undepend_item(dest_se_deve);
+>  			core_scsi3_nodeacl_undepend_item(dest_node_acl);
+>  			core_scsi3_tpg_undepend_item(dest_tpg);
+> -			ptr +=3D tid_len;
+> -			tpdl -=3D tid_len;
+> -			tid_len =3D 0;
+> -			continue;
+> +			ret =3D TCM_INVALID_PARAMETER_LIST;
+> +			goto out_unmap;
+>  		}
 
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 7b0a32876610..996397482aad 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -1731,7 +1731,7 @@ core_scsi3_decode_spec_i_port(
- 			dest_node_acl->initiatorname, dest_se_deve->mapped_lun);
- 
- 		/*
--		 * Skip any TransportIDs that already have a registration for
-+		 * Reject any TransportIDs that already have a registration for
- 		 * this target port.
- 		 */
- 		pr_reg_e = __core_scsi3_locate_pr_reg(dev, dest_node_acl,
-@@ -1741,10 +1741,8 @@ core_scsi3_decode_spec_i_port(
- 			core_scsi3_lunacl_undepend_item(dest_se_deve);
- 			core_scsi3_nodeacl_undepend_item(dest_node_acl);
- 			core_scsi3_tpg_undepend_item(dest_tpg);
--			ptr += tid_len;
--			tpdl -= tid_len;
--			tid_len = 0;
--			continue;
-+			ret = TCM_INVALID_PARAMETER_LIST;
-+			goto out_unmap;
- 		}
- 		/*
- 		 * Allocate a struct pr_transport_id_holder and setup
--- 
-2.53.0
+[Severity: High]
+Can jumping to out_unmap leak local_pr_reg->pr_reg_deve->pr_kref and its
+configfs LUN ACL dependency?
 
+Earlier in core_scsi3_decode_spec_i_port(), __core_scsi3_alloc_registration=
+()
+takes pr_kref on local_pr_reg->pr_reg_deve and
+core_scsi3_lunacl_depend_item() adds the configfs dependency, while
+tidh_new->dest_se_deve stays NULL.
+
+In the out: cleanup loop, dest_se_deve is NULL for local_pr_reg, so the
+cleanup skips core_scsi3_lunacl_undepend_item():
+
+drivers/target/target_core_pr.c:core_scsi3_decode_spec_i_port() {
+    ...
+		kmem_cache_free(t10_pr_reg_cache, dest_pr_reg);
+
+		if (dest_se_deve)
+			core_scsi3_lunacl_undepend_item(dest_se_deve);
+    ...
+}
+
+A PR OUT REGISTER with SPEC_I_PT naming an already-registered
+TransportID now hits out_unmap instead of continuing.  The leaked
+pr_kref makes subsequent LUN teardown in
+core_disable_device_list_for_node() hang in wait_for_completion().
+
+Setting tidh_new->dest_se_deve =3D local_pr_reg->pr_reg_deve when adding
+local_pr_reg to tid_dest_list would release both on the error path.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213023415.8686=
+1-1-bugs@stellman-greene.com?part=3D1
