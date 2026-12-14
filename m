@@ -1,95 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797203729;
-	b=LmfiLpV2UMrULeSYxVHlSqReIrJ3jtQMl3CrcoqpGPDDWz4AsE7ElqpFCvwkdYN4bL82
-	 7pg5vaBAGoxDW/N4Uj8IFvGg+RSweDw2l1R+kFfQRds8vmVSRH0XHSwItTpZvf8rllwMv
-	 5ywpmdEQRwiuZd6nqaLM4GRF4LmdT1N+qMLjYLZ7zhF62fJTZqiR9YTyfaSWlR9wFVtQF
-	 jC7TwshW1LCqeJo3cIl4iE1HfzC9g2EdTSsUAXtMguXGmKboU+tLgl6PspzGUTZSq4hhA
-	 JoUSn6+VYKPZ3gWqVt5fCEMt9cA8SOJyp1rc9P+Qt8xOMsN+4yA6VxTtlEli5jIuaVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797203729;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
-	b=xm5tUbyTEHKkdYrBT/EirvFb+7mT/o3VLgXwtY9sd57jt9EBfvFO7NHMeLncra36U6aY
-	 ni6LrmZxgj1xgYW2i6H+YdyzXQby7QyxLt2E47exSCpHwuOZvdrV7MhrLbUsrMnTiEdH8
-	 vQWoGJOFemuEQm9exL8jOyNAuKS2nt4xv5qkJn8m6qtGCnsFAnD4jpuZFP7I8sUDVcqY4
-	 gIXN/uZC3l5ZjEtIEXxpcKO04b0MtG2+N0VuNPeD1XsPsA+w7b7ICQXu0RTtcaV40lg+J
-	 o9m7YPnB8PC36nHUo7oP21rkJUwuiUDonE2Jy7nu0OalU38/T43r5Ye0MfpoN1JlScA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797224912;
+	b=KCTIB16IY8Pr387jmsBnWkQmme/mBQihNDwDvS+e9dIno5p6EtuMQbp8piaM/kr+oOcz
+	 uuhq1lCNDmGyjpnPb2Rcn49yG7k1GrX9vq8QW6niKqOt+bjHyoGs+1otwfF6Xei11TWZ8
+	 3phTRv0h596t8OCmglBgtJ7Fx7CqwzpCOiezJEygMNALlZY8Qpgz7Do7Ih4PVObPeqnr2
+	 ombvQE6cx6p2eILJGTUMWY+oLANBiThogyOngvrBFd7KR/R2cFkJPrtU9JeTDW1jAYigK
+	 hl6yz7P5BCQD3K7itnZFMmHnX8Gau8Dfb/BtBZLW6LIyGWvSMBNIWq5wrAGpFt849kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224912;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	b=TK17tenAkw7IEo2r4MrI5AEjFqbMp9JesR2QioiPD1e5RbMqk9EX4K1lTHWUOzeNuidW
+	 JlXd5+nzHB92AS515UK7IwEwtacFxiSsGjAP2lEPwPOE1/THcWGjt9i3o4fxyCfcXVh4E
+	 NZj6SR+ZAY1h6BOG4zaWGwO1EPIw2cfJ49qqU8mFYAuJKo5kIQBoX5o2xhoU1X2Q0TXd2
+	 p3wwuapXwLqxoXiYRo4u6sBEXv/7Bm3L2JZARLZCg9lYYo6Yb1z/RceKVfd/zLeN2fuVs
+	 9E3ILRrErEj6mPiz1Eju/e/+wV0/JqcF+Y0nOPzKei/UHjqa8rXrdwWP3r4IpIejaPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5Cd0XEE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB65606A31D;
+	Mon, 14 Dec 2026 05:08:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5Cd0XEE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797224912;
+	b=ft6M8lDkIZid6t+8k9n1Kg8RL2P2rzXEv33Mj/ck3qDUdOrePCBlz3D26o174jjrl6C1
+	 TZM79O50wIe3hE/66U4jOvqXmXNYfkwvQgoKe4SadM1sF9c0ihOJqRavk2pVzvpvfaV7j
+	 HL1QVMsk68Dcu/iNxa/sQ548Az4E4h33jLdN5s2g6lnmU14GaElslvJ1m7Pmymlm3JGmw
+	 yi0lVp1FNggIOaeTq5nNefc2yR3igODZUM7C1e2qDRkUIJnMV1OCIZ5PKndr/uGm0vhv3
+	 Cs00u2yc+4+YcwVeXKoXgNWnhMZoagwd52bm/+SXkc9UE/4b9KSOpuHNL16ac+2AyBA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797224912;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	b=Iej0mV3qy0qavs3Lnpa8usTWEu3dZjkWZWR8VDi8kxgv78T/XgccuqLYc2dPtJnqrMSD
+	 YzQ5tNAg6zGiDs5DLKu0kOFSm56t+P3MPsF2iG+JurWzx1lIig8M98tr+M6SSHh5GOBMu
+	 4ponZxZ52W8aIlwHLQz6V5T8Odd+qa+vwybq8H5tdY96amswRo5SfWEKaydeP89gKb0Aj
+	 cXgsGIY5qJdvepC6/ffy2dbK3AqcEQEktIN7JxF+h12vQBVNwibcW/YeLCfy4PnIaWfzJ
+	 3LR7KrViCZkeDI5zseZkJepsa13uMXI4iBi0C+88K8Ymn74zVFU/THGFso6kOXrM9bw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F9E606A32C
-	for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 23:15:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4F9E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qEbmZK9
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2300858c88.0
-        for <target-devel@vger.kernel.org>; Sun, 13 Dec 2026 15:15:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797203727; x=1797808527; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
-        b=0qEbmZK92k6LV4RqmP90DAf9nHsU8ovoQg7C81ggWGVrD8Yz6hU1HEq0g3noo6ZeDb
-         VSsw8gnIKBUeawYCnYnsvYMX7V/UZO8VHt4ociRWMpchcVOy4HX1mcnp0ARzmNmboULj
-         co4rW5qoq0/FwUto01MeQTMj7IZjXNEp7LGrvdNsr8I0ofF/xUHTuEMKGJnGX1tgCAfb
-         nH/OHQBvMvM9m1CjP2gcWUuVuaaYvkHG6eKGqDX8rFX00NBhCGejdJDdFuuoQMn6NsWS
-         +dx3uqiZXlmKIVHs+03UKFqS/16bUPw0G88zqc2M7W/OKskYrYEkKQIXTRWt9XYCkirh
-         4Kdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797203728; x=1797808528;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VEtNQHULe5Ku5fNV8vcwLexfx2F/2QNdCbVQbVJsxU8=;
-        b=OKLGCuhxP5lT+cll2uA70jzv3JCtfoITCvz8uDzNl8JPqKevnlZQ7K1eTrBt0KHBb3
-         +GW/NMfxyTFxk2p25fxLFXmMXJIuuK6ENCwDVEY21DVJsfVRfBEyDqwg3SFJ1esNPVnT
-         X5TUjAcXVgBSngp+8ls+xkyHp71GXe9nBQBfPzs90Ec47z3J+B+D1ka5nEOeSX1Py+1N
-         h+XqyJ9tKioKF/DMby4VwtxY7nNJpd7t9p0Yy5eaFh8NlfRWMHF8fz+mwg/hSYd9fa/P
-         ESe2RZoOoWbzaXyp3qwfFGo6gnyPJvQWQnzEVK3YUOEANk5jGTaOGbDZSRQpBOKSmJVZ
-         pZ1A==
-X-Forwarded-Encrypted: i=1; AL+hErH7jvvhlh8xSqXZrMLxRQRKT6J/5NNCiFgXyH0U38i4p7IUQmR9GeIgiAsM3OiiljyRrZ658iz8d2pe7Rs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9591n6A14pMUpWI2DMU6tlb9QNxYGINQ1fvGvMxtUeLiBsaJgx
-	9RwrD7erxSVEargR7FjBZfqam9vrlD5ICBb7iHyD6tCnNccRQ6A7cyEP
-X-Gm-Gg: AZFdTZfcaq9Bp6CCw48yQ8R5xoH450RKdlUK7LSNwRP5LdzFWZi88IohGRggGc26IgT
-	LFK+6Uw7Zj8YW9/0FSM+qkmx+TRfh6TdtaNAle9SQfCgMMv35s+thQsIFx+Tqa7ykrHvNsSwMdr
-	RwXZ9NmunlQLcTD60pzHgoIZe9Lq7ym+mz0IcHzjwQOOsbrAjOe62wqmLpq4qdpPHTWekF48IvI
-	oYVeOF3cmmTBvQcUPj+ZD3o9qijzBrkQJALU7S26xd+aGDEv545eGQxFQ9cVItSoPX0pHzBwWBZ
-	0b/Axl1XqD2w3VxXPRWN0438SwnxehEwQY4SznyYyAX7awTA3vCSBocIJm4xCOUw97+a5Ucya3Z
-	9WDkwAk2YoC/oMZ1XlgJ4Un3QOLQTyKg9R314Tf0otSjmpdl4MyIBDckE82R0FX/28aD0jwdNpk
-	fBbpzhE5u5ESDOyKTfMOMgU7v+OX/NQOVmt8TNP5msn9UHdOQn4Uq5ZWw26jz5SezWcUf07oe6Z
-	fI1jgWRONjZwrQ+7Zj2GA98fQ+la7+kk0xQuIzxUGlLi4fSMiMt5UgRiyif9Rz7b+v1lZjMJsbG
-	eWTo8f2km20DWBH4gTMITm7MqhdkfJzwYrZIgFJu
-X-Received: by 2002:a05:7023:e54:10b0:1b5:43f6:74ee with SMTP id a92af1059eb24-1b6250e20e4mr2885065c88.1.1797203727525;
-        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
-Received: from kq.cs.ucr.edu (kq.cs.ucr.edu. [169.235.27.223])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622138eabsm17068229c88.7.2026.12.13.15.15.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 15:15:27 -0800 (PST)
-From: Zhengchuan Liang <zcliangcn@gmail.com>
-To: Bodo Stroesser <bostroesser@gmail.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	Andy Grover <agrover@redhat.com>,
-	Nicholas Bellinger <nab@linux-iscsi.org>,
-	Zhengchuan Liang <zcliangcn@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: target: tcmu: Fix kernel address leak via UIO sysfs
-Date: Sun, 13 Dec 2026 15:15:19 -0800
-Message-Id: <20261213231519.1506827-1-zcliangcn@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.kernel.org (Postfix) with ESMTPS id C05771F01563;
+	Mon, 14 Dec 2026 05:08:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797224912;
+	bh=fiuTTedChgFfRA4Wnn16X2S75z5TxwWE3N6iyCcHSkk=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=M5Cd0XEEBh/HEB2BlMLgqjoFFakxdLsIom+kj+NyaTznawtI0FsxWn44ZrfkXU44X
+	 hgryGhXsd4rdBGySxpWP7R+LMCqFZhGztsp8DBRRjytbp5HKriZBhIyI9go+cUiIGv
+	 FfgJ4VG0xWjmEY3CItxXbPgQDa4hJPyUGegK6tTR31M6Bsiob7AYo77n40tnE9kiA4
+	 YyAs0dnCwEGTE3VTCAbGeQeOu4iuukQ/hwzTJNPfOEJ+GKR9Fev2qwqjKKSjDZe0dl
+	 kYWbs/GOzAdvTw79UIzz75yaTL3Rsm/H9Dp3eqTrl+YzjcgdfpK5TmmwdTh/XO9Jnq
+	 wUfiQf8n+JvIw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 381F453942;
+	Mon, 14 Dec 2026 05:08:31 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: target: core: fix use-after-free when disabling dev
+ entries
+Date: Mon, 14 Dec 2026 13:08:30 +0800
+Message-ID: <20261214050830.386-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -99,57 +89,120 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224910; l=3900;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=JRDi0hVTNIqFMQb5ROXavtIp8lr/hpwzZFXUlxtJBT8=;
+ b=/ZDANPkkQbo2g6FhBwf4orDf1vnmm+QusiPiIyDzS+EvK5tTKivkPL/id5ySqHM65yN6JffdS
+ WGwLr3eBEuaDmESfUrGjZVULcpcFl2vOAdGDpZ4eI/oMJeoL1Td05kR
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-TCMU copies the mailbox pointer returned by vzalloc() to
-uio_info.mem[0].addr. UIO exposes this value through the world-readable
-maps/map0/addr sysfs attribute, leaking a live kernel virtual address
-after a TCMU device is configured.
+From: Bin Luo <luob87709@gmail.com>
 
-This copy is unnecessary. TCMU handles mmap faults itself and already
-keeps the pointer in udev->mb_addr. Use that pointer in tcmu_vma_fault()
-and remove the assignment to mem[0].addr, which remains zero-initialized.
+Both core_free_device_list_for_node() and core_clear_lun_from_tpg() hold
+nacl->lun_entry_mutex without rcu_read_lock() and walk
+nacl->lun_entry_hlist with hlist_for_each_entry_rcu(). Inside the loop
+body, core_disable_device_list_for_node() unlinks the entry with
+hlist_del_rcu(), waits for PR references, schedules
+call_rcu(&orig->rcu_head, target_free_dev_entry) to kfree() the entry,
+and then calls core_scsi3_free_pr_reg_from_nacl() and
+target_luns_data_has_changed().
 
-UIO uses only the address's page offset bits for its mmap length check.
-Since vzalloc() returns a page-aligned address, zero preserves the mapping
-behavior.
+Because no RCU read-side critical section is held across the outer loop,
+an RCU grace period can elapse and target_free_dev_entry() can free deve
+before core_disable_device_list_for_node() returns. Advancing the loop
+cursor via hlist_next_rcu(&deve->link) then reads freed memory, causing
+a KASAN slab-use-after-free:
 
-Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+  BUG: KASAN: slab-use-after-free in core_clear_lun_from_tpg+0x166/0x190
+  Read of size 8 at addr ffff88800f2db510 by task test_target_tea/114
+  Call Trace:
+   core_clear_lun_from_tpg+0x166/0x190
+   core_tpg_remove_lun+0x74/0x420
+   target_fabric_port_unlink+0xee/0x1a0
+   configfs_unlink+0x30d/0x6d0
+
+  Freed by task 114:
+   kfree+0x303/0x530
+   rcu_core+0x68c/0x1de0
+
+  Last potentially related work creation:
+   __call_rcu_common.constprop.0+0x7b/0x270
+   core_disable_device_list_for_node+0x2c6/0x3c0
+   core_clear_lun_from_tpg+0x10c/0x190
+
+Since all mutations to nacl->lun_entry_hlist are serialized by
+nacl->lun_entry_mutex, use hlist_for_each_entry_safe() in both
+core_free_device_list_for_node() and core_clear_lun_from_tpg() so the
+next pointer is saved before calling core_disable_device_list_for_node().
+
+Also pass lockdep_is_held(&nacl->lun_entry_mutex) to
+hlist_for_each_entry_rcu() in target_nacl_find_deve(), which is called
+under either rcu_read_lock() or nacl->lun_entry_mutex, and update its
+stale comment accordingly.
+
+Fixes: 29a05deebf6c ("target: Convert se_node_acl->device_list[] to RCU hlist")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- drivers/target/target_core_user.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/target/target_core_device.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 481b16f3e61e..6348a5ef0457 100644
---- a/drivers/target/target_core_user.c
-+++ b/drivers/target/target_core_user.c
-@@ -1892,7 +1892,6 @@ static void tcmu_vma_close(struct vm_area_struct *vma)
- static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+diff --git a/drivers/target/target_core_device.c b/drivers/target/target_core_device.c
+index c5d5d6a91fee..7278f4c89a98 100644
+--- a/drivers/target/target_core_device.c
++++ b/drivers/target/target_core_device.c
+@@ -235,9 +235,10 @@ void core_free_device_list_for_node(
+ 	struct se_portal_group *tpg)
  {
- 	struct tcmu_dev *udev = vmf->vma->vm_private_data;
--	struct uio_info *info = &udev->uio_info;
- 	struct page *page;
- 	unsigned long offset;
- 	void *addr;
-@@ -1910,7 +1909,7 @@ static vm_fault_t tcmu_vma_fault(struct vm_fault *vmf)
+ 	struct se_dev_entry *deve;
++	struct hlist_node *tmp;
  
- 	if (offset < udev->data_off) {
- 		/* For the vmalloc()ed cmd area pages */
--		addr = (void *)(unsigned long)info->mem[mi].addr + offset;
-+		addr = (void *)udev->mb_addr + offset;
- 		page = vmalloc_to_page(addr);
- 		get_page(page);
- 	} else {
-@@ -2258,7 +2257,6 @@ static int tcmu_configure_device(struct se_device *dev)
- 	info->version = __stringify(TCMU_MAILBOX_VERSION);
+ 	mutex_lock(&nacl->lun_entry_mutex);
+-	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link)
++	hlist_for_each_entry_safe(deve, tmp, &nacl->lun_entry_hlist, link)
+ 		core_disable_device_list_for_node(deve->se_lun, deve, nacl, tpg);
+ 	mutex_unlock(&nacl->lun_entry_mutex);
+ }
+@@ -257,13 +258,14 @@ void core_update_device_list_access(
+ }
  
- 	info->mem[0].name = "tcm-user command & data buffer";
--	info->mem[0].addr = (phys_addr_t)(uintptr_t)udev->mb_addr;
- 	info->mem[0].size = data_size + udev->cmdr_size + CMDR_OFF;
- 	info->mem[0].memtype = UIO_MEM_NONE;
+ /*
+- * Called with rcu_read_lock or nacl->device_list_lock held.
++ * Called with rcu_read_lock or nacl->lun_entry_mutex held.
+  */
+ struct se_dev_entry *target_nacl_find_deve(struct se_node_acl *nacl, u64 mapped_lun)
+ {
+ 	struct se_dev_entry *deve;
+ 
+-	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link)
++	hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link,
++				 lockdep_is_held(&nacl->lun_entry_mutex))
+ 		if (deve->mapped_lun == mapped_lun)
+ 			return deve;
+ 
+@@ -490,12 +492,13 @@ void core_clear_lun_from_tpg(struct se_lun *lun, struct se_portal_group *tpg)
+ {
+ 	struct se_node_acl *nacl;
+ 	struct se_dev_entry *deve;
++	struct hlist_node *tmp;
+ 
+ 	mutex_lock(&tpg->acl_node_mutex);
+ 	list_for_each_entry(nacl, &tpg->acl_node_list, acl_list) {
+ 
+ 		mutex_lock(&nacl->lun_entry_mutex);
+-		hlist_for_each_entry_rcu(deve, &nacl->lun_entry_hlist, link) {
++		hlist_for_each_entry_safe(deve, tmp, &nacl->lun_entry_hlist, link) {
+ 			if (lun != deve->se_lun)
+ 				continue;
  
 -- 
-2.34.1
+2.43.0
+
+
 
