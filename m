@@ -1,54 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360572;
-	b=n+kmpQQL1Agmzl/oTmGQtcPhy/0akR/NpNDbcbirMCNW7nJq69O7wV0+I7oL+JQvyxmC
-	 0xVn3HTUFW8wrwE1ALW0MMd85Ah24duP42L+HBwP5tB8X3LTXG7ZFHbcrjvf43WCEhso3
-	 GRfRwuA2h2i3OKab2rjXAiEIPZJ4E5yl7+mIKABIQ03y+ZCl3n60K+BbzMyrEonjoqUTT
-	 DhYAfvNL0SCECWEWRF2tOc7WQqAxMvuhJEDvT9EOwQExCjXFP7+aJIx8UceoungYpe0bA
-	 xcgMyNwd6wG5Gn7Y7NeQoSzoii6aVDm+TmN3j3uMk8clVf2dAu7Ird4Bpod0MPKmPQg==
+	t=1797378648;
+	b=t0cMd0n23WUyXS7dEcsKIoWPirF7+m/+dujSSTmPosODJWguTJikUWnixrfYJfYGceyu
+	 PT1LO6IpOpPJKlrUG/PQlxveBc1xKz/NV067XLtkiBbe51qGs53nndSah7mRiYFj6qbK4
+	 JLF8/FQCN1zk9het2RRT8APEZyQn53j+QtwPk+1b3Malb3IIFv/ddBzfQIbk3RKPhcql7
+	 Hs1Fmk/neC9hBulKyy6jUQ0yG3P8G7FFRKaptqI5GIeDumbytM9WIG0U8AwOwNHN4/5pw
+	 Oa+CeS5QBynni9l+lBClpripkeVGO2mML5VHkxMp/E8y4eS7+NFbEKcflCYkQBXZsag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360572;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
-	b=pX50wk7/XuVoM+lxiVGu4bpPN+2YrXy2jwbvwwibmkHMpA820Yku4dK+XV1c5vvtedoe
-	 zHoIpjf0+dspW3WUgeTZ/PbZBeP5WNFyXS+oBvU5uSNHfXRxQEdhw2c44Ytmhx5GaY2Rc
-	 sJjJXteNx1Zu6JQC9NJ3yLT3b7fB+9gVuqFgH7ga7NWtTsQnyIdhKmjVmmGf4Jts6wLk4
-	 J5lL83minDMswgV1rK+prm2MMV7OAmfv4vYptP5Xd14dZniHiiHNY49lFri5IZ/O8AN1s
-	 Y68mwIV0dd9jNitRsSMwpI5O1jHFNZsuwn1m6oGpSp6NLb9OmXcWKluvGDL7cDGAGaQ==
+	bh=lk0khoNOFaxyINOz+cC1PgSFCyngJvE9y+ppKdwaxyU=;
+	b=AE/1xgGAR4k7OMia5nf6ZM8Vc/DY0LdB7Ku17Yd3TUXkCTyh05zDitzFy69c49CLDyai
+	 rTeHNiAxX8QNC/S4ObI4VYzXN/KRzdpdqnJ6hjuRoTu16xrGlCgTXRyWC12QoK3mC5lLb
+	 tDbmsPx8FCz+h39gQPuhCE5giM9hZUo2CR7HWGzgsfEHqsCb1mN5Om4PH4PDDjCvDXN6y
+	 7lm9Ba4yavFlXYfNq5Tvmtd8avAAqGFsCMw0Uo8hIEnv8TlP5MnOm1daGQ9/Dlv8dmrVB
+	 uSoKc2dUVypayVHXou1BcR4TONm1KqdUWO6RXsElbPgFQlMAIy9f9Js0zBDPJYwDvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn;
-	arc=none smtp.remote-ip=95.215.58.9
-Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyoRHEzE;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B22606A33C
-	for <target-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B22606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84670606A31F
+	for <target-devel@vger.kernel.org>; Tue, 15 Dec 2026 23:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84670606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kTMpvXTn
-X-Envelope-To: target-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797360570; v=1; x=1797965370;
- b=kTMpvXTnOKEnM4wPhPG/2ruqfK4iMxwYIYMtdLhGBxRZfd+YHIRO2asUop3C/e99YDQC6Tiq
- EDpYQGPdbqb1kHUWHL9LFV5q+YgkF/DaZ+ujZeKUTJbaU+CuPMOqAB1oKXiLIQ6vrCfLIufPo2s
- 9e6PYQHKk7mKkMUlZhNZHku8=
-X-Envelope-To: target-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
-	Tue, 15 Dec 2026 18:49:26 +0000
-X-Mizu-Trace-ID: 62ff0bc1d206a7b8
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
-Date: Tue, 15 Dec 2026 10:49:08 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lyoRHEzE
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3869f03af6aso1646130eec.1
+        for <target-devel@vger.kernel.org>; Tue, 15 Dec 2026 15:50:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797378646; x=1797983446; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lk0khoNOFaxyINOz+cC1PgSFCyngJvE9y+ppKdwaxyU=;
+        b=lyoRHEzEgCW9ztDniocjPU8BsVuafX6r2WPjPFGJFP83t+1ETNWSv4Fo1bb6rC5Gas
+         3QF4wMe7xp/wlmOiVXJ+GbbwMUbaxmKdWicVXKrotm+ZOywE4T+H4FodEu1Adqdjn7lN
+         bvFiUrjNSncayvH/LSMBz56LeMlx+W36p47TQ86uVdPH4E6nQGklMKcmw0uHa4lBsG+R
+         eEvfg9N3OLzBIz3DgiF3vweSCy0xy8+JffQpNmuu+bsmAVi44sRUhFyuwuWcKC/gyURR
+         M0UOLOoMeq54Kd7X03aR1cTTcqiAxMfdaypmjZ+HnJFzSGRnzqtH772dpuk+RKt8K0KC
+         qf3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378646; x=1797983446;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lk0khoNOFaxyINOz+cC1PgSFCyngJvE9y+ppKdwaxyU=;
+        b=yyk50wJD4iIAd5ld4KHiD7hHPrJBMbTBp6jlzmkXRwJMHE0WPGfZ+NJY8HqBwATCyJ
+         xeH9L6GfQ/GdSYw8r2j2Olu/ikphhB7eoXjkF7sJ2ho1ESQ70uh5eBbgPQWKlgCMTTgB
+         QA+W2lLhQ9yS4tq2t3xrPnI/x2D83HjGS27Mk4uLGLzAr5v9xqPs7Fg+doASa/JuXz1I
+         246yPMLKtPZZBLStIxI+EyIObxsqhaurh1k4hdxfCp9QoINxa5ijSFSWLjXAY+9ol8be
+         AS/Co4aHYIbCphpL7ZaOeL864NUA7eIlF61mWsGmstfRXNxEj/w2Wr6SLdD3S3KLJvUQ
+         Lkow==
+X-Gm-Message-State: AB4q+uHsabcEuQvVt8gqpUwoMyBeeUXY65yNZieV1K0kWX9NO/aDa3pa
+	CihnM0/dixIC7MDdY4KknBWiQW7eczSp1eJ4VXhpxPn5ywH/F8zmJ+Kl
+X-Gm-Gg: AZFdTZcNAEnhqdn1uCgJMWqc7lRysR6IJRlY/joTOwy6cNQVe58GnPfCcOZV2ceEUy1
+	aUiF2rHhfw8e1du2rfHAMgQTNJnM4/1wVYguJFoc8nAT23cBWfLLi4oifXgu0/o8mijW+XDR797
+	X41iMHuBXOa3+ehEmOFjF6q77vRqNqhvHMXmd3obs34xSKTYi5ksAdqj8/TdvE56udNdKIGX0mW
+	rqZPpnDorMKyyNzcdmTitXr9dSjP64Gkg3Q8Cte8dQ6qY5ZdXkQdp3XJeZrxcoZZE0+BDHpYzoO
+	EhtvusVUXsT2y1Y+MeAN0phr90eCLHDhco9VdyJcqyzqV1yr0UoE6PzsoWcnmxXbZU0uFhAZWH3
+	8DLdsOxHVo1EAwAkI425FFiGnZhMHTCIPlQG7R8K/PC3GiW3JjceNVU3zieTQRILpirbQ+JH0We
+	m9GhPUWYCS3m9HGVbyuisrty5SUSImX+zmohH+6yIYmkv+zRrzikYJcEzePrmTzk49Pftq/kwnk
+	7dMYz41uIpsCesV5H+d67n1DcvMS6TLwupPTa/eBbdYYJvi3zQF09M/Gl6UCMlEmL4uhOOH6X/W
+	vtxzkGpbae/O08AXc3FCa2ZvI4Bd0aAurJv9JvkTcY1ObZ8TD0i/nZLuEAlxTOjRcJzC3GcYx7v
+	JQ0gop+mz3FwODIsW7w==
+X-Received: by 2002:a05:7300:1149:10b0:386:bd8:7abb with SMTP id 5a478bee46e88-38a578d3591mr240495eec.11.1797378646199;
+        Tue, 15 Dec 2026 15:50:46 -0800 (PST)
+Received: from nb-x1-03 ([181.120.128.18])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a64d9dsm7791667eec.23.2026.12.15.15.50.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:50:45 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Martin K. Petersen <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: target: core: Check the I_T nexus registration for non-holders
+Date: Tue, 15 Dec 2026 20:50:09 -0300
+Message-ID: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -58,196 +94,146 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
- pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
- Allison Henderson <achender@kernel.org>, Andy Moreton
- <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>,
- Steen Hegelund <Steen.Hegelund@microchip.com>,
- Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
- Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
- linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
- linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-> ---
->   drivers/infiniband/Kconfig                    |  2 +-
->   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
->   drivers/net/Kconfig                           | 23 ++++++++++---------
->   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
->   drivers/net/ethernet/intel/Kconfig            |  2 ++
->   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
->   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
->   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
->   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
->   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
->   drivers/net/ethernet/rocker/Kconfig           |  1 +
->   drivers/net/ethernet/sfc/Kconfig              |  1 +
->   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
->   drivers/net/ethernet/sun/Kconfig              |  2 +-
->   drivers/net/ethernet/via/Kconfig              |  1 +
->   drivers/net/ppp/Kconfig                       |  1 +
->   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
->   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
->   drivers/nvme/host/Kconfig                     |  2 +-
->   drivers/nvme/target/Kconfig                   |  2 +-
->   drivers/s390/net/Kconfig                      |  1 +
->   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
->   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
->   drivers/target/iscsi/Kconfig                  |  2 +-
->   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
->   fs/Kconfig                                    |  1 +
->   fs/afs/Kconfig                                |  2 +-
->   fs/nfs/Kconfig                                |  2 +-
->   fs/nfsd/Kconfig                               |  2 +-
->   net/Kconfig                                   | 12 ++++++----
->   net/batman-adv/Kconfig                        |  6 ++---
->   net/bridge/Kconfig                            |  2 +-
->   net/bridge/netfilter/Kconfig                  |  3 ++-
->   net/ipv4/Kconfig                              | 21 ++++++++++++++---
->   net/ipv4/Makefile                             | 21 ++++++++---------
->   net/ipv4/netfilter/Kconfig                    |  2 +-
->   net/ipv6/Kconfig                              | 17 ++++++++++----
->   net/ipv6/netfilter/Kconfig                    |  2 +-
->   net/l2tp/Kconfig                              |  2 +-
->   net/mptcp/Kconfig                             |  2 +-
->   net/netfilter/Kconfig                         |  2 +-
->   net/netfilter/ipset/Kconfig                   |  2 +-
->   net/netfilter/ipvs/Kconfig                    |  2 +-
->   net/rds/Kconfig                               |  1 +
->   net/rxrpc/Kconfig                             |  2 +-
->   net/sched/Kconfig                             |  2 +-
->   net/sctp/Kconfig                              |  2 +-
->   net/smc/Kconfig                               |  2 +-
->   net/sunrpc/Kconfig                            |  2 +-
->   net/tipc/Kconfig                              |  1 +
->   net/xfrm/Kconfig                              | 10 ++++++--
->   security/smack/Kconfig                        |  1 +
->   52 files changed, 120 insertions(+), 66 deletions(-)
-> 
-> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
-> index 086195758a8a..e9302002b6ea 100644
-> --- a/drivers/infiniband/Kconfig
-> +++ b/drivers/infiniband/Kconfig
-> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
->   	tristate "InfiniBand support"
->   	depends on HAS_IOMEM && HAS_DMA
->   	depends on NET
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on !ALPHA
->   	select DMA_SHARED_BUFFER
->   	select IRQ_POLL
-> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
-> index 1ed5b63f8afc..e4272f863944 100644
-> --- a/drivers/infiniband/sw/rxe/Kconfig
-> +++ b/drivers/infiniband/sw/rxe/Kconfig
-> @@ -1,7 +1,7 @@
->   # SPDX-License-Identifier: GPL-2.0-only
->   config RDMA_RXE
->   	tristate "Software RDMA over Ethernet (RoCE) driver"
-> -	depends on INET && PCI && INFINIBAND && 64BIT
-> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
->   	depends on INFINIBAND_VIRT_DMA
->   	select NET_UDP_TUNNEL
->   	select CRC32
-For RDMA_RXE
+core_scsi3_pr_seq_non_holder() decides whether a command from an I_T
+nexus that does not hold the reservation comes from a registrant. Unless
+the session belongs to the holder's initiator and has a different ISID,
+it reads DEF_PR_REG_ACTIVE from the se_dev_entry. That flag is kept per
+initiator ACL and LUN, so all sessions of one initiator share it, while
+a registration belongs to one I_T nexus. For iSCSI the initiator port
+includes the ISID, so two sessions of one initiator name are two
+nexuses that register separately. With an initiator B that is not the
+reservation holder:
 
-Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+ - once session B1 registers, session B2, which never registered, is
+   treated as a registrant: under a Registrants Only or All Registrants
+   reservation WRITE(10) from B2, and READ(10) under the Exclusive
+   Access types, complete with GOOD instead of RESERVATION CONFLICT;
 
-ZhuYanjun
-> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-> index cb4d4bb87afc..cfee984cbc64 100644
-> --- a/drivers/net/Kconfig
-> +++ b/drivers/net/Kconfig
-> @@ -40,7 +40,7 @@ if NET_CORE
->   
->   config BONDING
->   	tristate "Bonding driver support"
-> -	depends on INET
-> +	depends on INET && IPV4
->   	depends on TLS || TLS_DEVICE=n
->   	help
->   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
-> @@ -73,7 +73,7 @@ config DUMMY
->   
+ - when B1 and B2 have both registered and B1 unregisters,
+   __core_scsi3_free_registration() clears the flag, and B2 gets
+   RESERVATION CONFLICT although it is still registered.
+
+Reproduced with open-iscsi against a ramdisk LUN on v6.12.113, with and
+without a backport of commit fb8fd1da808f ("scsi: target: core: Compare
+all six ISID bytes when identifying a nexus"). Holder A uses one
+initiator name, B1 and B2 a second one. Under each of the reservation
+types 5 to 8, WRITE(10) and READ(10) from the unregistered B2 completed
+with GOOD; after B1 unregistered, WRITE(10) from the registered B2 got
+RESERVATION CONFLICT under all four types.
+
+Look up the registration of the session with core_scsi3_locate_pr_reg()
+for every non-holder, as is already done for the holder initiator's
+other sessions, and drop the isid_mismatch argument that selected
+between the two lookups. core_scsi3_locate_pr_reg() matches a
+registration made without an ISID for any session of its ACL, so
+fabrics that do not report ISIDs keep their per-ACL behaviour.
+
+With this patch, B2 gets RESERVATION CONFLICT for WRITE(10) under types
+5 to 8 and for READ(10) under types 6 and 8 until it registers, B1
+keeps its access, and B2 keeps access after B1 unregisters. READ(10)
+and WRITE(10) under Write Exclusive and Exclusive Access, and the
+same-initiator cases, give the same results as before; other commands
+whose handling depends on the registration, such as MODE SENSE under
+Exclusive Access, are now also decided per I_T nexus.
+
+Registrations made with ALL_TG_PT on the other target ports are stored
+without an ISID and still match any session of their ACL; that is left
+as it is.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Cc: stable@vger.kernel.org # 6.1.x: fb8fd1da808f: scsi: target: core: Compare all six ISID bytes when identifying a nexus
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+---
+ drivers/target/target_core_pr.c | 42 ++++++++++-----------------------
+ 1 file changed, 13 insertions(+), 29 deletions(-)
+
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a328766..376ed8cd4f 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -336,12 +336,12 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
+  * This function is called by those initiator ports who are *NOT*
+  * the active PR reservation holder when a reservation is present.
+  */
+-static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+-					bool isid_mismatch)
++static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type)
+ {
+ 	unsigned char *cdb = cmd->t_task_cdb;
+ 	struct se_session *se_sess = cmd->se_sess;
+ 	struct se_node_acl *nacl = se_sess->se_node_acl;
++	struct t10_pr_registration *pr_reg;
+ 	int other_cdb = 0;
+ 	int registered_nexus = 0, ret = 1; /* Conflict by default */
+ 	int all_reg = 0, reg_only = 0; /* ALL_REG, REG_ONLY */
+@@ -349,28 +349,15 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 	int legacy = 0; /* Act like a legacy device and return
+ 			 * RESERVATION CONFLICT on some CDBs */
+ 
+-	if (isid_mismatch) {
+-		struct t10_pr_registration *pr_reg;
+-
+-		/*
+-		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
+-		 * is shared by all of its sessions, so look for a registration
+-		 * made through this one.
+-		 */
+-		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
+-		if (pr_reg) {
+-			registered_nexus = 1;
+-			core_scsi3_put_pr_reg(pr_reg);
+-		}
+-	} else {
+-		struct se_dev_entry *se_deve;
+-
+-		rcu_read_lock();
+-		se_deve = target_nacl_find_deve(nacl, cmd->orig_fe_lun);
+-		if (se_deve)
+-			registered_nexus = test_bit(DEF_PR_REG_ACTIVE,
+-						    &se_deve->deve_flags);
+-		rcu_read_unlock();
++	/*
++	 * DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of
++	 * an initiator share, so it cannot tell whether this I_T nexus is
++	 * registered.  Look for a registration made through this session.
++	 */
++	pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
++	if (pr_reg) {
++		registered_nexus = 1;
++		core_scsi3_put_pr_reg(pr_reg);
+ 	}
+ 
+ 	switch (pr_reg_type) {
+@@ -606,7 +593,6 @@ target_scsi3_pr_reservation_check(struct se_cmd *cmd)
+ 	struct se_device *dev = cmd->se_dev;
+ 	struct se_session *sess = cmd->se_sess;
+ 	u32 pr_reg_type;
+-	bool isid_mismatch = false;
+ 
+ 	if (!dev->dev_pr_res_holder)
+ 		return 0;
+@@ -618,16 +604,14 @@ target_scsi3_pr_reservation_check(struct se_cmd *cmd)
+ 
+ 	if (dev->dev_pr_res_holder->isid_present_at_reg) {
+ 		if (dev->dev_pr_res_holder->pr_reg_bin_isid !=
+-		    sess->sess_bin_isid) {
+-			isid_mismatch = true;
++		    sess->sess_bin_isid)
+ 			goto check_nonholder;
+-		}
+ 	}
+ 
+ 	return 0;
+ 
+ check_nonholder:
+-	if (core_scsi3_pr_seq_non_holder(cmd, pr_reg_type, isid_mismatch))
++	if (core_scsi3_pr_seq_non_holder(cmd, pr_reg_type))
+ 		return TCM_RESERVATION_CONFLICT;
+ 	return 0;
+ }
+-- 
+2.55.0
+
