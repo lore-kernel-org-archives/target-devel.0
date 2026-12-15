@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308047;
-	b=SHeJzrG2GyT8Eo6Uj1z7vWHL2Jz07WF4vu3Awfx0EOBiXy9OAS/KC8p7j/gy95iWgtyN
-	 T8pJtR92ZPht6QZ13XrgWbB6ovNitFuOIThXdDwau8YK7FvXwV/UZ8DfhIg+NniZXCj+U
-	 XH3qQ/Ff59Llr6SvZ7jDdMKdyOAVWaBT+PohVL2DbKRPKoYowA0Q3PTrsddabKYFK7Jeg
-	 AEHeHDDHHAi4H0Z7zimitopb2b4y07J7AbDOZgYNoIqsbndPrGaYKpqQkyPGpbz5S21mi
-	 ldTcMgw7hEx9AryBBXFNp+KMoO/0C++YqFTLIdjvVbzIboE4LoHjQqnNQ8mjSyRk2TQ==
+	t=1797308053;
+	b=Vvp2Fw2ZSaZTaY+6GVUFE9pZKSXwPP6WwqUAqTfu5ThzH2oBDRZY9kgOKM5QXj3CXXT0
+	 JYMIq3WjsZ3xEcoYqdBB32eSqBWH0VBxpLtAX2bweg6hwWOJ6Q9g7H3ka99KNM9ZbKLIh
+	 e9uzAPUgNtpgzewrah22jVNDe2OihkwbQCgJi3sI0ThjUsGV4Yj3qYIjUf3IpMaVLPkpU
+	 1y8fHf0qUqFkhADjMiMmSgX1Q24WAVwvGuif4gOFzxSDYrJiY4jMFIlXtUV+KefApTluV
+	 SUdtWWhe+Pz4ttzXh42qGXfK/T+NaG7FniBZTqf8NaPHkqc1FWKfo9CynuYtjdkl+MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=U1OHuC69aBCm/wTBmgXtqfPNy9UFXKOzWmqUri1hnp0=;
-	b=DY3p1BVAmEGnQryngofd96SR5TJJAAhwDzk49v3GgoVi29uyj2wkEXAba2g2/dpl5Zr7
-	 AHwEXpjVKW0ABis3Kl66w/YQ92QUEaACspWaKty4mz7/nZxzqYzBrmpjjxr4S+rzpYRU3
-	 C6T+AT6/OjIs181D55beq/vNJpmMeHj1RIORSwAJUUY3PktBo3eTB9ARrlx23RTngnmVz
-	 QECyJF4BoxN35rZmaC4sdcs70JCiD40Ea2U9aLK9mUnQj9me9nS2HLCV8kbOVKdD7zN8w
-	 9aY2okWtIyeO2zsUgSIC/OlugBSwA5gQ+mGo4VEjtK19Xiv1B01dkUFEz7J83Lbgejw==
+	bh=+xforl0dYDaBXfdUcvFR3jVbZITwCHHcp2WAzt3+Zng=;
+	b=ucE2gh3P5ziKD5R74rs9jolhLFXnd4U6pSUT2c4RywaTycWRclvkLj2ZpnEF+baE083t
+	 OVgcUXDEP0Amx2Pb3gFHgqs4QVv1s1BrXmWnZPHk1dIwe8YdXXbnsoyLvtPBy2AfZx7g9
+	 cs4sYam/C6gG1ogJRnl3LpNPJy8zdbUOl7fO496WO/RZGF8uBFYjQwafHi+bQBSdLaCJ/
+	 ELa7++hQep/prcetwwGAETlpp/Yy26jv4SFGcOryBI7/oNAK8U9NYCmUcRWZ+oTm36B6T
+	 gauV3si9WMj4WhAGi3isEnMcS80JIR9lEnqnJ3NoP/PBcGJsevoKH41VR5Cz6FPkduA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN4wI1U6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSYvhNMB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FC3606A327;
-	Tue, 15 Dec 2026 04:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69067606A33D;
+	Tue, 15 Dec 2026 04:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN4wI1U6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 024F71F01565;
-	Tue, 15 Dec 2026 04:14:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FSYvhNMB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707C01F01566;
+	Tue, 15 Dec 2026 04:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308047;
-	bh=U1OHuC69aBCm/wTBmgXtqfPNy9UFXKOzWmqUri1hnp0=;
+	s=k20260515; t=1797308053;
+	bh=+xforl0dYDaBXfdUcvFR3jVbZITwCHHcp2WAzt3+Zng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LN4wI1U6as3a8TTGElC8QIOSI50ATypu4TBMNEGSw5Ivv8583Sbo1FqIdiNDzsj4O
-	 yVjjBdR16dZqUUo/fdSkokZGDI9QDMPPGPXWyeBLpHg5V+biKCMX+uNUOuF1GLrJWw
-	 thTkpnr4Q3AHqVJEE7fsO6ggN9Sdk7B645rN1Hh6OLAjEW3gzkxucy8aG7yw8qJSz/
-	 Iq32pfyS3cMKIgdZ1paOUj1mY4Omd12OEUeedhW4q5JaKUKS1cnBP0gWQInkyz8UHh
-	 zvMRGmyQ27Gw2Zj33m7aFBT1phJ/eusC3lAXe/NLtun6P7wyLIJxUN6pcqbfGHBiSG
-	 6Yz46VeM/LCMQ==
+	b=FSYvhNMBrYpmjIIFwSlv6t1OhljfLPuaL4/GN1vaH1qPu2vINo8rUDU32RMZqZEkO
+	 ieJkRgZcfaqykQ0lIC9uYYUQiXWQz30MJ+rAlyNSEbGQ0rY3NQipn1EzFIh3V1QtAF
+	 zp44ZDqROsZEldo0TiHvumgrBIhM7gy+/dBWF3wcifqPl673SFmx0AqiolEJqH1Njg
+	 uvVTgqgBV3/PbVtoOnjuI1Shz2jmzXZ8W5XyBjcrfIGqZ4aW/QEORDo9UfvprTeKYa
+	 VZ+fuKmJyC1ni7DuA65LLYJw6j/g64Uy8gCMzt9DkZQnYfY6jlYaiOG26JdDFO5kZz
+	 vkkPmKfGUya1A==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: Andrew Stellman <bugs@stellman-greene.com>
+To: Ram Vegesna <ram.vegesna@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Mike Christie <michael.christie@oracle.com>,
+	linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org,
-	linux-scsi@vger.kernel.org
-Subject: Re: [PATCH v2 scsi-fixes] scsi: target: iscsi: Fix the Discovery session opcode check
-Date: Mon, 14 Dec 2026 23:13:48 -0500
-Message-ID: <179730176520.1442515.11842232276408383847.b4-ty@b4>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] scsi: efct: Fix potential use-after-free on RQ setup failure
+Date: Mon, 14 Dec 2026 23:13:52 -0500
+Message-ID: <179730176512.1442515.7208057845029331566.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129001752.78860-1-bugs@stellman-greene.com>
-References: <20261129001752.78860-1-bugs@stellman-greene.com>
+In-Reply-To: <20261112-88a3a7ff32-scsi-efct@mail.sdu.edu.cn>
+References: <20261112-88a3a7ff32-scsi-efct@mail.sdu.edu.cn>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -64,26 +66,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 19:17:52 -0500, Andrew Stellman wrote:
+On Thu, 12 Nov 2026 21:58:59 +0800, Guangshuo Li wrote:
 
-> RFC 7143 section 4.3 limits a Discovery session to Text and Logout
-> requests. The TCP and cxgbit receive loops check this with bit tests,
-> which pass any opcode with bit 0x04 set, so a Data-Out PDU (0x05) sent
-> in a Discovery session passes the check and reaches the Data-Out
-> handler.
+> Receive queues are linked to their completion queues before all tracker
+> allocations succeed. On failure, the RQs are freed but CQ teardown still
+> walks their list nodes. Publish the RQs only after all allocations succeed.
 > 
-> Compare the masked opcode with ISCSI_OP_TEXT and ISCSI_OP_LOGOUT
-> instead. This changes existing behaviour: in a Discovery session,
-> Data-Out and the other opcodes with bit 0x04 set now take the existing
-> illegal-opcode reject path. The check still applies only to Discovery
-> sessions.
+> This issue was found by our static analysis tool under development.
+> 
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: target: iscsi: Fix the Discovery session opcode check
-      https://git.kernel.org/mkp/scsi/c/16588728c881
+[1/1] scsi: efct: Fix potential use-after-free on RQ setup failure
+      https://git.kernel.org/mkp/scsi/c/37dc2aa63d87
 
 -- 
 Martin K. Petersen
