@@ -1,96 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436229;
-	b=szvJEk9/Vid6pTNs0p4DPRJVJRfWhE9zpbA/96zmppKOqtYtnZAhIudWZbDPt/5uO2Qx
-	 Psx1EvrjwrSeYw7FZaXpf5movlhOCxpgqRNmQj2qjOgVWy/eTtKE3Bk4QMNwJlFCvKYYB
-	 /v+g6ChhUISMrf87LfTWU+Q+7LiMFtqMeis5pD3N+woK7Ex+7zZNRgdwS37QrFxOuhBSp
-	 OsToEYRCoapRv1TOGlS2DqVU3O2mhs9TDGX3+afDcv5gcrltTJ8ua3AnW3o+Z6zWz6Ube
-	 NdWFVUaq4mUUui/+pE2EXbmoNqCiUH5mmnqe0ILs4XEn5E3lZExd0DHvkTTfl2Seomg==
+	t=1797436429;
+	b=d2RotRdGmhKSWluxRLoky36kFxKOO421TFGF5tY1PiCQWg2F+dcYdp9RD7XSWAZYfeIs
+	 6j0y8Ucd/vVpo19/4t+nRGZu/rzzvrLgu/ka/1Jr2uis5nX1hg2SxCn4EtckFxnBJYkzH
+	 yvYT655ak/GpohdJBz1hN6yazGrs7VneSjKEZoExaxmpeowS1KBHYNQ1tKmeXE7cX9xCJ
+	 ihWwxIOKiuPeA0uTqJPM0YPQcXNqspTvkMQWbLWhcv/uof1SUMZBneIozCtr8A2sZ31re
+	 NSyq8vlKcmbwHOErkNtkwdBoKrHP0ozrm0EihVFfpvwxeDIcC3vu+u5Ujs4XFaBCR/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436229;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436429;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xFUlj5gYeLeP7tpn3EEOuPPtFxmR98OZTZxr2/qFN9M=;
-	b=ZyP4lM4JM5Cd0ZXf8nNJsgw/N+Nhf7HqoRwofp0bco0veHaMFuI3kLPAwpaV5uzRwzQp
-	 NJK6do0kswozZh0tOXpl8oh7UOJ8A/LjpIzGWyTc6FtJR2sgcOZZUOYe4V/jImJQgZCu5
-	 WSzYMEKv6ggmeN2IIBBk/7EIb+06ERX0jui3I6rHkrCGXnZ3PmblKRn0Aq/6l6AwrLzTY
-	 7pUB+ArGa7IEm29YWsxJSnRVAH1wVskqz6jUpA+CIorU8JuIq8unHovDev5wLkVhMgFp6
-	 HJRL3lyTCSrekoahbAruNrFEggOIPgo/q55ySDS/owl/a9JFcvUPV4N4SBlvSdqWL3A==
+	bh=5ztTVBLG994O9c2hCa/ZH3pG4SWBYmF62xEE4SXRJS8=;
+	b=Ida22xOCC91DdkHoklkmgBujWMoT9H7ThLYEIHCGVakKSO4vkm488pNPUtXOLjAyNwp/
+	 QRSD8GaJlG4kQFECDhr6UCggNFWLERNRJD0r8JE2esGNvadyuyCiJRz0ls7AJbILb3+uw
+	 CTuZICTGnrqbJV1WO0HBCM23sU3jkEiPGhrWtRpRZIpjchW2CgkVjLR0W5bB+Ue72XVNC
+	 h9x71ZXbtnASZLdokAyjBTmIQhoPPO+OjI50WWqXd/ZxxpGw69TRnJCdb3Ye1CwkOosXQ
+	 xVa5ocE2PfaSVxubbxTUWBM7CZEnUtcqeS8j+lu04Y5U0LNMD3meIdHfx8+3wl1MiKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5oW1hS0;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MY8mclJG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8A2606A69D
-	for <target-devel@vger.kernel.org>; Wed, 16 Dec 2026 15:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8A2606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF239606A31D;
+	Wed, 16 Dec 2026 15:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v5oW1hS0
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so681865a12.0
-        for <target-devel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436228; x=1798041028; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xFUlj5gYeLeP7tpn3EEOuPPtFxmR98OZTZxr2/qFN9M=;
-        b=v5oW1hS0vNTA/IvsAInF5CE2Hy4vKDqMKmea8nVjxFRWbYfO3h4AiYLKhVC373MBHg
-         DAH2mYFyGUmNql7xmYkvdJGDuLR7h82J/dWhDdsT0zKnx40BPead8IOTD8fzrOkIB/pl
-         mTqVh4PRDbU2SCNj73dxi/I6zt/GtpJ6EW+ANsOdkcPJM/D196+qxpc4gD19sUZ4Nj0f
-         I86vyb9H6i0EhZUJAYYatM4Et6RjFNnWPCYkXMbSh5BngjCZ1wGWGN3hNn6y2mZloZTl
-         hFqPQ88Ld5RqNuBdkY3BN8AMnjL/v2hhIYD9Ney620TSLtHAXhTOavg4DSL/yGFLPgZH
-         dFKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436228; x=1798041028;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xFUlj5gYeLeP7tpn3EEOuPPtFxmR98OZTZxr2/qFN9M=;
-        b=ETYQfC2VMroKXAVbVelf8PCMCZevYT3mPej/Y30OyDkYMN4G8FnxdzPLmzTYLwnQ2i
-         4i79I36+T2Uk92nkYUlRBLkH/fGF3ymAnuTGDFCasb6nPJNvhqNKCYwZeetC0a4AS8Xt
-         MJa2dub7BFSDwFF4Hvpnh1njmNdQFthVhGY7c7jXU6KhMEmpN4fz2OZT/833o5ZR+XzT
-         iLNJRRB2VyHebzSgf9Cc8elj8NMr+blKnF8XfVN6QjssXzIJJ/xsaQUddGJBabjbYT8T
-         CM+EFKmU4iT+LH4qCquwMKfgeKsrA7N/ZZXWDy8dQtHXe98ISTZYdk+HEPRqG7ScFnFJ
-         HBOg==
-X-Forwarded-Encrypted: i=1; AL+hErG6RsbziAe+K9F7Zi7L1xBsWOicrr476adx/tasLUpM2OLEhZMB9wMVKEsNUdZfGkDSyKIXgXunctyAxkg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSlPNxHRMBxSjrlivJaZqlYSWBwGbTRNTkEk8lbXYPqE4QyNaj
-	pILBriF/biDdkzkqpj69A5W5KxIbbzZF9vLewYp9kOMf6a9Skhhb0/98tvTn6kuwJ04=
-X-Gm-Gg: AZFdTZcBxsMJUWC2fpT7ers04LaIz7rUxrriDDkEZNLA86xsFseKQIPZbpNScr7hqDh
-	7ZwlAziEF6WZbj/YDvx3bFrW3P9FXN2a458vXM9q8EGk1Ye8edlglP/cJD5OdudeJe/w1L5N79V
-	z/zV/huAd6FbI6A9jZ3EJ8f5VEMBeiNL/p0qMsXyoD9F+dgopnmQpyM1TqQ9NZihLMgF9ekXYw6
-	G8ZObq97IDoQ/HhIbv3uTG9lwfURE0V35xCW4cYolgn+Z/Mnwzvu0d+oo0qJqP85aQxoUot8nKp
-	zzMzPkmTdhbgZXqT1L0eBdGV9inl5u/unXhmb6cQZL9JDgW4ibZumOlePutR6JNgkqMSW/GwmFq
-	MGHfghu+wBaaNXOw6I9+ENPrIlmfpGLGzPIIFcFM1zfe6IjwnMdYbBjD9bcTA+EWOkwEH2Iqaes
-	FPX/5FlBe8/CS+32MfzAo1fPUFmfB/xX6qMJWKpmUIsLnQ408du4FCtNmnfitBQQ80RfgUl+HIV
-	XCjoWS+Ol8ksu0Z5LvIdMapHFabzTxQhkR/bBCl/a/SlsXWaB3Gxg3qYgI9cJrzZvSA1GWe9MLI
-	kYGZgKT+W/vF69fEqfVIyTX3g1k1dbn5o2jOJtR4RPxs8RnRmYrnxCBWcE5kcNjim60xw/rCjk5
-	RvH4exCQYi0VBzylTSSTZYReFnkXIR/EY92y5wiCfkuYeT/iZdaWh8PXJ2T+ocwSX+jeMziBFlf
-	/iF6neIaz6/8IfL5EGSOdhjNblZAaSMsHtSSDsbPyI5thlqO9T0JIk2qlECySq/0+QyRm4lucZd
-	fs9q/6y7R/z+ayygJUnYYzmjqBFAPU1Y44fYwkDDifhsA9zs10Vv0kt
-X-Received: by 2002:a05:6a20:a10b:b0:425:b82d:8138 with SMTP id adf61e73a8af0-4282af6d52bmr3214111637.0.1797436227801;
-        Wed, 16 Dec 2026 07:50:27 -0800 (PST)
-Received: from end (ec2-13-237-147-153.ap-southeast-2.compute.amazonaws.com. [13.237.147.153])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae66ee7sm3318918a12.5.2026.12.16.07.50.24
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:50:27 -0800 (PST)
-From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MY8mclJG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0013A1F00936;
+	Wed, 16 Dec 2026 15:53:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436429;
+	bh=5ztTVBLG994O9c2hCa/ZH3pG4SWBYmF62xEE4SXRJS8=;
+	h=From:To:Cc:Subject:Date;
+	b=MY8mclJGrq7ElHbtClyDE5TP7coCbGQ1lLnxPk43BD5S6YIG4liVq052kIkKQq6+f
+	 9DfCflb+1VLu65oo9i0AHwtGO1ckoWGgPwylidyv/nXyCTVZqebv3luTJdKeoAq6r4
+	 EWaXCfLIbafH35askmTqgEuPeqd64fJKQ8UOCbnIBt/QYF85dbDYpql0JTwQ88FfWB
+	 M/+bn714HdxC5vhpcb4o16kz9Ad4xSb6haPeGJ9GlQzgcVt2WDG+84kq8P9NdF8h2f
+	 MyfZ2DsjxAd4MqfNktjjvZAPpGHSLFpCchBj7WVEsPDHfoW9PO22Fz9GyjbnU5dQAB
+	 1wqrHG5H2rLKg==
+From: Sasha Levin <sashal@kernel.org>
 To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
+Cc: Hannes Reinecke <hare@suse.de>,
+	linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org
-Subject: [PATCH 3/3] scsi: target: xcopy: Honour write protection of the destination LUN
-Date: Thu, 17 Dec 2026 02:50:09 +1100
-Message-ID: <20261216155009.93582-3-sujaltuladhar1231@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
-References: <20261216155009.93582-1-sujaltuladhar1231@gmail.com>
+Subject: [PATCH] scsi: target: iscsi: Fix sleeping in atomic context in SendTargets
+Date: Wed, 16 Dec 2026 10:53:47 -0500
+Message-ID: <20261216155347.895715-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -102,127 +59,330 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 2896c93811e3 ("scsi: target: Fix XCOPY NAA identifier
-lookup") EXTENDED COPY only looks up the second device among the LUNs
-mapped to the I_T nexus that sent the command. It does not look at
-whether that mapping is read-only.
+A SendTargets discovery request calls mutex_lock() in atomic context
+when a portal group has demo_mode_discovery set to 0 and
+generate_node_acls left at its default of 0.
+iscsit_build_sendtargets_response() walks the targets and their portal
+groups under the spinlocks tiqn_lock and tiqn->tiqn_tpg_lock, and for
+such a portal group it calls target_tpg_has_node_acl(), which takes the
+mutex acl_node_mutex. On kernels with CONFIG_DEBUG_ATOMIC_SLEEP such a
+request hits "BUG: sleeping function called from invalid context", and
+lockdep reports:
 
-When the command is received on the source LUN, the destination is
-found by target_xcopy_locate_se_dev_e4() and written with WRITE(16)
-pass-through commands. These are issued on the internal XCOPY session,
-so transport_lookup_cmd_lun() never checks them against the
-initiator's mapping. An initiator that has one LUN mapped read-write
-and another mapped read-only (write_protect=1) can therefore copy
-blocks from the first onto the second. A plain WRITE(16) to the second
-LUN fails with DATA PROTECT / WRITE PROTECTED.
+  [ BUG: Invalid wait context ]
+  7.4.0-rc7+ #1 Tainted: G        W
+  -----------------------------
+  iscsi_ttx/3334 is trying to lock:
+  ffff88810f468108 (&se_tpg->acl_node_mutex){....}-{4:4}, at: target_tpg_has_node_acl+0x27/0xd0 [target_core_mod]
+  other info that might help us debug this:
+  context-{5:5}
+  locks held by iscsi_ttx/3334: 2, on CPU#0:
+   #0: ffffffffc0099a78 (tiqn_lock){+.+.}-{3:3}, at: iscsit_build_sendtargets_response.constprop.0+0x24f/0x9d0 [iscsi_target_mod]
+   #1: ffff88810f46a170 (&tiqn->tiqn_tpg_lock){+.+.}-{3:3}, at: iscsit_build_sendtargets_response.constprop.0+0x3d4/0x9d0 [iscsi_target_mod]
+  [...]
+  Call Trace:
+   target_tpg_has_node_acl+0x27/0xd0 [target_core_mod]
+   iscsit_build_sendtargets_response.constprop.0+0x80d/0x9d0 [iscsi_target_mod]
+   iscsit_build_text_rsp+0xa4/0x880 [iscsi_target_mod]
+   iscsit_response_queue+0x6a1/0x1640 [iscsi_target_mod]
+   iscsi_target_tx_thread+0x3fc/0x710 [iscsi_target_mod]
+   kthread+0x35f/0x460
 
-When the command is received on the destination LUN, the parameter
-list is normally a data-out buffer and transport_lookup_cmd_lun()
-already fails the command for a read-only LUN. That check only looks at
-the data direction, though. Over iSCSI an initiator can send EXTENDED
-COPY with the READ bit instead of WRITE and the parameter list as
-immediate data. The command then passes the check, and the XCOPY
-worker parses the immediate data and copies onto the read-only LUN
-itself.
+If the mutex is contended, the TX thread can schedule while holding
+both spinlocks, and logins and other discovery requests spin on
+tiqn_lock meanwhile.
 
-Fail the command with WRITE PROTECTED when the destination is only
-mapped read-only to the initiator, and fail EXTENDED COPY that does not
-come with a data-out buffer.
+Any initiator that can open a discovery session triggers this once an
+administrator has set demo_mode_discovery to 0, which is the setting
+that hides targets from initiators without an ACL.
 
-The problem was found with Claude, an AI coding assistant, while
-testing EXTENDED COPY between LUNs with different access rights. It
-also helped write the fix and this changelog.
+All users of the two locks run in process context (configfs, the login
+thread and the TX thread) and none of them holds another spinlock when
+taking them, so turn both into mutexes. iscsit_add_tiqn() allocated its
+IDR entry under idr_preload(), which disables preemption; allocate with
+GFP_KERNEL under the mutex instead. Also drop the unused extern
+declaration of tiqn_lock in iscsi_target_util.c.
 
-Fixes: 2896c93811e3 ("scsi: target: Fix XCOPY NAA identifier lookup")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+Found with slockdep.
+
+Fixes: 403edd78a285 ("target: Convert se_tpg->acl_node_lock to ->acl_node_mutex")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Tested on v7.4-rc7 with fileio and iblock backstores. EXTENDED COPY
-onto a LUN mapped with write_protect=1 now fails with WRITE PROTECTED
-and the data is unchanged. Copies between read-write LUNs still work.
-I can send the reproducer off-list.
+ drivers/target/iscsi/iscsi_target.c      | 37 +++++++++++-------------
+ drivers/target/iscsi/iscsi_target_tpg.c  | 26 ++++++++---------
+ drivers/target/iscsi/iscsi_target_util.c |  1 -
+ include/target/iscsi/iscsi_target_core.h |  3 +-
+ 4 files changed, 32 insertions(+), 35 deletions(-)
 
- drivers/target/target_core_xcopy.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
-index 62d42944c..f248cda0c 100644
---- a/drivers/target/target_core_xcopy.c
-+++ b/drivers/target/target_core_xcopy.c
-@@ -68,6 +68,7 @@ static int target_xcopy_locate_se_dev_e4_iter(struct se_device *se_dev,
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 2b4956f46c132..02277d19ab70f 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -46,7 +46,7 @@
  
- static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
- 					const unsigned char *dev_wwn,
-+					bool write,
- 					struct se_device **_found_dev,
- 					struct percpu_ref **_found_lun_ref)
+ static LIST_HEAD(g_tiqn_list);
+ static LIST_HEAD(g_np_list);
+-static DEFINE_SPINLOCK(tiqn_lock);
++static DEFINE_MUTEX(tiqn_lock);
+ static DEFINE_MUTEX(np_lock);
+ 
+ static struct idr tiqn_idr;
+@@ -67,7 +67,7 @@ struct iscsi_tiqn *iscsit_get_tiqn_for_login(unsigned char *buf)
  {
-@@ -75,6 +76,7 @@ static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
- 	struct se_node_acl *nacl;
- 	struct se_lun *this_lun = NULL;
- 	struct se_device *found_dev = NULL;
-+	bool write_protected = false;
+ 	struct iscsi_tiqn *tiqn = NULL;
  
- 	/* cmd with NULL sess indicates no associated $FABRIC_MOD */
- 	if (!sess)
-@@ -94,12 +96,16 @@ static int target_xcopy_locate_se_dev_e4(struct se_session *sess,
+-	spin_lock(&tiqn_lock);
++	mutex_lock(&tiqn_lock);
+ 	list_for_each_entry(tiqn, &g_tiqn_list, tiqn_list) {
+ 		if (!strcmp(tiqn->tiqn, buf)) {
  
- 		rc = target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
- 		if (rc) {
--			if (percpu_ref_tryget_live(&this_lun->lun_ref))
-+			if (write && deve->lun_access_ro)
-+				write_protected = true;
-+			else if (percpu_ref_tryget_live(&this_lun->lun_ref))
- 				found_dev = this_dev;
- 			break;
+@@ -75,13 +75,13 @@ struct iscsi_tiqn *iscsit_get_tiqn_for_login(unsigned char *buf)
+ 			if (tiqn->tiqn_state == TIQN_STATE_ACTIVE) {
+ 				tiqn->tiqn_access_count++;
+ 				spin_unlock(&tiqn->tiqn_state_lock);
+-				spin_unlock(&tiqn_lock);
++				mutex_unlock(&tiqn_lock);
+ 				return tiqn;
+ 			}
+ 			spin_unlock(&tiqn->tiqn_state_lock);
  		}
  	}
- 	rcu_read_unlock();
-+	if (write_protected)
-+		return -EROFS;
- 	if (found_dev == NULL)
- 		goto err_out;
+-	spin_unlock(&tiqn_lock);
++	mutex_unlock(&tiqn_lock);
  
-@@ -258,13 +264,13 @@ static int target_xcopy_parse_target_descriptors(struct se_cmd *se_cmd,
- 	switch (xop->op_origin) {
- 	case XCOL_SOURCE_RECV_OP:
- 		rc = target_xcopy_locate_se_dev_e4(se_cmd->se_sess,
--						xop->dst_tid_wwn,
-+						xop->dst_tid_wwn, true,
- 						&xop->dst_dev,
- 						&xop->remote_lun_ref);
- 		break;
- 	case XCOL_DEST_RECV_OP:
- 		rc = target_xcopy_locate_se_dev_e4(se_cmd->se_sess,
--						xop->src_tid_wwn,
-+						xop->src_tid_wwn, false,
- 						&xop->src_dev,
- 						&xop->remote_lun_ref);
- 		break;
-@@ -280,6 +286,10 @@ static int target_xcopy_parse_target_descriptors(struct se_cmd *se_cmd,
- 	 * 0x0d/0x02 - COPY_TARGET_DEVICE_NOT_REACHABLE to request the
- 	 * initiator to fall back to normal copy method.
- 	 */
-+	if (rc == -EROFS) {
-+		*sense_ret = TCM_WRITE_PROTECTED;
-+		goto out;
-+	}
- 	if (rc < 0) {
- 		*sense_ret = TCM_COPY_TARGET_DEVICE_NOT_REACHABLE;
- 		goto out;
-@@ -897,6 +907,12 @@ sense_reason_t target_do_xcopy(struct se_cmd *se_cmd)
- 				se_cmd->data_length, XCOPY_HDR_LEN);
- 		return TCM_PARAMETER_LIST_LENGTH_ERROR;
+ 	return NULL;
+ }
+@@ -129,29 +129,26 @@ struct iscsi_tiqn *iscsit_add_tiqn(unsigned char *buf)
+ 	INIT_LIST_HEAD(&tiqn->tiqn_list);
+ 	INIT_LIST_HEAD(&tiqn->tiqn_tpg_list);
+ 	spin_lock_init(&tiqn->tiqn_state_lock);
+-	spin_lock_init(&tiqn->tiqn_tpg_lock);
++	mutex_init(&tiqn->tiqn_tpg_lock);
+ 	spin_lock_init(&tiqn->sess_err_stats.lock);
+ 	spin_lock_init(&tiqn->login_stats.lock);
+ 	spin_lock_init(&tiqn->logout_stats.lock);
+ 
+ 	tiqn->tiqn_state = TIQN_STATE_ACTIVE;
+ 
+-	idr_preload(GFP_KERNEL);
+-	spin_lock(&tiqn_lock);
++	mutex_lock(&tiqn_lock);
+ 
+-	ret = idr_alloc(&tiqn_idr, NULL, 0, 0, GFP_NOWAIT);
++	ret = idr_alloc(&tiqn_idr, NULL, 0, 0, GFP_KERNEL);
+ 	if (ret < 0) {
+ 		pr_err("idr_alloc() failed for tiqn->tiqn_index\n");
+-		spin_unlock(&tiqn_lock);
+-		idr_preload_end();
++		mutex_unlock(&tiqn_lock);
+ 		kfree(tiqn);
+ 		return ERR_PTR(ret);
  	}
-+	/*
-+	 * Without a data-out buffer the write protection check in
-+	 * transport_lookup_cmd_lun() did not apply to this command.
-+	 */
-+	if (se_cmd->data_direction != DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
+ 	tiqn->tiqn_index = ret;
+ 	list_add_tail(&tiqn->tiqn_list, &g_tiqn_list);
  
- 	xop = kzalloc_obj(struct xcopy_op);
- 	if (!xop)
+-	spin_unlock(&tiqn_lock);
+-	idr_preload_end();
++	mutex_unlock(&tiqn_lock);
+ 
+ 	pr_debug("CORE[0] - Added iSCSI Target IQN: %s\n", tiqn->tiqn);
+ 
+@@ -188,10 +185,10 @@ void iscsit_del_tiqn(struct iscsi_tiqn *tiqn)
+ 
+ 	iscsit_wait_for_tiqn(tiqn);
+ 
+-	spin_lock(&tiqn_lock);
++	mutex_lock(&tiqn_lock);
+ 	list_del(&tiqn->tiqn_list);
+ 	idr_remove(&tiqn_idr, tiqn->tiqn_index);
+-	spin_unlock(&tiqn_lock);
++	mutex_unlock(&tiqn_lock);
+ 
+ 	pr_debug("CORE[0] - Deleted iSCSI Target IQN: %s\n",
+ 			tiqn->tiqn);
+@@ -3356,7 +3353,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 		text_ptr += 1;
+ 	}
+ 
+-	spin_lock(&tiqn_lock);
++	mutex_lock(&tiqn_lock);
+ 	list_for_each_entry(tiqn, &g_tiqn_list, tiqn_list) {
+ 		if ((cmd->cmd_flags & ICF_SENDTARGETS_SINGLE) &&
+ 		     strcmp(tiqn->tiqn, text_ptr)) {
+@@ -3365,7 +3362,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 
+ 		target_name_printed = 0;
+ 
+-		spin_lock(&tiqn->tiqn_tpg_lock);
++		mutex_lock(&tiqn->tiqn_tpg_lock);
+ 		list_for_each_entry(tpg, &tiqn->tiqn_tpg_list, tpg_list) {
+ 
+ 			/* If demo_mode_discovery=0 and generate_node_acls=0
+@@ -3403,7 +3400,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 
+ 					if ((len + payload_len) > buffer_len) {
+ 						spin_unlock(&tpg->tpg_np_lock);
+-						spin_unlock(&tiqn->tiqn_tpg_lock);
++						mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 						end_of_buf = 1;
+ 						goto eob;
+ 					}
+@@ -3432,7 +3429,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 
+ 				if ((len + payload_len) > buffer_len) {
+ 					spin_unlock(&tpg->tpg_np_lock);
+-					spin_unlock(&tiqn->tiqn_tpg_lock);
++					mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 					end_of_buf = 1;
+ 					goto eob;
+ 				}
+@@ -3448,7 +3445,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 			}
+ 			spin_unlock(&tpg->tpg_np_lock);
+ 		}
+-		spin_unlock(&tiqn->tiqn_tpg_lock);
++		mutex_unlock(&tiqn->tiqn_tpg_lock);
+ eob:
+ 		if (end_of_buf) {
+ 			*completed = false;
+@@ -3458,7 +3455,7 @@ iscsit_build_sendtargets_response(struct iscsit_cmd *cmd,
+ 		if (cmd->cmd_flags & ICF_SENDTARGETS_SINGLE)
+ 			break;
+ 	}
+-	spin_unlock(&tiqn_lock);
++	mutex_unlock(&tiqn_lock);
+ 
+ 	cmd->buf_ptr = payload;
+ 
+diff --git a/drivers/target/iscsi/iscsi_target_tpg.c b/drivers/target/iscsi/iscsi_target_tpg.c
+index 99772364c88ef..3fee9681398b8 100644
+--- a/drivers/target/iscsi/iscsi_target_tpg.c
++++ b/drivers/target/iscsi/iscsi_target_tpg.c
+@@ -128,7 +128,7 @@ struct iscsi_portal_group *iscsit_get_tpg_from_np(
+ 	struct iscsi_portal_group *tpg = NULL;
+ 	struct iscsi_tpg_np *tpg_np;
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	list_for_each_entry(tpg, &tiqn->tiqn_tpg_list, tpg_list) {
+ 
+ 		spin_lock(&tpg->tpg_state_lock);
+@@ -144,13 +144,13 @@ struct iscsi_portal_group *iscsit_get_tpg_from_np(
+ 				*tpg_np_out = tpg_np;
+ 				kref_get(&tpg_np->tpg_np_kref);
+ 				spin_unlock(&tpg->tpg_np_lock);
+-				spin_unlock(&tiqn->tiqn_tpg_lock);
++				mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 				return tpg;
+ 			}
+ 		}
+ 		spin_unlock(&tpg->tpg_np_lock);
+ 	}
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	return NULL;
+ }
+@@ -237,12 +237,12 @@ int iscsit_tpg_add_portal_group(struct iscsi_tiqn *tiqn, struct iscsi_portal_gro
+ 	tpg->tpg_state	= TPG_STATE_INACTIVE;
+ 	spin_unlock(&tpg->tpg_state_lock);
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	list_add_tail(&tpg->tpg_list, &tiqn->tiqn_tpg_list);
+ 	tiqn->tiqn_ntpgs++;
+ 	pr_debug("CORE[%s]_TPG[%hu] - Added iSCSI Target Portal Group\n",
+ 			tiqn->tiqn, tpg->tpgt);
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	return 0;
+ err_out:
+@@ -283,10 +283,10 @@ int iscsit_tpg_del_portal_group(
+ 	tpg->tpg_state = TPG_STATE_FREE;
+ 	spin_unlock(&tpg->tpg_state_lock);
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	tiqn->tiqn_ntpgs--;
+ 	list_del(&tpg->tpg_list);
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	pr_debug("CORE[%s]_TPG[%hu] - Deleted iSCSI Target Portal Group\n",
+ 			tiqn->tiqn, tpg->tpgt);
+@@ -331,11 +331,11 @@ int iscsit_tpg_enable_portal_group(struct iscsi_portal_group *tpg)
+ 	tpg->tpg_state = TPG_STATE_ACTIVE;
+ 	spin_unlock(&tpg->tpg_state_lock);
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	tiqn->tiqn_active_tpgs++;
+ 	pr_debug("iSCSI_TPG[%hu] - Enabled iSCSI Target Portal Group\n",
+ 			tpg->tpgt);
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	return 0;
+ 
+@@ -374,11 +374,11 @@ int iscsit_tpg_disable_portal_group(struct iscsi_portal_group *tpg, int force)
+ 	if (!tiqn || (tpg == iscsit_global->discovery_tpg))
+ 		return 0;
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	tiqn->tiqn_active_tpgs--;
+ 	pr_debug("iSCSI_TPG[%hu] - Disabled iSCSI Target Portal Group\n",
+ 			tpg->tpgt);
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	return 0;
+ }
+@@ -423,7 +423,7 @@ static bool iscsit_tpg_check_network_portal(
+ 	struct iscsi_np *np;
+ 	bool match = false;
+ 
+-	spin_lock(&tiqn->tiqn_tpg_lock);
++	mutex_lock(&tiqn->tiqn_tpg_lock);
+ 	list_for_each_entry(tpg, &tiqn->tiqn_tpg_list, tpg_list) {
+ 
+ 		spin_lock(&tpg->tpg_np_lock);
+@@ -440,7 +440,7 @@ static bool iscsit_tpg_check_network_portal(
+ 		if (match)
+ 			break;
+ 	}
+-	spin_unlock(&tiqn->tiqn_tpg_lock);
++	mutex_unlock(&tiqn->tiqn_tpg_lock);
+ 
+ 	return match;
+ }
+diff --git a/drivers/target/iscsi/iscsi_target_util.c b/drivers/target/iscsi/iscsi_target_util.c
+index c1888c42afdd5..f91457df88c91 100644
+--- a/drivers/target/iscsi/iscsi_target_util.c
++++ b/drivers/target/iscsi/iscsi_target_util.c
+@@ -29,7 +29,6 @@
+ #include "iscsi_target.h"
+ 
+ extern struct list_head g_tiqn_list;
+-extern spinlock_t tiqn_lock;
+ 
+ int iscsit_add_r2t_to_list(
+ 	struct iscsit_cmd *cmd,
+diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
+index 5cc688b3f7d14..4e2ddfdeddb0c 100644
+--- a/include/target/iscsi/iscsi_target_core.h
++++ b/include/target/iscsi/iscsi_target_core.h
+@@ -871,7 +871,8 @@ struct iscsi_tiqn {
+ 	struct list_head	tiqn_list;
+ 	struct list_head	tiqn_tpg_list;
+ 	spinlock_t		tiqn_state_lock;
+-	spinlock_t		tiqn_tpg_lock;
++	/* protects tiqn_tpg_list, tiqn_ntpgs and tiqn_active_tpgs */
++	struct mutex		tiqn_tpg_lock;
+ 	struct se_wwn		tiqn_wwn;
+ 	struct iscsi_wwn_stat_grps tiqn_stat_grps;
+ 	int			tiqn_index;
 -- 
-2.47.3
+2.53.0
 
