@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402410;
-	b=k9P7rAXhLFQS1g36QX5bInaTGfMAuvZn9PWvfqAPA//F5XHN3aKlr/0HNJSNbRDV6Byq
-	 IAhtHwzhjFNqW+9wQRBY7swJUa+FR5yWTOxnNOpRqEpIjKirtziBlkRXGDWY0ZAhOkkLP
-	 sii/BtX81DZkrOF5nezkS9zAt/Yf4yaXPuAFfhF2dDDrysf+f/2r3C1v2jSucGJXOIrbf
-	 bzSyGQxGohP82VwCScSbFHhJ/1lw6K6+CMzNWWXNlEDBA7I9ox7t5COxWAfuNrbF2Deeh
-	 gJkO3yXK12VE41Yfp0ELe2wQiyKNDCw8db5tcWa/QAaYOpGN2YIsM4xrKu4O8gT7TNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402410;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=whIGng6YeZ7l7OImoIyhhtFOhEg2FY04TjUzDVHhYLw=;
-	b=vMsEN99nl3vDwZRuXC3PhajempPpPmnAnnvozCnio7TzTdb+WnLLsoi1H4H+J9rDwm0V
-	 x/gczYHHtwa/c9LxtXqH+uRCi8r/pbzVs3m8OxcJYOhxdXfM0dvfFENHxs0YM5GJKw13V
-	 A4geGd0ucfdZdEJ7tydNYtVrbg/wde7gamlXf1xaaes4lTGdVb/5Ilgj4rDg+NX4i8uje
-	 vDBPSN2LDhXNx2vSANHYAwRSXj/EhUGuI3MdtR8OIbYv8b023jzROWjhIXlExrfqVwzpR
-	 gIRjORDc5OH2sL4/3ALMH6W5bUxVGrOkgfXMDGE4pd2IKtAd72bUYtPHg7jEq5D/ZeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPhHT5f+;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797407773;
+	b=y++P9DFndGfPokX4JixDm4vSg0OZDspz5EoiATz12FvBx2cgPIWDrz+eHtmenBGlPDHH
+	 RQGRr/Sd6GM3ok8Jo4WwWRCA3Izad36oMx3QBXkT+fwD7N5JEkEK2c3RqaIfhvimVVhYO
+	 aItqMb1AN/boT3Opu8V60wkeaupw3qXf9tZqKl9rt4TB+UjlYtZ7jJ6ecazr+Azhns0fo
+	 gfbw2pRHhFMqI1F5/+6o0bZSHA6pJe58CAkqKlks9C7iygBTSBV1uB9CkmGrvITMGpVeX
+	 IlfGoOaQrBRsCjVcJAiGSQWgpRluudJssC6qPuggAQjgKJyx3FiGaC7b9q9jX6adNjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407773;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
+	b=Ze5/VOofa0YmJMhLkdmEtVw0l26ggDIUFPwOQWNMFJwdK3+6k9nlvyC8NJ2x36MRAxx9
+	 +7mZ0P2Bn2ipEnGpCOJrAxdVoyLNrKWOYLwdSa/EAizh7S259US9oXZVTQwii/m6T35Q7
+	 Si8OTQ7I+FYITby9YHYD8aDHG9TQ3ujz5FjfhbHN34LE6RVstMOz2OiYHpfa9Jdla6qu9
+	 e+gz6se4MSsPmEx34DBbIjDnr6NlIqeKBZVOFhQLbv+L/77A/3Bca+UfHyuH5btX8Foy3
+	 5YGbcO+hR5PJikxVsXvBkE+p2Cym8cgpclINdVGvenP/JpSkj8f2ePHTaiUoMFDVa/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/VaRVIo";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3711606A31D;
-	Wed, 16 Dec 2026 06:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02570606A31D;
+	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPhHT5f+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2741F00936;
-	Wed, 16 Dec 2026 06:26:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/VaRVIo
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797407772;
+	b=CnCQiRcggnAF6sqsGCz+8VAj9ZCqe3ATQ35ZSfje5j6V/ezVYE3zdNakJK8kQAuejA4d
+	 kE26aq6Z9U6FUSbblbvO7hNUAph+y1bFtyv8gZ9IZVdNzajuLwFtTMcSVSaXfkHwnzcso
+	 FqnsQ5JMYNRi7I3SDXjyi8RrVsBYsGXN8MEJ8qV2qJJ9PU4/mBsSMatbJvGPACZajh0a+
+	 7mHrv/6tdKtjQpVwWhTljY34tr8AM3+wphlr8QOiZneKpwGRLoL2o6Tmq/1mw/i+AaiBv
+	 LwHVBwNx8KVQ7w/iGxifh5Q8MLJUazkJjzTR2PNut1iOwIkOsdZxceMUGxlcgGJc0Wg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797407772;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
+	b=amtxPeXblmf2Ocs9Sdljgxf0HUMlBlG9ubhpF8ozK5Dct68myI7eZOHmejkbMRwfMscY
+	 bbenMkgrlhLnmI/KFSi3NZfctS6jKQVM+8oCBR/M1hiyu9bgXhkac3qSRJ/BPiaEk223M
+	 INAdIwxntcQGcoXAgPdQGa35VYh93PvPxraAXdUmv+CQrbcRyY0fxNHmXgX2nfTi6x3SC
+	 JAGDpMZyRF12rBREaJo1TjXLlHcS3AXbsW0cpN3gmQWsc6RcgnBn4/gjrp7+LbgNNFvOE
+	 yRELo+fX+tIGnSqUrgTGMooCxSeQpo3kzFjZLYPvHN1qJOsT6go8izcL5ERiqDkUUCw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 46DE71F01562;
+	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797402409;
-	bh=whIGng6YeZ7l7OImoIyhhtFOhEg2FY04TjUzDVHhYLw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nPhHT5f+m52zvw9b0xXBw5t94hQ5xwSzlvv1P8Den7Sao5URo/U6bJ3aYQtxqGzCz
-	 itUlN9jwBkoQ5l/ct5HvngTML8iWvttkcPwMlkyT95au+XL+/nJ7MojI/TdgbKilPq
-	 DkXDbCMYyb9dHp/4VuJtanG0jVN8liWY/QjhI/T3edy1T/q0oyHniKN/aoj2WacGSl
-	 M/iu4uCj5R8g/EdanidvdUwMfiG0ob68xZQIaEqYMCxKQ42KzV30JhvAG0rAbUA1jr
-	 HmG3kjoDuzt8UeYlOko3RTT4T3hdM1kYX9YOXR6G/BBEA3A+QUlf9uRNN6pXqCrf4m
-	 AoGB3qGagyTzg==
-Message-ID: <sashiko-outbox-272306@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] vhost-scsi: reject misaligned T10 PI segments
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Paulneja <paulnejaoff@gmail.com>
-Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261216061103.2950294-2-paulnejaoff@gmail.com>
-References: <20261216061103.2950294-1-paulnejaoff@gmail.com>
- <20261216061103.2950294-2-paulnejaoff@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797407772;
+	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=A/VaRVIo7QNR5nMnrdyfIsyxgK9MsIuGV03av+VJQgbym/qNpCi2UOl+pkDK4Ex2G
+	 FdLi6/r1PCoL24C45G0TEV8OWmXVMl+wrOHYicTzMVGSONM/ym7AxKWI/yWwgcSzZ+
+	 Iuie0zObXrKQLWj258Wfltn9usMm0MH+wiHt4Xf5eBMzi3LQ+IXKnewFkMSuk9kzzH
+	 MzanzDFgbHJo6wMJqxdkV+4b5Vrl9l9Z60a9CXxWhVibnZe2F1TBbjucp2SscWiGWF
+	 0RC5Px+8x7geXhthtg1KOdSEW+Lui9Digz6u770+YD1uQVhP31bnBL1Wj8L5NvygnT
+	 EaxjeKT939FTQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9C72854558;
+	Wed, 16 Dec 2026 07:56:11 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: target: tcm_loop: Suppress sysfs bind/unbind and
+ clear tl_hba->sh
+Date: Wed, 16 Dec 2026 15:56:10 +0800
+Message-ID: <20261216075610.631-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -61,88 +89,81 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:26:45 +0000
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797407770; l=2528;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=Vhr4basa59183/hUamKyn5/6PYUY3LL7NHEP+hm7IMw=;
+ b=xYucsJm/qdt3Ov1YNKVQpOF0mAwP08JFhGx5qGVRg3b684nV0et6MLrd/tbJUcr9OHTN/U0nD
+ 9brJYG7GofiDgCMpFri0aSTbX1DQ4yLRZUUo5Yir9Lnpbjr9djMA+es
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] vhost-scsi: rejecting unaligned PI segments breaks
-  VIRTIO_F_ANY_LAYOUT
-- [Medium] vhost-scsi: -EINVAL from vhost_scsi_map_to_sgl() leaks
-  virtqueue descriptor
---
+From: Bin Luo <luob87709@gmail.com>
 
-commit 4449c196210c53009e88f9373568406183df5fbe
-Author: Paulneja <paulnejaoff@gmail.com>
+tcm_loop virtual adapter devices (tcm_loop_adapter_*) are created and
+owned by configfs (tcm_loop_make_scsi_hba() / tcm_loop_drop_scsi_hba()),
+and configfs callbacks (tcm_loop_tpg_address_show(), tcm_loop_port_link(),
+tcm_loop_port_unlink(), and tcm_loop_drop_scsi_hba()) expect tl_hba->sh
+to remain valid until the HBA is dropped via configfs.
 
-vhost-scsi: reject misaligned T10 PI segments
+Because tcm_loop_driverfs does not set .suppress_bind_attrs = true,
+writing an adapter name to /sys/bus/tcm_loop_bus/drivers/tcm_loop/unbind
+invokes tcm_loop_driver_remove(), which removes and frees tl_hba->sh via
+scsi_remove_host() and scsi_host_put() without clearing tl_hba->sh while
+the configfs HBA, TPGs, and linked LUNs remain active.  Subsequent
+configfs operations immediately dereference the freed Scsi_Host:
 
-This commit adds an alignment check in vhost_scsi_map_to_sgl() to reject
-protection information segments whose offset or length is not a multiple
-of sizeof(struct t10_pi_tuple).
+  BUG: KASAN: use-after-free in tcm_loop_tpg_address_show+0x105/0x130
+  Read of size 4 at addr ffff88800dfb03dc by task busybox/102
+   tcm_loop_tpg_address_show+0x105/0x130
+   configfs_read_iter+0x309/0x5b0
+   vfs_read+0x6c8/0xb70
+  The buggy address belongs to the physical page:
+   page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
+   page_type: f0(buddy)
 
-> diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-> index 8beeff06a7a72..9c756a6ea4c40 100644
-> --- a/drivers/vhost/scsi.c
-> +++ b/drivers/vhost/scsi.c
+Unlinking a previously linked LUN after sysfs unbind also dereferences the
+freed tl_hba->sh in scsi_device_lookup() and leaks tl_tpg_port_count,
+preventing subsequent nexus teardown.
 
-[ ... ]
+Set .suppress_bind_attrs = true on tcm_loop_driverfs so userspace cannot
+unbind the virtual SCSI host behind configfs's back, and clear tl_hba->sh
+in tcm_loop_driver_remove() so it is never left dangling after the host
+is released.
 
-> @@ -876,6 +877,13 @@ vhost_scsi_map_to_sgl(struct vhost_scsi_cmd *cmd,
-> =20
->  	while (bytes) {
->  		n =3D min_t(unsigned int, PAGE_SIZE - offset, bytes);
-> +		/*
-> +		 * sbc_dif_generate()/sbc_dif_verify() expect every PI entry to
-> +		 * hold whole 8-byte tuples, so reject segments that split one.
-> +		 */
-> +		if (is_prot &&
-> +		    ((offset | n) & (sizeof(struct t10_pi_tuple) - 1)))
-> +			goto revert_iter_extract_pages;
+Fixes: 3703b2c5d041 ("[SCSI] tcm_loop: Add multi-fabric Linux/SCSI LLD fabric module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/target/loopback/tcm_loop.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[Severity: Medium]
-Does rejecting non-8-byte-aligned PI segments break VIRTIO_F_ANY_LAYOUT
-guests?
+diff --git a/drivers/target/loopback/tcm_loop.c b/drivers/target/loopback/tcm_loop.c
+index d29830b..983b4c0 100644
+--- a/drivers/target/loopback/tcm_loop.c
++++ b/drivers/target/loopback/tcm_loop.c
+@@ -93,6 +93,7 @@ static const struct bus_type tcm_loop_lld_bus = {
+ static struct device_driver tcm_loop_driverfs = {
+ 	.name			= "tcm_loop",
+ 	.bus			= &tcm_loop_lld_bus,
++	.suppress_bind_attrs	= true,
+ };
+ /*
+  * Used with root_device_register() in tcm_loop_alloc_core_bus() below
+@@ -344,6 +345,7 @@ static void tcm_loop_driver_remove(struct device *dev)
+ 	sh = tl_hba->sh;
+ 
+ 	if (sh) {
++		tl_hba->sh = NULL;
+ 		scsi_remove_host(sh);
+ 		scsi_host_put(sh);
+ 	}
+-- 
+2.43.0
 
-VHOST_SCSI_FEATURES advertises VIRTIO_F_ANY_LAYOUT and VIRTIO_F_VERSION_1,
-allowing a guest to pack the header and PI buffer in one descriptor.
-struct virtio_scsi_cmd_req_pi is 59 bytes and struct virtio_scsi_cmd_resp
-is 108 bytes, so packing either leaves prot_iter at a misaligned offset.
 
-The VirtIO SCSI spec also does not require 8-byte alignment for PI buffers
-(alignof(struct t10_pi_tuple) is 4).  Unlike the data path in
-vhost_scsi_mapal(), which falls back to vhost_scsi_copy_iov_to_sgl() on
--EINVAL, the protection path has no bounce-copy fallback and fails I/O.
 
-[Severity: Medium]
-Will returning -EINVAL here leak the virtqueue descriptor in
-vhost_scsi_handle_vq()?
-
-In vhost_scsi_mapal(), -EINVAL from the protection SGL mapping is returned
-directly to vhost_scsi_handle_vq(), overwriting its default ret =3D -EIO and
-jumping to err:.  At err:, -EINVAL is reserved for an invalid response
-buffer from vhost_scsi_chk_size(), so none of the response branches match:
-
-drivers/vhost/scsi.c:vhost_scsi_handle_vq() {
-    ...
-		if (ret =3D=3D -ENXIO)
-			break;
-		else if (ret =3D=3D -EIO) {
-			vhost_scsi_send_bad_target(vs, vq, &vc, TYPE_IO_CMD);
-			vhost_scsi_log_write(vq, vq_log, log_num);
-		} else if (ret =3D=3D -ENOMEM) {
-			vhost_scsi_send_status(vs, vq, &vc,
-					       SAM_STAT_TASK_SET_FULL);
-			vhost_scsi_log_write(vq, vq_log, log_num);
-		}
-    ...
-}
-
-Because vhost_add_used_and_signal() is never called, the descriptor stays
-uncompleted until device reset and the guest command hangs until timeout.
-Returning -EIO (or converting -EINVAL to -EIO in vhost_scsi_mapal() when
-not bounce-copying) would send a bad-target response and complete the
-descriptor.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216061103.2950=
-294-1-paulnejaoff@gmail.com?part=3D1
