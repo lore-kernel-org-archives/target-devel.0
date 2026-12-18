@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597035;
-	b=bOoJUY+cPlOP576zm5JzO6CxM8HsTn5UvIVdhBzdqrHf2eLrrkwsqlFJEgefhup4yjS6
-	 aRNSfIFg31Z8da2fHbNceJpTpSOU8pWcINHG4Rr8Tzi5A0VljY1u4jnjCfdRWEXVF5MXb
-	 LgTlG/F1Q71H+9ZPGxI/SOO/yftddlkiE/9USP9X0ggEHUGfvFUviXDuGQ1jsB9nHuE1c
-	 zVryD3C/FSkQKTQKdefw46xs5uj6i/IXZvLrb36bK+WjhEWjwDxjE4dRP72QPV/CRYFgj
-	 xgPxIb2Qmr8CblsHz+PpoctuCZeDSYOSK2+p45QbzyQkkk51gG1kj9DYIM1mmdpcYpg==
+	t=1797597826;
+	b=FHBgPhAgZBCUUvqDSTwjEJwpKRKCSyLWpqnGir8sb1VolC/7UH3TdTVRlo7GT+3/W17k
+	 pkBBf6IyZleK11oJMW/giv8FKSU9gG/As+6knSBxwTv1uvYrndfjqLj8X0unVBRiF1wpI
+	 anPgqoUdcjWwAZwBJR3LNlGJlgAcOPmTSfwI6tjwQ1wbv/az4xww1I4ueh5co43aXmzII
+	 y3UnwOheOQY2uVJv2+JGZ0jgvS2YM0Nc0an2JLXQaBbwgWRPJ9VqgZY0E95H61iAMs0RC
+	 8O8FUaDh23lDAjDFv56jeZwIGyniXshIBa73jHJXqbnXNLEhajOdCm//ip1JpPRIgng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597035;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-	b=tBZ0MihlUOIJRvjRyhpGDu3VGnJxOzWjVKV0EgX7+GB2cIccvysDVAxwey7vMPRnpeQt
-	 hZAqCaqDIaDu3OZUWttYVJ2E6u7zUzoLc0VMDJXH7Ax7kuugaDC/ExS7JLuobgjpymKT1
-	 Lkw8FhMTWTR2Mt0r3daHcGrSSoyhNOUlQGidJeuyBTEOf1umyWIQaGrmhf8d97BO2FJSH
-	 vSH+oEWFRvuTmMNAhyHnMQI7XOI78mhAWO7zZRVsAFtaQ4V5v9Tf+iOL2VTCJOsHSsi+7
-	 wn0E0D7OjzH5Y1NWS5d1FwK/sc0XmKMi3+spMQNBpimjFZwwoNtnnOlvXso3h/Tj2bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597826;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mfAB3hE6FWqk3uB4CRbgUbR8ZWVJ12pNX3kRYKxP+IE=;
+	b=S6KShgYKQ7HD4KeUxg7Wc3xK+3/MiZKt6uV9KOlYO7bBOGAgVQXvgpVvTM+rVlPReIpi
+	 0X3yvUkXumsrKTqustA+QE3T322lNRwJ8KyF/jH4NLj3MJa0H70oQwlDY3/xqq9eNv8Kd
+	 Tz6Ik4WAoGe8CzVxfNCqmHB/Kr8F8eGg67VmHJX8guxa8D7iWoCO8L4vt73lWaoQ4g9aZ
+	 spbUX81LdYCfOr736DcSLQarajJTjh7fH5Oy5PuAKfl5+RsbGBHoCM7UVI/QAW6t8X4on
+	 E8THJeNOh2aT752v53oC235T6Cg/9aeoVjDtqjwO9MGVqELg2lB+EEqQjH5HyUb/4Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cb1jZFTZ;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqZ1Tkh9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70444606A331
-	for <target-devel@vger.kernel.org>; Fri, 18 Dec 2026 12:30:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70444606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CF9606A686;
+	Fri, 18 Dec 2026 12:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cb1jZFTZ
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso1062022a12.0
-        for <target-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:30:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797597035; x=1798201835; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-        b=Cb1jZFTZfD4wIqumj5o9rX1xeJ99F72HZDmNA6Lw7oJSjymU5FA82RmFX3KMwi2X/b
-         sRqERO6rgyCm0/8di/ycBi2lMtUVY02QKuY2B4WQRhslXVvi5jBs93J3hizndAUPwgIu
-         rL9lI1MjsksZzEoQ/VYLE8TmWEGFdYEs1ihl0zD5yms0qkmdv+BR5gIp3JB6kt0gqDpC
-         jlhsxev7mwwF3iZZoEF42NUpXWJJ9PgQ4cI5Bl3NC51yJMuwuGXpB6jY4NwS4gfe2jRl
-         /wvpLlxnVY/0Y7ngUjzP4ufcNAlE9zXncbIYsNGQs0CQdKyWQpYu9kSfVRLxJe6rOmGi
-         vQug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797597035; x=1798201835;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1MZ1CXaRpl+De4J8Opnx9OQEnz8UeGC78OSUslZ2Zmg=;
-        b=p80NCaGiMstYMI14QQPP0KLSrXaJrC08w4n1KkTiBfN7TDhpm20lElF4YqAirpthpK
-         sT2ocKNXm2oBZ1QjVrluUk/jz5RNIv9FKofJKp2FEJrkFaTyP2HhC8LGaptdESjC/moe
-         Y3zJns4FfzOpp3loGE7Nj60RaR5ckch9ifrDpLoj2DHrQmrews/78c1+fJwKbhXgx4ku
-         XDWMIBw6bar2zetIF176h3UJN9EdTJ3pDiKCLYfrgWjtSeX/HH8klRYHsaFM9uVlgZnJ
-         xVpqtSNHumIhLjZCpHOGzBRSWIiN8iSGm/7oWsD20ucQBje4ZDhIRUNqvHc4oMDXg8CO
-         r1Sg==
-X-Forwarded-Encrypted: i=1; AL+hErHzyMuWa1LJo/+seMlMHI1FFxUtVcp4Kwaj/G+9VziL+UvQkzCrsuXCFCvo1CZThvwK3W53dHRo7/6WOSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh1+NOHKE91iRrO6bgRtXGMfUfWzw4tJrTYS3WvY58SYuncGmV
-	FPz3dKkdIh9wOSVcTD7o3yh8xJKncNkL31antaBIJlzKfYE3ZP552w3T
-X-Gm-Gg: AZFdTZdUBVNGpS8El/QtwbPAJmQ2qeh20cozbeOv9oy4Cm54oKBz8BC34kSKGTQb4Qs
-	6rvPcLHhMwlz5zvBpWXNOFYuhxaazSQITHx1ACLy16TygFrwpmDeqkVUN51yrgJ0KmeOCkskUnb
-	K0uk6jmsnOMssUMk6mputVOtohEworPRf7euI1kOjFdDVTpCMEx4IHE0I5PCA99/0oW33f0/5lr
-	9oSF76i+V05OICYuOsF/hloUPfeMF/iMEPNpIk2ELi8ixh8BtdLee0v1wx8Ov6tiFqJgJy2zv/E
-	vWblEPf3LK3uwbQowAxvCjyk+mTanUgZE0m9Q4051KiAf6ZwJXdJPboJ1LebXni0OfPAgvOE6hh
-	ktqM6VQjzd+37MQIffhLV+9mm+hcGUQShmAQVxBBYoNjagBFlg2SDrzBbtJEE+Kufbf9/qnnBC4
-	sCAa7Xy4yX4HIj+9SrtpRyJ8dEskjNpb++gOMQMSHPTQ118iaRp1eEXYDP1A8zXeJ17ARqW36ru
-	NixPxJ9v8pOE1UUhB1B3K2m3wnEVwelDZxp5Ol8SFJelS1aIny+cGWWvMi4wvXkiA08u/ASCS3D
-	Gg/VpSAHoUGjnMToj7KhJlEvbNPs/YqkuCwqajwc+7wzFkDTRrTYoBIXgYBc9d/0f9xe8rVVep/
-	PD3brsybz2kwAh4V7hC2I1+Am9oIIaIcvu7CPF4qIjc3WMnygzI8eAN3W/RZPvaDtCo+0VRQdMK
-	4DklC908TIhZzoC3ppx4lBGD6RWUAuKTwLBI9j8AwMhDnwe5WwdTfCEX3aSI7AStTW
-X-Received: by 2002:a17:90b:264e:b0:3b3:cae0:2b68 with SMTP id 98e67ed59e1d1-3b9702a2162mr4193117a91.48.1797597034658;
-        Fri, 18 Dec 2026 04:30:34 -0800 (PST)
-Received: from end ([113.199.229.162])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm22182358a91.11.2026.12.18.04.30.32
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 04:30:34 -0800 (PST)
-From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH v2] scsi: target: core: Reject a data buffer with no data direction
-Date: Fri, 18 Dec 2026 23:30:26 +1100
-Message-ID: <20261218123026.88326-1-sujaltuladhar1231@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqZ1Tkh9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07ACB1F000D9;
+	Fri, 18 Dec 2026 12:43:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797597826;
+	bh=mfAB3hE6FWqk3uB4CRbgUbR8ZWVJ12pNX3kRYKxP+IE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HqZ1Tkh9E6uDp/ZZVQEzFEPAFBo5vsKp6tG/sVoW2xfzg+t4NvZOqK0LkUrSrSP0D
+	 9Gclf7bRNisJXotF2kWwI2Y8wpPGJWY+XBCDhsEq2KKMUnCSUwRO2ysLKNzcC1qyMt
+	 3kuv+y5DUCOgvcX0FYcqr4Ja2xjFTKXSLHuBltF807Ufg3TOySUFUf9Ur1si3R7DoO
+	 /DWKVoJSWys0KWDqsc7QZl8h1Qzkv2Q46pEdY9sUbBxYNQpHfPpXEB+KOthNMxFTv5
+	 0vJ+6S6nZSPrvZHdjFwucYAUGzsWmw9eHTHkZfVBAXXa2TdkW1PqEBq0qbSmLdZg6Y
+	 fG+UxxILTBc+A==
+Message-ID: <sashiko-outbox-277650@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/3] scsi: target: xcopy: Honour write protection of
+ the destination LUN
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sujal Tuladhar" <sujaltuladhar1231@gmail.com>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+In-Reply-To: <20261218120334.45074-3-sujaltuladhar1231@gmail.com>
+References: <20261218120334.45074-1-sujaltuladhar1231@gmail.com>
+ <20261218120334.45074-3-sujaltuladhar1231@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -96,91 +61,81 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 18 Dec 2026 12:43:45 +0000
 
-tcm_qla2xxx, tcm_fc and efct pass a command whose FCP_CMND has neither
-RDDATA nor WRDATA set on as DMA_NONE, with FCP_DL as its data length.
-efct also passes DMA_BIDIRECTIONAL when both are set. xen-scsiback takes
-the direction from the guest, which can be either of these as well, and
-uses the guest's pages as the buffer. The target core then allocates a
-buffer for the command, or uses the one it was given, and executes it.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: target: xcopy: RCU race on deve->lun_access_ro during
+  LUN unmap
+--
 
-The fileio and ramdisk backends write the buffer for every direction
-other than DMA_FROM_DEVICE. A READ(16) with no direction therefore
-writes to the LUN instead of reading from it. transport_lookup_cmd_lun()
-applies write protection only to DMA_TO_DEVICE, and so does the WRITE
-EXCLUSIVE check in core_scsi3_pr_seq_non_holder(). Such a command can
-therefore write to a LUN mapped with write_protect=1, and an
-unregistered initiator can write to a LUN that another initiator holds
-a WRITE EXCLUSIVE reservation on.
+commit f7f662765e8a2b2dd12f91f27999015687f41995
+Author: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
 
-On FC no data is transferred, so what gets written is whatever was left
-in the pages target_alloc_sgl() allocated. Unless init_on_alloc is set,
-these are not zeroed for a data CDB, and the initiator can read them
-back with a normal READ. With xen-scsiback the guest chooses the data
-that is written.
+scsi: target: xcopy: Honour write protection of the destination LUN
 
-iscsi-target already refuses a command that has a length but neither
-the read nor the write bit set. Fail such commands for all fabrics in
-target_cmd_parse_cdb(), after the CDB has been parsed and data_length
-is final.
+This patch checks deve->lun_access_ro when looking up the destination
+device in target_xcopy_locate_se_dev_e4() so XCOPY fails with
+TCM_WRITE_PROTECTED on read-only mappings, and rejects XCOPY commands
+with a non-data-out buffer in spc_parse_cdb().
 
-Leave out commands the core sized from the CDB (TARGET_SCF_UNKNOWN_SIZE).
-Their length does not come from the fabric, and the USB gadget UASP
-function submits SYNCHRONIZE CACHE and VERIFY that way with DMA_NONE:
-sbc_parse_cdb() gives them a size from the number of blocks, which
-fd_execute_sync_cache() uses as the range to flush.
+> diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_c=
+ore_xcopy.c
+> index f5024672114da..e3f213b532eac 100644
+> --- a/drivers/target/target_core_xcopy.c
+> +++ b/drivers/target/target_core_xcopy.c
 
-The problem was found with Claude, an AI coding assistant, while
-looking into a review comment on an EXTENDED COPY patch. It also helped
-write the fix and this changelog.
+[ ... ]
 
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
----
-v2:
-- Leave out commands the core sized from the CDB (TARGET_SCF_UNKNOWN_SIZE).
-  The USB gadget UASP function sends SYNCHRONIZE CACHE and VERIFY that way
-  with DMA_NONE, and v1 failed them (Sashiko review). I did not take the
-  suggested sbc_parse_cdb() change: fd_execute_sync_cache() uses that
-  data_length as the range to flush.
-- Tested with iscsi-target changed, for the test only, to size SYNCHRONIZE
-  CACHE and VERIFY the way f_tcm does: v1 fails them with INVALID FIELD IN
-  COMMAND INFORMATION UNIT, v2 completes them. READ, WRITE and EXTENDED
-  COPY with no data direction are still rejected on fileio, iblock and
-  ramdisk, and the LUN data is unchanged.
+> @@ -94,14 +96,23 @@ static int target_xcopy_locate_se_dev_e4(struct se_se=
+ssion *sess,
+> =20
+>  		rc =3D target_xcopy_locate_se_dev_e4_iter(this_dev, dev_wwn);
+>  		if (rc) {
+> -			if (percpu_ref_tryget_live(&this_lun->lun_ref))
+> +			/* It may also be mapped read-write through another LUN. */
+> +			if (write && deve->lun_access_ro) {
+> +				write_protected =3D true;
+> +				continue;
+> +			}
+> +			if (percpu_ref_tryget_live(&this_lun->lun_ref)) {
+>  				found_dev =3D this_dev;
+> -			break;
+> +				break;
+> +			}
+>  		}
+>  	}
 
-v1: https://lore.kernel.org/r/20261218120354.45167-1-sujaltuladhar1231@gmail.com
+[Severity: Medium]
+Can this check on deve->lun_access_ro race with concurrent MappedLUN ACL
+removal and allow writes to a read-only destination LUN?
 
- drivers/target/target_core_transport.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+CPU0                                CPU1
+target_xcopy_locate_se_dev_e4()
+  rcu_read_lock()
+  /* visits read-only deve */
+                                    core_dev_del_initiator_node_lun_acl()
+                                      core_disable_device_list_for_node()
+                                        hlist_del_rcu(&orig->link)
+                                        orig->lun_access_ro =3D false
+  if (write && deve->lun_access_ro)  <-- reads false
+  percpu_ref_tryget_live(&this_lun->lun_ref)
+                                        call_rcu(&orig->rcu_head, ...)
 
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 4629c9343bb6..9894b2a38cd7 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -1605,6 +1605,20 @@ target_cmd_parse_cdb(struct se_cmd *cmd)
- 	if (ret)
- 		return ret;
- 
-+	/*
-+	 * A buffer passed in by the fabric must be data-in or data-out. The
-+	 * fileio and ramdisk backends write it for any other direction, and
-+	 * the write protection check in transport_lookup_cmd_lun() only looks
-+	 * at DMA_TO_DEVICE. A command the core sized from the CDB
-+	 * (TARGET_SCF_UNKNOWN_SIZE) is exempt: UASP submits SYNCHRONIZE CACHE
-+	 * and VERIFY that way with DMA_NONE, and fileio uses that length as
-+	 * the range to flush.
-+	 */
-+	if (cmd->data_length && !cmd->unknown_data_length &&
-+	    cmd->data_direction != DMA_TO_DEVICE &&
-+	    cmd->data_direction != DMA_FROM_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	ret = transport_check_alloc_task_attr(cmd);
- 	if (ret)
- 		return ret;
--- 
-2.54.0 (Apple Git-157)
+core_disable_device_list_for_node() clears orig->lun_access_ro before
+call_rcu(), while this_lun->lun_ref remains live during MappedLUN ACL
+removal.  CPU0 then acquires lun_ref and proceeds to issue WRITE(16)
+commands to the read-only destination.
 
+Under CONFIG_KCSAN, this unmarked read under rcu_read_lock() also causes
+a data race with the unmarked writes to deve->lun_access_ro under
+nacl->lun_entry_mutex in core_update_device_list_access() and
+core_disable_device_list_for_node().
+
+Dropping the pre-RCU orig->lun_access_ro =3D false clear in
+core_disable_device_list_for_node() and pairing READ_ONCE()/WRITE_ONCE()
+on deve->lun_access_ro would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218120334.4507=
+4-1-sujaltuladhar1231@gmail.com?part=3D3
