@@ -1,81 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494939;
-	b=Vjuigjk861dioIgDDrHUQwfaEUS0naeSbXGloj+5B10TNnLuHDYLzn2qxT0A57hdUuVt
-	 gJTironoiTXITQI5iZFIn88T1+wRLrxeKJZFlci2qTsu16F+S99DCFNgC+ym6F106G2zv
-	 IVIo0FNJ7NV2SngBBcOTga0dVZuLiL3Q5gTHU3Lcdeu5q22bSxieN1FaTctm52JCax4uk
-	 /7xMO1c+7Noinn8ZP7+CX6NgRK/Xt3eVy9vSbvazy0Q8pQ9vHho+HqF+wPnwDymwb2VQu
-	 4CMI75aAr+NzADBa1GrpK2aVGyU4cuRXsN3GgIYC1u8BSmabgkRafvCdRh/PoyWsXuA==
+	t=1797595423;
+	b=zLJNsTWg+c4R52pitLAyfZ5MJK32tY4xuALBxLbjxTsK+RfzrbtGy6t6lHI9vtFkX5Gd
+	 UHmNJI/R/5o10jwM9Tbu85UmWgCCgOROeJIAo4goXnzpfnYIwFAJBW+7zBxUXYu6cc4Lg
+	 GQp0/Hkyk0O2anRq3kkqWUsBbjZz07N/ZzrBOrRJHTQqqHdvkFlKixx0/TuAQCPmkg8LZ
+	 au3OPZkBEixdiell1Bp3VahXiSOWdB2hv5vQbHFGvIht5n+LXPULzdo4/OQIO2ubrPipQ
+	 4bNUNbN+CKqGKzoo3u++GlgqLshfb4bFQ6QZPhtv+23PfaVQxOK+GKe4S7MB0ow30Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494939;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=krhkx6wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=;
-	b=bLUY3QbcYITtg2RyEtep4N+duPS9fNKkC/c+4AInTjsGxXXQXVHS1sC1G+5P5PQXJfB6
-	 UGwUabxH/dbyCyhvGhBCunLWpdRYK7PgCOVcPyOm27SjX1Or3QJpMMNiOFUQQlKI8xfr8
-	 Zoc30rpRy/+WPwpUNXQOLEb1kX0QmAHmGWUduv3GEUHHyLbF+OLVviSXi+FgftlcP++NT
-	 4WStC4MKrPdPrkjK420YvEKITznzWjlcH6JlKsTzQGMwxpLaGviL51jM5xd3Emp7E2v2K
-	 QWTDfTPHga4ngWxbfNcuuRDn5WmMXSqJQZAMe/VgaiRS0pu3LVXh9JEyeljFHjFuSCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595423;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ajYOQBuLGT2fT/rlyCwJ+b3VldRtY3rzq6o3KWY6DNg=;
+	b=inHBlPX7uUOWH7hTLiz7rlwP28baiTLaQIHjA/pIlAjE5FJS69l5JST5fiE2BT43Fhr2
+	 VNQACXgHoOYV5+BwOQvjw/y4pC6gVEspRavWYioxyq/ILRatGJzuF/S+olKp8dbmJr2Mm
+	 k/HT7pdnqb/z6vb+gjoyH6XVungKeScytcp6vsoW0Mllr+PXRITyjdq7jmGHV64qSVB9k
+	 Prrw06vmRip3qrFYQwU1XTFDsQMpG4pbutF3E+9/5kHkO+DotnriekFh3Q5SWgqljXurQ
+	 7kVKjElwpP0/cF/Aj0zZv7+lw6cdU5JFjjnqqisj182hTvQtDE7Bm2DsSOTISNjakEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHS650Bn;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA88606A31D;
-	Thu, 17 Dec 2026 08:08:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DA88606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9A6606A32D
+	for <target-devel@vger.kernel.org>; Fri, 18 Dec 2026 12:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F9A6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80R3X2065965;
-	Thu, 17 Dec 2026 08:08:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=krhkx6
-	wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=; b=Y3y4fjdMTCloawZ1zoPvbP
-	o6xKoQaJHU8QrAhUT+y/h2AELKn/6ksFKhmj/ffQVlDsfhP/Uj1m0GdeysxxfrOu
-	H9jmUQdW9XOvfBKED5azujFxENUVZMyHQc4fi+HSd2pSIMk+CTOb009d+jlrhdS6
-	bR0Gy/XBScbtpje4L/BnIUxuF3aYZQu/tQJ2FrGLXKPPFoo6mlqdBuCIWz9Fknm8
-	ENFTRqwcle5KAL9QOqOQB25zJxMKkYMwra0++0m3PN5rN5YKnn5R/t7jJDk7FooE
-	/oy0WVqESvi/cgq4LLeM5hS94p+omae84J3DNBrad2QUhcSTHA3/maM/B+awIctQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpxmjs-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:08:20 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nKsS2617463;
-	Thu, 17 Dec 2026 08:08:19 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3949j-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 08:08:19 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH88HWK30933376
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 17 Dec 2026 08:08:18 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5317158062;
-	Thu, 17 Dec 2026 08:08:17 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0C27858056;
-	Thu, 17 Dec 2026 08:07:42 +0000 (GMT)
-Received: from [9.123.13.84] (unknown [9.123.13.84])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu, 17 Dec 2026 08:07:41 +0000 (GMT)
-Message-ID: <93ed780c-814b-448c-afec-b776c4bff95e@linux.ibm.com>
-Date: Thu, 17 Dec 2026 13:37:40 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zHS650Bn
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so897206b3a.3
+        for <target-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:03:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797595422; x=1798200222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ajYOQBuLGT2fT/rlyCwJ+b3VldRtY3rzq6o3KWY6DNg=;
+        b=zHS650BnJcz7brqPs8eYeqV6Jj04GKTQLLUyTMGsqJWq2dROy/xAZAfyTNw2ab2Yhm
+         5TjBAO1mm2VXk29Tys/yVl93RM4JwkJHHuH6jWikVM5ZCPoniF3ye0Ddv8JOdMenSSaL
+         BcCypp9G7V5l9J1QhuR5Qhn2STXAySf3z4NuzuWo9tEVoN98eucCmJTlDSF3KpbI/f20
+         y1wYKxeysnhOQwtXy3uK9qzaXroM+djJMfSpYK0w87O1rp56ALo9s3Rl/Z070UwZMPRi
+         K+vicOgfaIy3y45qtPM7Z1/PGZcrFAobSg2bRvLPgWxGSsgy2s7t8AyPNSqoUHj5Mq7/
+         DtDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797595422; x=1798200222;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ajYOQBuLGT2fT/rlyCwJ+b3VldRtY3rzq6o3KWY6DNg=;
+        b=cchqfKFSQr6oeyXbaYomANwtMIMNpGhTexAoX2wr/nNDkiYf1Md+6q4qoWY5yWq4jS
+         5D0GWBqXMFQWc/PJDhl36cqWWK0KPGkHigeqOnTL5C6J2yLNeODyQcd1RR1otvE/Wb5F
+         VMDtOP4WwGVyhXDiFMSWMAMUe2ydpAmvr4atLjS/J2XHEqgWYz4orBuj7aPTJVQd0nRC
+         0SX/E4HTBYRm38p35MkaHuzFx/svsFDLAjGTTpw17fNjVIYR17qBFi3oAmJnapYwAuJH
+         bihW2McRzKcuE1zJtFnVRIV3KTPuYsydK/mkHAWijeTew5K0xdXqn/d7xAQt4nZXg4TA
+         3QEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNwt05K2xdXGHP08OpeWVTU+FC5clsd+dCCoyQd3Qud8VJ7YyGd2kXSkhD0PtBJmiR2wsRJF/JRmV0nUw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE84LqdQPKltUyOX3pnXEmqK7DsLOT6CSmwjgzuSdqWGJWNkd7t
+	2N81yUb280a37QlARk4OFKQcRzUoOg1Ay4JrGFqKGPzyb9axMIqFU3ny3EIv/Zxs
+X-Gm-Gg: AZFdTZd2Qb4trToxbhcpmYZFS0pmVB9c3tKTo7ghcAN2daYkJ+ITs1cbqrBDIfhpwwK
+	2hyEKMCRuN/c8vOwfVZYLTFtlI8/rED4tYxlWOw0FgxS/iNrLN4MgKLFGch1bLOpWZ0DzOyX+eJ
+	2jOQVXBGTd/cXIQafudPPYKVCKNnwpM9ukCSVP/uGOf4sBS9dILv4YIuzn+NOyhJyhaZhdzJ4Hn
+	91isWVCstVAcdf4842ipXNXe70hY1hHW5p7lUYkSlutyGcefdEesQp35vUysULywiTrxlU3Diw6
+	4voqK3TNoubL5JKFy9tVJlM+7yHd/131jDBlBNpfb/DZEXpk0nyiavsHeBuzpvN/x+eNhQND6u1
+	S5vbNXAGExY4v5DMXG38iM6Fe72iGdmr1pWdVOGHSdRUn7OQMrcleGcry3b0S+lhfWYfpT9yLJY
+	VWd29D10FLU7SVo/eowEgTxWuO2qWSY194JpyuqlW/sN6lQa5Ue6Xp5Cz3btKm6t0ULScjjf/1H
+	0ByYDcoP/8TXTKMyYonmhKvElmitVhcEe6MqX1tJJYXRVbtl1ite45/Zv7V750BJ8oNgXX3OiZU
+	M1RJevylcqRHQib6hm7QMK8km4m/Ut+cUPINiAF0AxdIHoTaM6Qwi7xrnzgCAfGrXGSmnGdwYH6
+	p488pT7dm0c6kueDLj1wVwT6gC+GLgzubvLphGON3GlbUr96XDkXPD8Ap5k1h8boryl7wlxawdW
+	K1onzOW+KQdcLqsn8I47UsmCpmcK6RbucUDgJOATiIzK8fyyT8ngOZPxRq4TJrzMX0FA==
+X-Received: by 2002:a05:6a00:3d42:b0:8e2:78ae:80df with SMTP id d2e1a72fcca58-8f20e2cf997mr4056630b3a.1.1797595421683;
+        Fri, 18 Dec 2026 04:03:41 -0800 (PST)
+Received: from end ([113.199.229.162])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f235d4015csm1376791b3a.36.2026.12.18.04.03.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 04:03:41 -0800 (PST)
+From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org
+Subject: [PATCH v3 1/3] scsi: target: xcopy: Fix use-after-free of pass-through commands on LUN reset
+Date: Fri, 18 Dec 2026 23:03:32 +1100
+Message-ID: <20261218120334.45074-1-sujaltuladhar1231@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -85,282 +96,205 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
-Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
-        pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
-        Allison Henderson <achender@kernel.org>,
-        Andy Moreton
- <andy.moreton@amd.com>,
-        "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-        Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-        Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Tony Nguyen
- <anthony.l.nguyen@intel.com>,
-        Przemek Kitszel
- <przemyslaw.kitszel@intel.com>,
-        Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
-        Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
-        Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
-        Steen Hegelund <Steen.Hegelund@microchip.com>,
-        Daniel Machon <daniel.machon@microchip.com>,
-        UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>,
-        Alex Austin <alex.austin@amd.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Arend van Spriel <arend.vanspriel@broadcom.com>,
-        Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-        Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-        Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Alexandra Winter
- <wintera@linux.ibm.com>,
-        Aswin Karuvally <aswin@linux.ibm.com>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Alexander Viro <viro@zeniv.linux.org.uk>,
-        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-        David Howells <dhowells@redhat.com>,
-        Marc Dionne <marc.dionne@auristor.com>,
-        Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
-        Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
-        Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
-        Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
-        Marek Lindner <marek.lindner@mailbox.org>,
-        Simon Wunderlich <sw@simonwunderlich.de>,
-        Antonio Quartulli <antonio@mandelbit.com>,
-        Sven Eckelmann <sven@narfation.org>,
-        Nikolay Aleksandrov <razor@blackwall.org>,
-        Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-        Mat Martineau <martineau@kernel.org>,
-        Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
-        Jamal Hadi Salim <jhs@mojatatu.com>,
-        Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-        Xin Long <lucien.xin@gmail.com>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Dust Li <dust.li@linux.alibaba.com>,
-        Mahanta Jambigi
- <mjambigi@linux.ibm.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
-        Jon Maloy <jmaloy@redhat.com>,
-        Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
-        Steffen Klassert <steffen.klassert@secunet.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        Casey Schaufler <casey@schaufler-ca.com>,
-        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-        "Serge E. Hallyn" <serge@hallyn.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        Julian Braha
- <julianbraha@gmail.com>,
-        Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
-        Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
-        Martin KaFai Lau <martin.lau@kernel.org>,
-        Kuniyuki Iwashima <kuniyu@google.com>,
-        Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
-        linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
-        linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
-        brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
-        linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
-        target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-        linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
-        b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-        mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
-        rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
-        tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
-        linux-security-module@vger.kernel.org
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: 4bU_DOekFyXfVAek7nX8AUOzyfGi-Mvw
-X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b239874 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
- a=6F7geGFvSPRQP7xLMPEA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX4OASHhVTdkaU
- 8YoC8WAwetDyNaX47Hs8CmcSmT0d9rJHaoa+KPWxgMKtBK8yaPyf464qyJQuk+NNIk4QTm9FiaL
- l3353kI7BDwsvvbQvqJSSl95dX/3BCE=
-X-Proofpoint-ORIG-GUID: 4bU_DOekFyXfVAek7nX8AUOzyfGi-Mvw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX2mS0L1f0vD7v
- RffnqFdMmA4tcALoYyOSWYXMWoIAl16aPfYCmukzg1uETwu0DZ38xeFrVdR0H0uGizCIshBbjmc
- dYq8Xnz63NdFyhP08pVOJbR50mTOoM4qGuFVkTXapNSuGE7fJCU3FgK0lzvCs8836CSWoxWnw4w
- rfOg6YAYykP0A6k/TxmPWnEYmuazx6nSOKSiE9Tj+5rKuOwPpLlNQh5J9SzfMHN676eFNg74D7U
- KtSiCocEFehyWtgSOupabnDnqpzksGqcQlS5dUIKAVRjEYaUNK9VRX9f+ZW5AdwVb71qzJ7+zbJ
- +yg3vjygd4AnVCSwUzBRxq87CtPxh3gJRpbc0bsdGblDZ4O80wNvFuN97Ucehr7IdvdDnvDPyeA
- m6bP28aNnzRRExrGq1AoHIRWpAhdkPRFGDIZDOtYt3Sf7vt7RCRoH50qK63VZTFL53Q9i6sjX6C
- 4EcT14MWDDtDDwK2XiA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170031
+Content-Transfer-Encoding: 8bit
 
+Since commit b92fcfcb687d ("scsi: target: use the stack for XCOPY
+passthrough cmds") the READ(16) and WRITE(16) commands that EXTENDED
+COPY issues internally live on the stack of target_xcopy_read_source()
+and target_xcopy_write_destination(). They still go through
+transport_generic_new_cmd(), so they sit on the device state list while
+they run.
 
+A LOGICAL UNIT RESET for that device, sent by any initiator with access
+to it, finds such a command in core_tmr_drain_state_list(), marks it
+aborted and takes a reference on it. With TAS enabled, the default, the
+pass-through command then completes with TASK ABORTED status,
+xcopy_pt_check_stop_free() wakes the XCOPY worker, and the worker drops
+its own reference with transport_generic_free_cmd(se_cmd, 0) and
+returns. The TMR worker still
+holds a reference, and later calls list_del_init() and
+target_put_cmd_and_wait() on a stack frame that is gone and has often
+been reused by then:
 
-On 13/12/26 7:54 pm, Fernando Fernandez Mancera wrote:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
+  Unable to handle kernel paging request at virtual address 000000042543d951
+  Internal error: Oops: 0000000096000044 [#1]  SMP
+  Workqueue: events target_tmr_work
+  pc : core_tmr_lun_reset+0x7b0/0xcd0
+  Call trace:
+   core_tmr_lun_reset+0x7b0/0xcd0 (P)
+   target_tmr_work+0x260/0x37c
+   process_one_work+0x5f0/0xcb8
 
-[..]
+core_tmr_lun_reset+0x7b0 is the list_del_init() in the inlined
+core_tmr_drain_state_list(). PREEMPT AND ABORT drains the same list
+and hits the same use-after-free.
 
-> diff --git a/net/smc/Kconfig b/net/smc/Kconfig
-> index 277ef504bc26..faac6586b848 100644
-> --- a/net/smc/Kconfig
-> +++ b/net/smc/Kconfig
-> @@ -1,7 +1,7 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  config SMC
->  	tristate "SMC socket protocol family"
-> -	depends on INET && INFINIBAND && DIBS
-> +	depends on INET && IPV4 && INFINIBAND && DIBS
->  	help
->  	  SMC-R provides a "sockets over RDMA" solution making use of
->  	  RDMA over Converged Ethernet (RoCE) technology to upgrade
+Allocate the pass-through commands on the heap again, as before that
+commit, and free them in xcopy_pt_release_cmd() when the last reference
+is dropped. The XCOPY worker does not wait for that, so it cannot
+deadlock with a reset that is waiting for the EXTENDED COPY command.
+A reset still aborts a pass-through command that is in flight on the
+reset device, and the copy then fails.
 
-For the SMC part:
-Acked-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+With TAS disabled, target_handle_abort() calls ->aborted_task()
+without checking for it, and xcopy_pt_tfo has none, so aborting a
+pass-through command jumps to a NULL function pointer. That has been
+the case since ->aborted_task() was added. Add one that sets TASK
+ABORTED status, so the XCOPY worker fails the copy in that case too.
 
-> diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
-> index e7808e5714dc..58e6f6db3100 100644
-> --- a/net/sunrpc/Kconfig
-> +++ b/net/sunrpc/Kconfig
-> @@ -1,7 +1,7 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  config SUNRPC
->  	tristate
-> -	depends on MULTIUSER
-> +	depends on MULTIUSER && IPV4
->  
->  config SUNRPC_GSS
->  	tristate
-> diff --git a/net/tipc/Kconfig b/net/tipc/Kconfig
-> index 18f62135e47b..2db479597c79 100644
-> --- a/net/tipc/Kconfig
-> +++ b/net/tipc/Kconfig
-> @@ -30,6 +30,7 @@ config TIPC_MEDIA_IB
->  config TIPC_MEDIA_UDP
->  	bool "IP/UDP media type support"
->  	depends on TIPC
-> +	depends on IPV4
->  	select NET_UDP_TUNNEL
->  	default y
->  	help
-> diff --git a/net/xfrm/Kconfig b/net/xfrm/Kconfig
-> index 4a62817a88f8..203188b05be4 100644
-> --- a/net/xfrm/Kconfig
-> +++ b/net/xfrm/Kconfig
-> @@ -4,7 +4,7 @@
->  #
->  config XFRM
->  	bool
-> -	depends on INET
-> +	depends on INET && IPV4
->  	select GRO_CELLS
->  	select SKB_EXTENSIONS
->  
-> @@ -13,6 +13,7 @@ config XFRM_OFFLOAD
->  
->  config XFRM_ALGO
->  	tristate
-> +	depends on IPV4
->  	select XFRM
->  	select CRYPTO
->  	select CRYPTO_AEAD
-> @@ -23,6 +24,7 @@ if INET
->  config XFRM_USER
->  	tristate "Transformation user configuration interface"
->  	select XFRM_ALGO
-> +	depends on IPV4
->  	help
->  	  Support for Transformation(XFRM) user configuration interface
->  	  like IPsec used by native Linux tools.
-> @@ -42,7 +44,7 @@ config XFRM_USER_COMPAT
->  
->  config XFRM_INTERFACE
->  	tristate "Transformation virtual interface"
-> -	depends on XFRM && IPV6
-> +	depends on XFRM && IPV4 && IPV6
->  	help
->  	  This provides a virtual interface to route IPsec traffic.
->  
-> @@ -83,6 +85,7 @@ config XFRM_STATISTICS
->  # RFC 8221 lists as MUST be implemented.
->  config XFRM_AH
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_HMAC
-> @@ -92,6 +95,7 @@ config XFRM_AH
->  # algorithms that RFC 8221 lists as MUST be implemented.
->  config XFRM_ESP
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_AES
-> @@ -105,12 +109,14 @@ config XFRM_ESP
->  
->  config XFRM_IPCOMP
->  	tristate
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	select CRYPTO
->  	select CRYPTO_DEFLATE
->  
->  config NET_KEY
->  	tristate "PF_KEY sockets (deprecated)"
-> +	depends on IPV4
->  	select XFRM_ALGO
->  	help
->  	  PF_KEYv2 socket family, compatible to KAME ones.
-> diff --git a/security/smack/Kconfig b/security/smack/Kconfig
-> index 5a8dfad469c3..b4e6d0168bd1 100644
-> --- a/security/smack/Kconfig
-> +++ b/security/smack/Kconfig
-> @@ -3,6 +3,7 @@ config SECURITY_SMACK
->  	bool "Simplified Mandatory Access Control Kernel Support"
->  	depends on NET
->  	depends on INET
-> +	depends on IPV4
->  	depends on SECURITY
->  	select NETLABEL
->  	select SECURITY_NETWORK
+The problem was found with Claude, an AI coding assistant, while
+testing EXTENDED COPY together with task management functions on a
+KASAN kernel. It also helped write the fix and this changelog.
+
+Fixes: b92fcfcb687d ("scsi: target: use the stack for XCOPY passthrough cmds")
+Fixes: 131e6abc674e ("target: Add TFO->abort_task for aborted task resources release")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
+---
+v3: No changes.
+
+v2: Allocate the pass-through commands on the heap instead of skipping
+them in core_tmr_drain_state_list(), and add ->aborted_task(), following
+the Sashiko review of v1. With v1 a reset of the other logical unit of
+a copy no longer aborted the pass-through commands running there.
+Chunks the XCOPY worker issues after a reset has completed are still
+not stopped, since it does not check for a reset between chunks; this
+patch does not change that.
+
+Tested on v7.4-rc7 (arm64, KASAN and DEBUG_LIST) with fileio and iblock
+backstores: about 4000 rounds of LOGICAL UNIT RESET racing EXTENDED
+COPY (from another session and from the same session, with TAS on and
+off) and 420 rounds of PREEMPT AND ABORT racing EXTENDED COPY, with no
+reports and no hangs. Without the patch the reset test crashes within
+the first few dozen rounds, the PREEMPT AND ABORT test within ten, and
+with TAS off the first aborted pass-through command oopses. I can send
+the reproducers off-list.
+
+v2: https://lore.kernel.org/r/20261217013904.30066-1-sujaltuladhar1231@gmail.com
+v1: https://lore.kernel.org/r/20261216155009.93582-1-sujaltuladhar1231@gmail.com
+
+ drivers/target/target_core_xcopy.c | 48 ++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
+index 62d42944c07b..f5024672114d 100644
+--- a/drivers/target/target_core_xcopy.c
++++ b/drivers/target/target_core_xcopy.c
+@@ -418,8 +418,17 @@ static void xcopy_pt_release_cmd(struct se_cmd *se_cmd)
+ 	struct xcopy_pt_cmd *xpt_cmd = container_of(se_cmd,
+ 				struct xcopy_pt_cmd, se_cmd);
+ 
+-	/* xpt_cmd is on the stack, nothing to free here */
+-	pr_debug("xpt_cmd done: %p\n", xpt_cmd);
++	/*
++	 * This is the last reference. A LUN reset or PREEMPT AND ABORT can
++	 * still hold one after the XCOPY worker is done with the command.
++	 */
++	kfree(xpt_cmd);
++}
++
++static void xcopy_pt_aborted_task(struct se_cmd *se_cmd)
++{
++	/* Make target_xcopy_issue_pt_cmd() fail the copy when TAS is off. */
++	se_cmd->scsi_status = SAM_STAT_TASK_ABORTED;
+ }
+ 
+ static int xcopy_pt_check_stop_free(struct se_cmd *se_cmd)
+@@ -450,6 +459,7 @@ static const struct target_core_fabric_ops xcopy_pt_tfo = {
+ 	.fabric_name		= "xcopy-pt",
+ 	.get_cmd_state		= xcopy_pt_get_cmd_state,
+ 	.release_cmd		= xcopy_pt_release_cmd,
++	.aborted_task		= xcopy_pt_aborted_task,
+ 	.check_stop_free	= xcopy_pt_check_stop_free,
+ 	.write_pending		= xcopy_pt_write_pending,
+ 	.queue_data_in		= xcopy_pt_queue_data_in,
+@@ -574,15 +584,18 @@ static int target_xcopy_read_source(
+ 	sector_t src_lba,
+ 	u32 src_bytes)
+ {
+-	struct xcopy_pt_cmd xpt_cmd;
+-	struct se_cmd *se_cmd = &xpt_cmd.se_cmd;
++	struct xcopy_pt_cmd *xpt_cmd;
++	struct se_cmd *se_cmd;
+ 	u32 transfer_length_block = src_bytes / src_dev->dev_attrib.block_size;
+ 	int rc;
+ 	unsigned char cdb[16];
+ 	bool remote_port = (xop->op_origin == XCOL_DEST_RECV_OP);
+ 
+-	memset(&xpt_cmd, 0, sizeof(xpt_cmd));
+-	init_completion(&xpt_cmd.xpt_passthrough_sem);
++	xpt_cmd = kzalloc_obj(struct xcopy_pt_cmd);
++	if (!xpt_cmd)
++		return -ENOMEM;
++	init_completion(&xpt_cmd->xpt_passthrough_sem);
++	se_cmd = &xpt_cmd->se_cmd;
+ 
+ 	memset(&cdb[0], 0, 16);
+ 	cdb[0] = READ_16;
+@@ -592,9 +605,9 @@ static int target_xcopy_read_source(
+ 		(unsigned long long)src_lba, transfer_length_block, src_bytes);
+ 
+ 	__target_init_cmd(se_cmd, &xcopy_pt_tfo, &xcopy_pt_sess, src_bytes,
+-			  DMA_FROM_DEVICE, 0, &xpt_cmd.sense_buffer[0], 0,
++			  DMA_FROM_DEVICE, 0, &xpt_cmd->sense_buffer[0], 0,
+ 			  NULL);
+-	rc = target_xcopy_setup_pt_cmd(&xpt_cmd, xop, src_dev, &cdb[0],
++	rc = target_xcopy_setup_pt_cmd(xpt_cmd, xop, src_dev, &cdb[0],
+ 				remote_port);
+ 	if (rc < 0) {
+ 		ec_cmd->scsi_status = se_cmd->scsi_status;
+@@ -604,7 +617,7 @@ static int target_xcopy_read_source(
+ 	pr_debug("XCOPY-READ: Saved xop->xop_data_sg: %p, num: %u for READ"
+ 		" memory\n", xop->xop_data_sg, xop->xop_data_nents);
+ 
+-	rc = target_xcopy_issue_pt_cmd(&xpt_cmd);
++	rc = target_xcopy_issue_pt_cmd(xpt_cmd);
+ 	if (rc < 0)
+ 		ec_cmd->scsi_status = se_cmd->scsi_status;
+ out:
+@@ -619,15 +632,18 @@ static int target_xcopy_write_destination(
+ 	sector_t dst_lba,
+ 	u32 dst_bytes)
+ {
+-	struct xcopy_pt_cmd xpt_cmd;
+-	struct se_cmd *se_cmd = &xpt_cmd.se_cmd;
++	struct xcopy_pt_cmd *xpt_cmd;
++	struct se_cmd *se_cmd;
+ 	u32 transfer_length_block = dst_bytes / dst_dev->dev_attrib.block_size;
+ 	int rc;
+ 	unsigned char cdb[16];
+ 	bool remote_port = (xop->op_origin == XCOL_SOURCE_RECV_OP);
+ 
+-	memset(&xpt_cmd, 0, sizeof(xpt_cmd));
+-	init_completion(&xpt_cmd.xpt_passthrough_sem);
++	xpt_cmd = kzalloc_obj(struct xcopy_pt_cmd);
++	if (!xpt_cmd)
++		return -ENOMEM;
++	init_completion(&xpt_cmd->xpt_passthrough_sem);
++	se_cmd = &xpt_cmd->se_cmd;
+ 
+ 	memset(&cdb[0], 0, 16);
+ 	cdb[0] = WRITE_16;
+@@ -637,16 +653,16 @@ static int target_xcopy_write_destination(
+ 		(unsigned long long)dst_lba, transfer_length_block, dst_bytes);
+ 
+ 	__target_init_cmd(se_cmd, &xcopy_pt_tfo, &xcopy_pt_sess, dst_bytes,
+-			  DMA_TO_DEVICE, 0, &xpt_cmd.sense_buffer[0], 0,
++			  DMA_TO_DEVICE, 0, &xpt_cmd->sense_buffer[0], 0,
+ 			  NULL);
+-	rc = target_xcopy_setup_pt_cmd(&xpt_cmd, xop, dst_dev, &cdb[0],
++	rc = target_xcopy_setup_pt_cmd(xpt_cmd, xop, dst_dev, &cdb[0],
+ 				remote_port);
+ 	if (rc < 0) {
+ 		ec_cmd->scsi_status = se_cmd->scsi_status;
+ 		goto out;
+ 	}
+ 
+-	rc = target_xcopy_issue_pt_cmd(&xpt_cmd);
++	rc = target_xcopy_issue_pt_cmd(xpt_cmd);
+ 	if (rc < 0)
+ 		ec_cmd->scsi_status = se_cmd->scsi_status;
+ out:
+-- 
+2.54.0 (Apple Git-157)
 
