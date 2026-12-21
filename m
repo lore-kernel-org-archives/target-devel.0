@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861817;
-	b=TyAO2/8V/zpFDycZTM8o5vdOl2ogzbgWVpDtcsDp/PqufjLuwhvNe8MsBsOBHulmNG5b
-	 XY9GPKGsOqKNiCxCgIw/33QFDwKCILRD3gHJdHwhumE4plMdquedI6gTxSL6FELWifFhK
-	 0NjTzApYduE6FgWpCHShYja2cxTCavgQitf61xALh30dUazPxDFYID4gglCEdcGuqwFR4
-	 dTwQb6CBqu9OU+huQ/WDyRkIG4bNBNQNZPeXdVAotKJLMA59XOpFW/jQiidi/pL+Jamm8
-	 sJ0U6djJqbXUIo1CvFqndpzLwumtqYkrRgNLQj0NPTXi0gKT2eiAQqP5BGeS10nzLuQ==
+	t=1797862015;
+	b=WKI7fK+Iwy7pJgn8XOrzYkBlrG9XnLDlK84QYKTVYyvGkVLR5d+PxMadGkrAIoJbmOi9
+	 dhyJxfY+fIAu7qKeDmxYf2mp6Uoe2VPHoalS/FgxSHSkze+FSe+KiEB5Q4XyLUkNEA3Oh
+	 dxL71wE45EoD1ZLI4Og8HlJSQK2IjjGcF/XO4IWyyZ88kBmu7uzsilvdW34stcCHM+SQ0
+	 P78t/0RQSj5gN+hFSzIgAadfxjiVAE5ppiffnAVJgfVMAoP0+uQs50f9g9LJq3URF/f5x
+	 sz4w88NnKb8ZhLi3b9AeSnTO3AI6ge7heekmLnJ/8mWcWdKsgte94dsAEoV23L5H1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862015;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=K5yDGmAf9wWQb4Uqm1rUF4RDX6OS1rsseRU1m3yfdLo=;
-	b=b9pnGlWYd6m9uc9GKMn5ictxjPVl1ssCNb//bPCTF13gS+zySa6GoLBglOjjREj8jAVd
-	 NUkqHqi1q9g1XFacqROsb9id5Dr6vtQ9TYg+VT+mQwtTmIOEOP1jLnBJwIA8VXpXzME9Q
-	 /zoZoVFXnjasv7x5fdZLbM6pZiHDQCjgWIp4eNV/p+bhm96G7m+pBUgj5VfPQMxj2igUK
-	 N613pvid7oQmSVsgg57WMD59mbk6UL3jBElUtvFxhCZAbhGaseRfL60P+EsISeBugJbMc
-	 eOhjPUtmxisfaPHZuh7UkhoI519tiY2d/81MqYjREmLF2M9JOahw7wgkZy3clmE/0uQ==
+	bh=YpjQHIl6GiaVQQOSz5Pvt5GyHeB8NKWP/j5ZBeOIjxs=;
+	b=oXtleFwe4w47T3+ig6eUVYo4nbfcz/3xdbBtTyCjjsp+dAOW8f0rPKw5UcyoK1BGP2IK
+	 5B9iMQ6HOQQct9xyQzPI4ycb59DYOdOADApxCZiTUSkdGfiIq3VB7czrG+rQHGkcDaqXR
+	 aXWcZITVo+9znV9eYZJ92Rj1YLOSKlQcachGaijzFWfgzDfF0dAi7ymu2Z0sAV9DEPU9c
+	 nCF8AogxSgQYRkvMZBW7fMEKOTc/yx0n3Sndoa842+JBO5RPtPVpaJcZo4fRlXkNaN0cj
+	 CObVr7RfoDo7CQEVZHQpQ0JhieubOo2elm8KZbpSSHe2rnolNqLTjYuKmOILe20hKzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qI4aYraO;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nmGIn1jb;
+	arc=none smtp.remote-ip=95.215.58.224
+Received: from mta1.migadu.com (out-224.mta1.migadu.com [95.215.58.224])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BCC606A333
-	for <target-devel@vger.kernel.org>; Mon, 21 Dec 2026 14:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81BCC606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07A2606A335
+	for <target-devel@vger.kernel.org>; Mon, 21 Dec 2026 14:06:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07A2606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qI4aYraO
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nmGIn1jb
 X-Envelope-To: target-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TJ/byitPzTzf3WTZtf9pZX6atMkWWG6z/gVJGiRsPPk=;
+DKIM-Signature: a=rsa-sha256; bh=pb/RzWqo74O81GDDg/btNRab5sZFKi10Zk4fHuahVK4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797861814; v=1; x=1798466614;
- b=qI4aYraOsPVSHhF4Ay0Q02swJOK7XkPwpkGQhGvpb37D19XB2hkdZnFJr9q0N4LPXj6Vh8EG
- CjJgDQGfVd/pCgijamIi/dpFleSayQ2JDaLe3d10MSVQ0VzIqCrcyvlFx5YIFTKCCIyevINWDII
- DCT0YcOhaOKrCsCTAwZ8eXXM=
+ t=1797862013; v=1; x=1798466813;
+ b=nmGIn1jbXz+DoqOHvu+weeCdBFpfAaalwwP58v527xtsnlNgYwaf0wrQWj8+vrS8kXNYiqNc
+ NM+5qS9T+SqcnQkb/ujUN2T3Uo9wHTErhq0ynyVph659wHT23CZ+HDwt4p9PPaxgjnbTUXUBe4q
+ Ntb/w6jQPIUZpeIYD2q9d3k0=
 X-Envelope-To: target-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id df8e8be9ad3036e2;
-	Mon, 21 Dec 2026 14:03:34 +0000
-X-Mizu-Trace-ID: df8e8be9ad3036e2
+Received: by smtp.migadu.com with ESMTPS id 3afd1bf526c42c86;
+	Mon, 21 Dec 2026 14:06:52 +0000
+X-Mizu-Trace-ID: 3afd1bf526c42c86
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: "Martin K. Petersen" <mkp@kernel.org>
+To: sashiko-bot@kernel.org
 Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Mike Christie <michael.christie@oracle.com>,
 	linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] scsi: target: alua: Skip grace periods on LUN add and remove
-Date: Mon, 21 Dec 2026 09:03:24 -0500
-Message-ID: <20261221140324.66573-1-qiliang.yuan@linux.dev>
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Mike Christie <michael.christie@oracle.com>
+Subject: Re: [PATCH 1/2] scsi: target: alua: Don't wait for a grace period when attaching a LUN
+Date: Mon, 21 Dec 2026 09:06:46 -0500
+Message-ID: <20261221140646.97710-1-qiliang.yuan@linux.dev>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261110-bug-target-alua-lun-gp-v1-0-127a46efdae9@linux.dev>
-References: <20261110-bug-target-alua-lun-gp-v1-0-127a46efdae9@linux.dev>
+In-Reply-To: <sashiko-outbox-207137@kernel.org>
+References: <20261110-bug-target-alua-lun-gp-v1-1-127a46efdae9@linux.dev> <sashiko-outbox-207137@kernel.org>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -71,23 +71,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 10 Nov 2026 08:29:32 -0500, Qiliang Yuan wrote:
-> Creating or removing a LUN through configfs attaches it to, or detaches
-> it from, its ALUA target port group, and both helpers wait for an RCU
-> grace period afterwards.
++Cc Martin and Mike, so that the report below is not taken as a problem
+with this patch.
+
+On Tue, 10 Nov 2026 13:38:12 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found no new issues
+> in this patch, but noticed 1 related pre-existing issue it does not
+> introduce:
+> - [Critical] target: out-of-bounds write in
+>   target_emulate_report_target_port_groups() [1]
 [...]
->   256 LUNs  before (ms)       after (ms)        change
->   add       3144 (3104-3175)  1379 (1277-1393)    -56%
->   remove    5222 (5165-5244)  3551 (3436-3810)    -32%
-[...]
+> When a concurrent configfs operation attaches a LUN to the same port group
+> between the size check and acquiring tg_pt_gp->tg_pt_gp_lock,
+> tg_pt_gp_lun_list grows past the validated count and the loop writes past the
+> end of the mapped command buffer.
 
-Hi Martin, Mike,
+The race is real and predates this patch. The synchronize_rcu() removed
+here runs after the LUN is already on the list and does not order
+attach against the RTPG size check, so the window is the same with or
+without it.
 
-Gentle ping on this series. It still applies cleanly on top of v7.4
-and of linux-next, which has the kfree_rcu() change for the target
-port groups from 7.5/scsi-queue.
+It is fixed separately by commit 7af18ae6b84c ("scsi: target: alua:
+Hold tg_pt_gp_lock across the RTPG size check"), which takes
+tg_pt_gp_lock before the size check and is in 7.5/scsi-queue:
 
-Any comments would be appreciated.
+https://lore.kernel.org/r/20261111-bug-target-rtpg-oob-v1-1-1c6b9cfb6831@linux.dev
 
 Thanks,
 Qiliang
