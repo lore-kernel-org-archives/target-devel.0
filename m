@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972371;
-	b=C9BwuiZxCSeAS3rDxDH7mHprt+gze5bI7EOs6dMKRfjDOMFGBbKbMdtVxwCPtcQmSLy3
-	 Ha8GLFEwrPQUAIiB3iFhm7V1C6huO6s2iR/dlb0T3SOrJOHAuRN2I9q9tugYYoP50S+5v
-	 Y8gr3yrBm62a8NwO8eAn1T47KUPVA2/PSGVtEb4J57f0i4KzrIuFmv40f5NZ8BE0qROeK
-	 T51Z2nErpUXkqpa7sXRpxiywoSlDMq5VMa41ln4P4nTIWBaZgxAu8ymjSmdJ5mRyEbvFg
-	 5Jk+ITqMpwJwXQYGbLdfaLUaB6czsXNVb8Jl706rHgTmtTfKDRsA1YaaQSKJuPpYiHA==
+	t=1797972376;
+	b=xhycK7H31bcE2S9Kd0BTNwo4/lA/tE4SpfMz+LRRHafQqIr131RN//XQSIVSyeRdRXIF
+	 h2uHRBUV83Jrvbgf1U6OGM8iMFEWBnq76LSxExOu50EcQnxGNPUqmuaBAQlR01+98fzaV
+	 C2xoKiu3DEfCFZp6Ut8yyXjjQdkjJK3R1MV/g1bRPgRPgPoSqk2ZVrVJZUZhTcaCkFF9Z
+	 inGPqQy9TsqMClYvVkY9MfjMgtRiwzyrXNVAf0sVIAxctVd+VO8hDoHTEgbzyfapGGAhC
+	 a3UNdhaE+1ESTOhq64X4Q/CDbNi+de1KwSw16OGJFtWHDrjtUSPHSQAxdQN2Xt5uTAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972376;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
-	b=n4f0eztUp6R7jddsoLGS8JA+9rKa0xNNn5vRUlLE0rzbCP7g8xP8Nikkkzwai39FAhzY
-	 JczYoy/gx8XpoCFAGm8M/1YuCJ9SXEXMXl+5XG+RmILapPsmIdi1K0I8wGR6DYme1yaq4
-	 +O5XO4OY+LL4sqz/I+eb1o2cbgjX/ptXY4dkHpTLeIA0hXaIgUBMU4bi0df021vlJk/fQ
-	 iDiJEDuduXUyR8+fdGEhOvTg6JMyP1EpmEwuNmhT1Ojl7KxohE/4A4i7WWobb57A66JTL
-	 1+QC7d+RyN0lJrdEWIthb0MkFEDXm01qTXphqAVAnvF/f7EoCKEQfGQY5OBwHWCs3oA==
+	bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
+	b=sItIvIBsUSXQ9b+LTjasYTXyvjOalEQ8o81gkks/ZXlk1P5l0Vvk2D2dzdgehijDWToL
+	 dpP56ePu/QmRYqD4K+sQ4lT6HzwfwQbP4sRZ7eWCqtdPEutcIihXoBSzYFhQUS7vGU59o
+	 aqmMy3TP1WbBNLKtK9RDjphyfu+QsMBaEnvQe9T1/sdo0vdgsOA4y+7xWIgPJFXH1aoMn
+	 0YIrlTjNYSaGZXA7rmHJkP9QfNknYkxiI4CMjEa+B4zbt2D2sRfcZfwoGd+DoPnyD8qny
+	 97sB2F4jhnXpMT5RbusbrSCCFe041Jx5mVoDDP3dEY8TWFoK+u/qOuwCDdhd9qs+AMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ijnDQT/n";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAgLjch3;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEBA606A339
-	for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 20:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEBA606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F05C606A683
+	for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 20:46:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F05C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijnDQT/n
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so518290a91.1
-        for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 12:46:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LAgLjch3
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so1564436eec.1
+        for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 12:46:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972370; x=1798577170; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797972375; x=1798577175; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
-        b=ijnDQT/nbcl6oiU3K+zWpXCAnsUnliw4C4QrNtjm2Xj6z69Jh45fGTChmx2BQOwUcH
-         n+arcXRi0kKyY1bZtp+VJ7arCVTMXUtRA03vx0jhGF/wEmTLZY4XsntYX8IlP/Fm6rho
-         EjqJM+JSyPRzjHhDyfWi9gVPq3I/QbKP4fwpYJjoxcD2xEXzQKmPXuex+MQ6yptbqVnW
-         PYemxxeenJlOknchVOKC6YZf/P1mFsivI4gyX3/kRBsaVROzExnA/Dw/xUsX8eGbIs2f
-         cldMzSAg6WhohyT/1FnWTEtGqWUGJz3fKZlpPiVsh6XWFX8E6zv+slXIVd49LSy8QWOV
-         AZZw==
+        bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
+        b=LAgLjch3PAyI+Bq69ugUDH1s4Jr6z3PWsuGcsi3nWy5LeLxO2Y0pf2lqStFal7afoO
+         KjokWIt2mD7nZNI8bM+RKwUKCGEyyO9ffdlwpXRhr8aIMzuuofkw9CgYqyNyzl+sGuT3
+         bfwfgD5Iq60txfSNQF3bgWr02Twg/DvohQDjoNFrLwLPhjXCfs6NH9X1fQVQ2c3hNDd1
+         LSoaMV5pxB9/bii94Q3vAEsBGNcXm/THjTNk8Atn0kNHjLkRhPsruvMJGmpu0FLj9nb5
+         NSNE3eM7/WL38xfueeE9oY5e7guXltcHx/xKTx0L5kviqSYBSy/38RnjZCcztZeJnj/6
+         XbeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972370; x=1798577170;
+        d=1e100.net; s=20260707; t=1797972375; x=1798577175;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
-        b=wFoB5kGq3WUYtgoMH7/I5WaftRIhI4jt8VKOxvOaj6KQefoI711Ol1Ypba7oDyIeyM
-         9zEFkkbIQRda77jn2BBYcQsi7Q8H8bPFgCnsj+ievicytLKoLnNbq5VycJOiVC0MFrW4
-         BteultbmqJE/EybvJzssrofb8zLitiOlKpZSggbrcJpSgLLlNrSMIjYoArpVx/nDdD5v
-         yQ+2xY6Xyu8zYxMbFfDIW3a07HznDSpiMpOg6iC+s3b4YlbDu17ObMl/mVReg4BZDABD
-         VLm806t0tBRx9aiw1pCQhL3WDnAd9HVl14650QTWfX/42ONb0zmZmoB2RlxFug7odgPZ
-         w2vA==
-X-Gm-Message-State: AB4q+uFMQUgnVmAZxB6N76PBMK2ttKcTbJgaM5NmwwZg2AQtF9ZI1qgw
-	YW0gVyNqnIcd2y0VMh5FURp5iv9FSkseImpEnl01fu+VD3eOxNkEVUW6
-X-Gm-Gg: AZFdTZfvxzN3NjmKdU0/R2vOlvPt267lxHodxVZEQowZI7EAWKml+0shZDxr/WXGf91
-	+UIUz8yg49f40OEcgUnvJv/poNRY3UjIBKtZo+/GVMd32ewv3yApKzn2L891vRs3I4hSjAdoUXZ
-	buH65I3T1DiyrKzswUy63lDVcNoYo3QDokOZL5PMTf+pSyXGrV3jxxtCe4UaLct+46k9u3dtcGi
-	1n3Tid23KRdwEEyQaGBxmvzV4VT0nxVZ6mJmhhbsEm0hu6H4UwMf4582jQHyTxYIgLnaJ49jSE3
-	Wx5JiZjxCcQBRWrGvuNX1fv0/6+01f0mnIs0yhrPSLPM46HtfMqVC0YD1r6nceT+moFuqIdGzMU
-	GysTDXjXlbU9fnwr45+eWdJ95hLBGJwXukkOOAjriI/PDyfa4ZcRcHy/tiLAaG5eBzvIIMbHuCn
-	Ot7/0VbHgfS5O621JFvVayE3Tkk5kj6FxoU0YKZ3Jg/n9jxQvdmfuer/PQFWPXJHWy5DYqE7uEf
-	2RLlMPKhi20WKC1AkJ/AbwaSalL35Ih5G6B+b5+O5+szzgBFmyHoUWZPvhsIqcVoXDq42Cp9xi/
-	/wieH6VnvVO1iUmrVA+ctc6ei/+6De/R9vPORBcuKUrfg9HtmySjPu1rpyIQ/nyhD+boEB7ePkU
-	TeCJgli0p+JIpjDXnMyJPzlp31BndvpL2y1Yilrg=
-X-Received: by 2002:a17:90b:5590:b0:3bb:88b7:ff74 with SMTP id 98e67ed59e1d1-3bbbaead447mr2088417a91.4.1797972370291;
-        Tue, 22 Dec 2026 12:46:10 -0800 (PST)
+        bh=rigNxjDin9Si3ZVlyPshaAuXcNP0ArUFOY9sorNOynw=;
+        b=NbmLjsmZlsxDUFaj2pyRdfeE2z709lR5Jg+wtsS7NgRTc7N+yLkW9PvVKKSyCC5Kwn
+         oOmyndLKmPjw9AW/VISPz/Hg/Pav9GGgwz18Y+J0X3+bQBgUi3qpuccxW0KsVr+oQwET
+         BV+Yin6xrPElcI5HfyFj1GkYmhQkTmRL6DE5TA2ErX+3tgz4xLDBvvdU5wz+mhlywHrA
+         irp67AatoIS9XrOvtM5FVQfS+GgHs2F1gPfDAjc5QIzUmQB6vEqA/134FWdxLX6aYxK1
+         AQ6x8Uu3ZW5azEjlepPCnSN4gmEjIxDRmv6WVkpTz9SjSIAtCGVBiHaS4pbRtEBGAqKo
+         UvLg==
+X-Gm-Message-State: AB4q+uE0IL7wVI2f24NElY9Amc+nksbYPbukUAuRhNH8fcIcxgl4ytxa
+	6l3bWU0aolRgnrFPHoywiMiyCNwbzHES9/1Nq6iupI5u7ma6Wpgdybl6yDCwoGbYvoPJuA==
+X-Gm-Gg: AZFdTZdihyIE0TXJbB06qZ7JknYu6FcivP0vqJ9mZNXgPcJPNLUVrkmkrtQawki/mxD
+	OkmcHHNWSVJZTi7EHES9+O+WD+SojdotQY3OKtIoX20nAWABi5Xaor6/E5ZaTo0Z0my1ZhmzwH7
+	fuHhA8c3vGv5oAzUJUNeZdG35r4jmrCMNo2890JRcG+FruadvLrkqP2SrsaTwvOyo0IXk2LWOb6
+	hy7WDtkPjf3KUOdG0mCY/EohCu/RcLLCmuhXAcGgsKTnNMFikyj3qITJy5qjzAFycU4QY7lwuSS
+	KbpJcMOHMpaDgdeaXfLyu1OAPWrQVZP2Ni2HVUyf3ZLB2RQejnySWchMv1wad1HXBmdIxALMwuG
+	N+0KWDWQfP6LzirYHt5bq9Tis8Mjz1Gw1DRtXplY8xCoQqh6mVQqLdJ7u4LBS8EZDOeAXQO78oM
+	jwH9NJPO9dWTkC8heC7EViv4S0tzmVgdraScyBqU5GW3cwc03ZtrfaYBkm7vFHL7t6S89+vfl8o
+	5UyPv+VJeGF8tFZjSEeJ7ary0CEhDR6/qQZ0YRElgFUnsBvZIpdSsqzqfjC5jo3xGSHiMYL33vt
+	AOtLD8FCRXvgQufR99vYMG8WqSivnZtfGjkpppbCtq4qoGni7cSSYXWEmNaG00dZaRucSY52z1A
+	/KbmDO3mzD97mrewueyIrw0NYaGE5UVVspGVEgCh3
+X-Received: by 2002:a05:7300:434b:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38b277f529amr4274293eec.32.1797972375169;
+        Tue, 22 Dec 2026 12:46:15 -0800 (PST)
 Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm17271962a91.12.2026.12.22.12.46.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm35317899eec.21.2026.12.22.12.46.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:46:09 -0800 (PST)
+        Tue, 22 Dec 2026 12:46:14 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Martin K. Petersen <mkp@kernel.org>
 Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH 1/3] scsi: target: core: Report INSUFFICIENT REGISTRATION RESOURCES sense
-Date: Tue, 22 Dec 2026 17:45:06 -0300
-Message-ID: <3a55c949-fc4d-4059-bcb1-0e1299eb3858@gmail.com>
+Subject: [PATCH 2/3] scsi: target: core: Fix LUN ACL dependency leak in SPEC_I_PT REGISTER
+Date: Tue, 22 Dec 2026 17:45:07 -0300
+Message-ID: <599c6297-f852-4ba5-b2ba-b32a82fff68a@gmail.com>
 In-Reply-To: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
 References: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
@@ -100,41 +100,111 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 79dd6f2fd170 ("target: add sense code INSUFFICIENT REGISTRATION
-RESOURCES") made the PERSISTENT RESERVE OUT registration paths return
-TCM_INSUFFICIENT_REGISTRATION_RESOURCES and added an entry for it to
-sense_info_table[] (ILLEGAL REQUEST, ASC/ASCQ 55h/04h), but it did not
-add the new reason to the switch in transport_generic_request_failure().
+core_scsi3_decode_spec_i_port() takes a se_dev_entry pr_kref and, for an
+explicit mapped LUN, a configfs dependency on its se_lun_acl for the I_T
+nexus that received the command and for every TransportID in the
+parameter list. On success it calls __core_scsi3_add_registration() for
+each registration, which drops the pr_kref of the main registration but
+not the configfs dependency. The loop then releases only the node ACL
+and TPG dependencies of the TransportID entries, so the se_lun_acl
+dependencies are never released.
 
-The reason therefore takes the default branch, which logs "Unknown
-transport error for CDB 0x5f: 29" and replaces it with
-TCM_UNSUPPORTED_SCSI_OPCODE. A REGISTER, REGISTER AND IGNORE EXISTING
-KEY or REGISTER AND MOVE that fails for lack of resources completes with
-ILLEGAL REQUEST / INVALID COMMAND OPERATION CODE, telling the initiator
-that PERSISTENT RESERVE OUT is not supported at all. Before that commit
-these paths returned reasons that were in the switch.
+Once an initiator has used SPEC_I_PT, the mapped LUNs of the receiving
+initiator and of every initiator named in the list can no longer be
+removed: rmdir of the lun_acl fails with -EBUSY even after the
+registrations are cleared and the sessions are gone, and target_core_mod
+cannot be unloaded until reboot.
 
-Add the reason to the list of sense reasons that are sent as is.
+The failure path has the opposite problem for the receiving I_T nexus.
+Its holder has a NULL dest_se_deve, so the cleanup loop skips it and
+leaks both the pr_kref taken by __core_scsi3_alloc_registration() and
+the configfs dependency. Removing that mapping then blocks forever in
+core_disable_device_list_for_node() waiting for pr_comp.
 
-Fixes: 79dd6f2fd170 ("target: add sense code INSUFFICIENT REGISTRATION RESOURCES")
+Before commit f32ba612ef0f ("scsi: target: Fix crash during SPEC_I_PT
+handling") the success loop called core_scsi3_lunacl_undepend_item() for
+each TransportID entry, which dropped the dependency but put the pr_kref
+a second time; that commit removed the call and with it the undepend.
+The NULL check added to the failure path by commit d8ab68bdb294 ("scsi:
+target: Fix NULL pointer dereference in core_scsi3_decode_spec_i_port()")
+turned the crash on the local holder into the leak.
+
+Record the se_dev_entry of the receiving I_T nexus in its holder like
+the others. On success, release the configfs dependency after
+__core_scsi3_add_registration() has dropped the pr_kref. On failure,
+release both for every holder. Mappings created by demo mode have no
+se_lun_acl and take no configfs dependency.
+
+Fixes: f32ba612ef0f ("scsi: target: Fix crash during SPEC_I_PT handling")
+Fixes: d8ab68bdb294 ("scsi: target: Fix NULL pointer dereference in core_scsi3_decode_spec_i_port()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 ---
- drivers/target/target_core_transport.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/target/target_core_pr.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 4629c9343b..1d83388953 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -2129,6 +2129,7 @@ void transport_generic_request_failure(struct se_cmd *cmd,
- 	case TCM_ALUA_TG_PT_UNAVAILABLE:
- 	case TCM_ALUA_STATE_TRANSITION:
- 	case TCM_ALUA_OFFLINE:
-+	case TCM_INSUFFICIENT_REGISTRATION_RESOURCES:
- 		break;
- 	case TCM_OUT_OF_RESOURCES:
- 		cmd->scsi_status = SAM_STAT_TASK_SET_FULL;
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a328766..74b201511c 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -1555,6 +1555,7 @@ core_scsi3_decode_spec_i_port(
+ 		return TCM_INSUFFICIENT_REGISTRATION_RESOURCES;
+ 	}
+ 
++	tidh_new->dest_se_deve = local_pr_reg->pr_reg_deve;
+ 	tidh_new->dest_pr_reg = local_pr_reg;
+ 	list_add_tail(&tidh_new->dest_list, &tid_dest_list);
+ 
+@@ -1820,10 +1821,15 @@ core_scsi3_decode_spec_i_port(
+ 	 * was received.
+ 	 */
+ 	list_for_each_entry_safe(tidh, tidh_tmp, &tid_dest_list, dest_list) {
++		struct se_lun_acl *dest_lacl;
++		u64 mapped_lun;
++
+ 		dest_tpg = tidh->dest_tpg;
+ 		dest_node_acl = tidh->dest_node_acl;
+ 		dest_se_deve = tidh->dest_se_deve;
+ 		dest_pr_reg = tidh->dest_pr_reg;
++		dest_lacl = dest_se_deve->se_lun_acl;
++		mapped_lun = dest_se_deve->mapped_lun;
+ 
+ 		list_del(&tidh->dest_list);
+ 		kfree(tidh);
+@@ -1831,14 +1837,20 @@ core_scsi3_decode_spec_i_port(
+ 		memset(i_buf, 0, PR_REG_ISID_ID_LEN);
+ 		core_pr_dump_initiator_port(dest_pr_reg, i_buf, PR_REG_ISID_ID_LEN);
+ 
++		/*
++		 * __core_scsi3_add_registration() drops the dest_se_deve
++		 * pr_kref, but not the configfs dependency taken by
++		 * core_scsi3_lunacl_depend_item(); drop that one here.
++		 */
+ 		__core_scsi3_add_registration(cmd->se_dev, dest_node_acl,
+ 					dest_pr_reg, 0, 0);
++		if (dest_lacl)
++			target_undepend_item(&dest_lacl->se_lun_group.cg_item);
+ 
+ 		pr_debug("SPC-3 PR [%s] SPEC_I_PT: Successfully"
+ 			" registered Transport ID for Node: %s%s Mapped LUN:"
+ 			" %llu\n", dest_tpg->se_tpg_tfo->fabric_name,
+-			dest_node_acl->initiatorname, i_buf, (dest_se_deve) ?
+-			dest_se_deve->mapped_lun : 0);
++			dest_node_acl->initiatorname, i_buf, mapped_lun);
+ 
+ 		if (dest_pr_reg == local_pr_reg)
+ 			continue;
+@@ -1881,9 +1893,7 @@ core_scsi3_decode_spec_i_port(
+ 		}
+ 
+ 		kmem_cache_free(t10_pr_reg_cache, dest_pr_reg);
+-
+-		if (dest_se_deve)
+-			core_scsi3_lunacl_undepend_item(dest_se_deve);
++		core_scsi3_lunacl_undepend_item(dest_se_deve);
+ 
+ 		if (is_local)
+ 			continue;
 -- 
 2.55.0
 
