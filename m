@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972365;
-	b=V8DLvzMEddnzCVzTpdMeX5tBm7fTu29To/MX7xRuCL5TfUfPckb6bVdoJu66SrE8H+iR
-	 p9lrasCmNQPKiPNJu/BtUBcOgL/SQAwGNnUroTio0P2DHZFpbZXrKg8wKtMWtNCsV2Rjk
-	 2di9n3BZWvRRnwzbnN5sSmh0yo/deMzcO4iKob3C8CpK8T1eudM++UoSq/09A/OLDV+ly
-	 woTUIHFHwu+2vblej6B2VeD431lL7CrFW96VDcKscD25e+h88Gbxo8Jchg+JSGuODea3A
-	 xGuvbRRIQJQQ0mF2L9oHeeriM8om2TCGC9j1LELXREtGrg6gf95t7OHH5UDp8B9WH8g==
+	t=1797972371;
+	b=C9BwuiZxCSeAS3rDxDH7mHprt+gze5bI7EOs6dMKRfjDOMFGBbKbMdtVxwCPtcQmSLy3
+	 Ha8GLFEwrPQUAIiB3iFhm7V1C6huO6s2iR/dlb0T3SOrJOHAuRN2I9q9tugYYoP50S+5v
+	 Y8gr3yrBm62a8NwO8eAn1T47KUPVA2/PSGVtEb4J57f0i4KzrIuFmv40f5NZ8BE0qROeK
+	 T51Z2nErpUXkqpa7sXRpxiywoSlDMq5VMa41ln4P4nTIWBaZgxAu8ymjSmdJ5mRyEbvFg
+	 5Jk+ITqMpwJwXQYGbLdfaLUaB6czsXNVb8Jl706rHgTmtTfKDRsA1YaaQSKJuPpYiHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972371;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7wdX1UScd6/UlfSB3bcXz5Ub1v+LTB0ZPGVLujB74Y0=;
-	b=OG4BVHi3aRsAIAT44tWOdd04MKCR/iAGa1IUkuW6qykurmFvWMxBeDQtfCY/y4AV5MK8
-	 wQ+aE+ajCSDypkZMMJZwIi1Knx+I+4c14kM5a9W+Eo70LoQIApnTY3VIrdHXLrWWU5bJE
-	 gDu528sQOlniDaw1XVg2gKQTswL1TwvVkkzkAf2v4u6+pYkaNkv979/YxwKuPCti3mzlt
-	 LXykdpBvHElSy4EJFVGAfDaHlU2E5NVLl/Oxm/ZzD2UvTPQwWUm0W8UGyGkyqZdY0q+Th
-	 MjcHljLQ+3XASuR/KGW3iaulj4EP0z2W4S47Aejw3mVB2QztIOr6Z96X6IH9/a98RUQ==
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
+	b=n4f0eztUp6R7jddsoLGS8JA+9rKa0xNNn5vRUlLE0rzbCP7g8xP8Nikkkzwai39FAhzY
+	 JczYoy/gx8XpoCFAGm8M/1YuCJ9SXEXMXl+5XG+RmILapPsmIdi1K0I8wGR6DYme1yaq4
+	 +O5XO4OY+LL4sqz/I+eb1o2cbgjX/ptXY4dkHpTLeIA0hXaIgUBMU4bi0df021vlJk/fQ
+	 iDiJEDuduXUyR8+fdGEhOvTg6JMyP1EpmEwuNmhT1Ojl7KxohE/4A4i7WWobb57A66JTL
+	 1+QC7d+RyN0lJrdEWIthb0MkFEDXm01qTXphqAVAnvF/f7EoCKEQfGQY5OBwHWCs3oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHY3zadA;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ijnDQT/n";
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F54606A33C
-	for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 20:46:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20F54606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEBA606A339
+	for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 20:46:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEBA606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EHY3zadA
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f72cbf9d45so9168085ad.0
-        for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 12:46:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ijnDQT/n
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bbce259cf9so518290a91.1
+        for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 12:46:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797972364; x=1798577164; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7wdX1UScd6/UlfSB3bcXz5Ub1v+LTB0ZPGVLujB74Y0=;
-        b=EHY3zadAbElIBW+ZWveiEsy7USdoZBmDWi8FO/b7ue/i+tm9BEujRjgakvBaMQnQL+
-         Wr8tKKzXneCGWv1oWo337gEilKOI7NGm9U9mMHk5xGOKcp/fvxMgqPg3szN/fHBTc+bJ
-         9HFt5zrGALBHm7i4uN5W0AH0pDiTpKwSgRIXtdFfEwLn4xQ393wMhrjdJ/Ibxt8esVFx
-         iDXIqE/zXiNIvc+proMLQBnzEVNtn0wzYGLlCYXwowSTR5yebCxXI+MjR8nhdqenPmK7
-         pNcT8pu7FxvPEsKub2EwmqTp25v0TeHBfMkMaVMUsx+tmMHxKOY9WmThkoMdsIi64twy
-         rQuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972364; x=1798577164;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1797972370; x=1798577170; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7wdX1UScd6/UlfSB3bcXz5Ub1v+LTB0ZPGVLujB74Y0=;
-        b=bQksTBD0HLAh9zsAJWYJFoyxcoYJzZ/4kpiP4xjEGCuIzDyT+n2vn11vFh6gZMF73J
-         Gt6iYBzvTGFt6ucw2nPbKyftjwy/z5MPrD+LiDNgk+2A6qNp6UvyULDRNkuW2+fxZNQw
-         ItS+3vum7kJCfy2D7TdvjYCfYs4+w8bUlZ5c+z7pZYAeswubJSWfDtzWY1QWPvFgTZG7
-         9mkjOUHmfoaRO1WEx0GyqjKkhBc/wmeWtlaFzNwkFDk1druZ0iC1AIaZAVKKpgvnM26C
-         IK2pk+LpGs7ZpRc2tHI8retKE0p6c4pTZ42bG2BoINFBSYWTr6VwLz3b8vgCxfWBN0mT
-         tKWw==
-X-Gm-Message-State: AB4q+uF5c7y8s4a1ZiAfUx7ttKWhLVnQeTGRNrHMEKb9BgPwDmTlpoqp
-	vn0JL30YWwC0GI52j1vWKQJPN+wZFgmetz5+DAhbIgAV1ULNhe6ltZOE
-X-Gm-Gg: AZFdTZcmKGpYPp+3nYyYgaiRkPkckgdfJFx8mOlwi5bKuAojrvDtGousBigMlXDpuqd
-	KNbTYCWHZaVArfnIetaiFEDLIYip4KAJ5Bklew/bTvFzgAebjKI5xnflBv/uVBG0ztVMXRconh6
-	Q4xPZix/LVdtf1xl4cjtzKJvNoHmfbAL0T6YmWi+s+zk3hiip+Tz0ZSySOqri66hSmuAa3CSgvZ
-	7sr6MSJQjKxajyMINCAi5dNqlFqGxsnyv2KvWY4g78zEe02NVXCLJpK06K9MnUeVGSd+Jmx9Jqn
-	sZd/pgmHGaV2a5DKjce6uZF2KH2Foe+UpHk04YRxg7Y0GLiXzAa6AYvyxaAq8AJw4GscEE7o79v
-	mpvJmlkk6PSpEzm/PmbeXj3s4UdPOwzyZfVMvwFAhxCjs3SZKukzUxBNklLYphx7FqOpGglMvBh
-	BKRcn3FVT5eckG2l09Qwk3isVhdlB9tWpkTEn+FfJwfMKY94we67zzVdtK7h+7kJH5/bwae3Q5l
-	GZPe8mCh4RzmzXKcqAtQEV+B8NwDmZRkJH7YSgcvBMY2V4Sj6z2ta4uIYyZbvmSXfaB2XRHPCq8
-	U17oE/suXuThv2iP4A5bwwd2I7WLni2tUKjZ2YCxzKjTNDq9KFWLS5cbEi9ogFCRYgXQcJsPNJN
-	9NLr39gONM39q01vqqA==
-X-Received: by 2002:a17:903:32cc:b0:2f7:4b45:29a3 with SMTP id d9443c01a7336-2f771d44002mr26193545ad.6.1797972364289;
-        Tue, 22 Dec 2026 12:46:04 -0800 (PST)
+        bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
+        b=ijnDQT/nbcl6oiU3K+zWpXCAnsUnliw4C4QrNtjm2Xj6z69Jh45fGTChmx2BQOwUcH
+         n+arcXRi0kKyY1bZtp+VJ7arCVTMXUtRA03vx0jhGF/wEmTLZY4XsntYX8IlP/Fm6rho
+         EjqJM+JSyPRzjHhDyfWi9gVPq3I/QbKP4fwpYJjoxcD2xEXzQKmPXuex+MQ6yptbqVnW
+         PYemxxeenJlOknchVOKC6YZf/P1mFsivI4gyX3/kRBsaVROzExnA/Dw/xUsX8eGbIs2f
+         cldMzSAg6WhohyT/1FnWTEtGqWUGJz3fKZlpPiVsh6XWFX8E6zv+slXIVd49LSy8QWOV
+         AZZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797972370; x=1798577170;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GGFT+PcBeERqDoIPoRg3e+Cc/mpSPYWvBNzKzdeINOI=;
+        b=wFoB5kGq3WUYtgoMH7/I5WaftRIhI4jt8VKOxvOaj6KQefoI711Ol1Ypba7oDyIeyM
+         9zEFkkbIQRda77jn2BBYcQsi7Q8H8bPFgCnsj+ievicytLKoLnNbq5VycJOiVC0MFrW4
+         BteultbmqJE/EybvJzssrofb8zLitiOlKpZSggbrcJpSgLLlNrSMIjYoArpVx/nDdD5v
+         yQ+2xY6Xyu8zYxMbFfDIW3a07HznDSpiMpOg6iC+s3b4YlbDu17ObMl/mVReg4BZDABD
+         VLm806t0tBRx9aiw1pCQhL3WDnAd9HVl14650QTWfX/42ONb0zmZmoB2RlxFug7odgPZ
+         w2vA==
+X-Gm-Message-State: AB4q+uFMQUgnVmAZxB6N76PBMK2ttKcTbJgaM5NmwwZg2AQtF9ZI1qgw
+	YW0gVyNqnIcd2y0VMh5FURp5iv9FSkseImpEnl01fu+VD3eOxNkEVUW6
+X-Gm-Gg: AZFdTZfvxzN3NjmKdU0/R2vOlvPt267lxHodxVZEQowZI7EAWKml+0shZDxr/WXGf91
+	+UIUz8yg49f40OEcgUnvJv/poNRY3UjIBKtZo+/GVMd32ewv3yApKzn2L891vRs3I4hSjAdoUXZ
+	buH65I3T1DiyrKzswUy63lDVcNoYo3QDokOZL5PMTf+pSyXGrV3jxxtCe4UaLct+46k9u3dtcGi
+	1n3Tid23KRdwEEyQaGBxmvzV4VT0nxVZ6mJmhhbsEm0hu6H4UwMf4582jQHyTxYIgLnaJ49jSE3
+	Wx5JiZjxCcQBRWrGvuNX1fv0/6+01f0mnIs0yhrPSLPM46HtfMqVC0YD1r6nceT+moFuqIdGzMU
+	GysTDXjXlbU9fnwr45+eWdJ95hLBGJwXukkOOAjriI/PDyfa4ZcRcHy/tiLAaG5eBzvIIMbHuCn
+	Ot7/0VbHgfS5O621JFvVayE3Tkk5kj6FxoU0YKZ3Jg/n9jxQvdmfuer/PQFWPXJHWy5DYqE7uEf
+	2RLlMPKhi20WKC1AkJ/AbwaSalL35Ih5G6B+b5+O5+szzgBFmyHoUWZPvhsIqcVoXDq42Cp9xi/
+	/wieH6VnvVO1iUmrVA+ctc6ei/+6De/R9vPORBcuKUrfg9HtmySjPu1rpyIQ/nyhD+boEB7ePkU
+	TeCJgli0p+JIpjDXnMyJPzlp31BndvpL2y1Yilrg=
+X-Received: by 2002:a17:90b:5590:b0:3bb:88b7:ff74 with SMTP id 98e67ed59e1d1-3bbbaead447mr2088417a91.4.1797972370291;
+        Tue, 22 Dec 2026 12:46:10 -0800 (PST)
 Received: from nb-x1-03 ([181.120.128.18])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm74898965ad.30.2026.12.22.12.46.02
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm17271962a91.12.2026.12.22.12.46.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:46:03 -0800 (PST)
+        Tue, 22 Dec 2026 12:46:09 -0800 (PST)
 Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
 From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 To: Martin K. Petersen <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] scsi: target: core: Three persistent reservation registration fixes
-Date: Tue, 22 Dec 2026 17:45:05 -0300
-Message-ID: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 1/3] scsi: target: core: Report INSUFFICIENT REGISTRATION RESOURCES sense
+Date: Tue, 22 Dec 2026 17:45:06 -0300
+Message-ID: <3a55c949-fc4d-4059-bcb1-0e1299eb3858@gmail.com>
+In-Reply-To: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
+References: <587aaf39-8803-4dd9-b42d-a132f4a2fae5@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -97,42 +100,41 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three independent fixes for problems found while testing persistent
-reservations against LIO with two iSCSI initiators (6.12.113 target,
-fileio backstore). Each applies to mainline on its own.
+Commit 79dd6f2fd170 ("target: add sense code INSUFFICIENT REGISTRATION
+RESOURCES") made the PERSISTENT RESERVE OUT registration paths return
+TCM_INSUFFICIENT_REGISTRATION_RESOURCES and added an entry for it to
+sense_info_table[] (ILLEGAL REQUEST, ASC/ASCQ 55h/04h), but it did not
+add the new reason to the switch in transport_generic_request_failure().
 
-1/3 makes an allocation failure during registration report INSUFFICIENT
-REGISTRATION RESOURCES (55h/04h) instead of INVALID COMMAND OPERATION
-CODE. The failure was forced in a debug build.
+The reason therefore takes the default branch, which logs "Unknown
+transport error for CDB 0x5f: 29" and replaces it with
+TCM_UNSUPPORTED_SCSI_OPCODE. A REGISTER, REGISTER AND IGNORE EXISTING
+KEY or REGISTER AND MOVE that fails for lack of resources completes with
+ILLEGAL REQUEST / INVALID COMMAND OPERATION CODE, telling the initiator
+that PERSISTENT RESERVE OUT is not supported at all. Before that commit
+these paths returned reasons that were in the switch.
 
-2/3 releases the LUN ACL configfs dependency that a SPEC_I_PT REGISTER
-takes for the local and every destination registration. Without it the
-mapped LUN cannot be removed afterwards (EBUSY), and after a bad
-TransportID following a valid one, removing it hung in
-core_disable_device_list_for_node().
+Add the reason to the list of sense reasons that are sent as is.
 
-3/3 stops three lookups from taking a pr_kref on a se_dev_entry whose
-reference count already dropped to zero. It was found by reading the
-code; an injected delay in the lookup reproduced "refcount_t: addition
-on 0; use-after-free", a 120 s stress run without the delay did not.
+Fixes: 79dd6f2fd170 ("target: add sense code INSUFFICIENT REGISTRATION RESOURCES")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+---
+ drivers/target/target_core_transport.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-These are separate from the REGISTER AND MOVE pr_kref fix sent earlier
-today:
-https://lore.kernel.org/all/88d5e94c-4704-4d32-ad5e-08f354102e03@gmail.com/
-
-Not tested: SPEC_I_PT with ALL_TG_PT across several target ports (the
-test setup has one TPG).
-
-Ciro Iriarte (3):
-  scsi: target: core: Report INSUFFICIENT REGISTRATION RESOURCES sense
-  scsi: target: core: Fix LUN ACL dependency leak in SPEC_I_PT REGISTER
-  scsi: target: core: Do not take a pr_kref on a dying se_dev_entry
-
- drivers/target/target_core_device.c    |  8 +++++--
- drivers/target/target_core_pr.c        | 29 ++++++++++++++++++--------
- drivers/target/target_core_transport.c |  1 +
- 3 files changed, 27 insertions(+), 11 deletions(-)
-
+diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
+index 4629c9343b..1d83388953 100644
+--- a/drivers/target/target_core_transport.c
++++ b/drivers/target/target_core_transport.c
+@@ -2129,6 +2129,7 @@ void transport_generic_request_failure(struct se_cmd *cmd,
+ 	case TCM_ALUA_TG_PT_UNAVAILABLE:
+ 	case TCM_ALUA_STATE_TRANSITION:
+ 	case TCM_ALUA_OFFLINE:
++	case TCM_INSUFFICIENT_REGISTRATION_RESOURCES:
+ 		break;
+ 	case TCM_OUT_OF_RESOURCES:
+ 		cmd->scsi_status = SAM_STAT_TASK_SET_FULL;
 -- 
 2.55.0
 
