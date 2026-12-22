@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875196;
-	b=gxpfJEQ8IsH96X8HYnEc3bjBcM/0B2E/liiK2SpG+5G2eGknYohg3a6IxVYMln+DxQgt
-	 3tCZJx4MFdPiuGNaVEgTXSKYMnz0T1BN9va/vNGNbboaXZ+8Yw7QRC1h4KtNxaiakxmt5
-	 0nxu+rZWWFg8n8nVubeWHtz9qqOn1C5CMwRpKdO6jTsobNbtaJq6oWflEfA8AO/h80LLC
-	 DvybXOm9I6riQ7Cx1Jtg1kN9V/fg7+qqkvvbTQfC97VmWptmu6qZumhRQaPCkFzmg0HW4
-	 6u/XyzmfXZpntoL3CnNEgEwroIlT4Hprp7Oo1qlQYieGScZy0zAE1FOWrgsZ56FEP4w==
+	t=1797920267;
+	b=TugruC6VBDp7ocFsWebENTqwsrhwM+rHdc1NZYZDTvr789AMMLjSu8FajbkbtOnJhzXh
+	 UujFAT8qgJT6hsKU+WWXfNpP5sHblnTCjv0dRe5eQyihQ+DP4UvRIQp8az8RX76zIbhFJ
+	 b4yTCdxrAmsvWkFRj0wIJVugYAI5zzC6NlccKub1P1q+K3KZxKcCuzLlN1q5eHvNggv5e
+	 ei+KHEq7a89rfvDQxIXkPlN7FvkjDxZT2A2AXgiJ3QDGb/ivakuevVxDtyf/YSl70eIJC
+	 DVbAZs35RjXD4TlcMnjt7cez98RtN0M/JB/YMOz0+gbxRzNEvbP+7LXcgi6oAdexBcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875196;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yzMk4H+ut7OqKyQ+4aLNzrl8f9L65RkDu8LiziQE+as=;
-	b=asdSdgRdP2Xk8lmjafDi8EzRBDggcT5FCiQgI59V3erHVCxsGXamNiB/vId7J/DFJ1TD
-	 +iWpD7l52HdQRyrl8Jit1rqE7iypnsLhdplOKs2X8fQj6wX2fpApc2eUGuE/44mNp96Yf
-	 U08WRvrsUfT3uBhGEDJ3KwvDEtczde2uZogPgHoiDT7u9ZX27jH1WOsynRJtWs4yk/L4X
-	 1l0ndiy3YC7HWfiS7B2nUa4vaJKn0WHkAHa+euhQUphB0UKCqikVgOi5NKTKCbR/ENUlB
-	 sKi1S0Q9wKvqurR4DijiCl42eKtIdLQSFR8f7ry6VGJbgA0DjMR+w2wpgWsr4ne8FnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=J3Px/Kwhqf0Rb4+1+2X2AeG43/AA0m6SndqDn30dS6s=;
+	b=XT+zQp5DgNRDv5uPNIZVDVfC5aBg3FkON9+2hqAqWAMEFTZykY/+CEPpUZIx60TanxeJ
+	 +M1+QUqSArS0U0mV3KFiIdUnK1+Cq92Zx5R02oM8IaJnshtarHcktMSR3Dppqc6PncVPl
+	 VpJ8cq7cDAplu5sROElnxSf0XcmBbt4qr3ug7V6x7sqS9l7Ka27J6N5zGSd9R4owI53MO
+	 XfUxEoyexP4h9KvopIZXkdoFiB48sjjCj3pNu3HPYX1WseNqH5uF1oRXmb8wd7uePLYG1
+	 GxDLNj9NmltpT3kboYbxLsCCFuL/9v3xotkacSyWOm6BYASKeccGxix5sGe1LoI/bAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsGjgHaH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlw4x3jL;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE9F618B551;
-	Mon, 21 Dec 2026 17:46:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DC8606A31A
+	for <target-devel@vger.kernel.org>; Tue, 22 Dec 2026 06:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33DC8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsGjgHaH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9352D1F000D9;
-	Mon, 21 Dec 2026 17:46:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875196;
-	bh=yzMk4H+ut7OqKyQ+4aLNzrl8f9L65RkDu8LiziQE+as=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IsGjgHaHclt/GkALbyqif3d9j9MkvDiKvOMpjb8z/CKDrbhRHoMuvDP7ZOou7Y+U9
-	 nM/Dtq+juaLDFNhBEDP4l0oA3JSKMHkTW0ckaO1t0cbHK9WPCm7ylSglQ4hH7iAm1s
-	 k5t6t+OREjEoMQWmNtTZnDtCGrQ8q3bMHFa7Yh93Cm/FlGriF7CNb7XaThk1OD9Gcy
-	 9ArLulQdaZWcCUJSJQPoVCiOcc3G/f+RRqdIJxL4C+ZcKyFHvRMnL+XtTo5u6LKXhH
-	 4xRnaPIigUKdtxCVSOriDMoHmK1/ZJ0D9D/Rrbm0hkVC363lOKirVvybBQeo9W/i5G
-	 a8XdNjADvL4Cg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Serhat Kumral <serhatkumral1@gmail.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Leon Romanovsky <leon@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	target-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] RDMA/srpt: Fix srp_sq_size documentation
-Date: Mon, 21 Dec 2026 12:06:49 -0500
-Message-ID: <20261221171316.1184659-1094-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlw4x3jL
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f1d18fbb98so3323065ad.3
+        for <target-devel@vger.kernel.org>; Mon, 21 Dec 2026 22:17:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797920266; x=1798525066; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=J3Px/Kwhqf0Rb4+1+2X2AeG43/AA0m6SndqDn30dS6s=;
+        b=jlw4x3jLr+eFE74kViL+IO08ZGrY4LEIWiO1vShLGHGAsF5mJX9dhPxe3mvdPf4DxW
+         1RM/okgmq3T8vtGQKt7LR/G8HXRoTWHB6RNqQP7ntn/ocLoVDPE/vOXKl1NDJZJwe7fx
+         1HU31ydWl5xuKeGyHuuBKF7Kukc0Ki8bJHe9+7BcD8g2hM4osD4MBKArSQwr79aTG+/O
+         0O99QmHHF4hNAydpdq7JE/l7VU84wJZZoiaV/BShDDAWcBgBB3rfUj2K/gY7BDFIochX
+         k18ZB5JNG4MX3WSxRTuAfmgRvUzC1AtrXF5AaDdfTC5KuJDLvgDGnWIViZ0GHrGWT/yA
+         qZPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797920266; x=1798525066;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J3Px/Kwhqf0Rb4+1+2X2AeG43/AA0m6SndqDn30dS6s=;
+        b=k4HFc1NgkH18xuHIc0+ySl81jmiiLrmq1858k4yySBPvL1Tr1N6H6YvMy7uN0Ecdnv
+         Z9dNRk4IXdosDQTS3+dQl5iMUtY1O0X2/vosCelDE/7GUeCmQBJtQmD/KR5OZPbAYQP+
+         gOCKqSm17SbS4SWTo9uOjsP+JFxtXu+JxeLWcfhoDkzBtv4N2F6E4EupIgjWFfYp0ifJ
+         B/m7tz3OZQbz/+u2ORXuYXVd/XwXglgWGNwWYhbAt6YP2gnT4QXn+0/3tHbVHyB1eGaQ
+         PxHRNsBHNYieSSo4azPuuHagImSYGWiM5AtQZ8hvdKt3yL2uXXbivl4PS58gNmkEVz+X
+         7Vfg==
+X-Forwarded-Encrypted: i=1; AL+hErHGuDyEdc5fq+51peW+iwEcR5+KSL0p02R2VR2iHh/G9frZzcvNTZKkYf/bTAIYmx6TfGwoavSZOkg12EE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE25c2kwwA7+sv4d8ovKePUz29GB3azdd/wWRqi9SkZmCD9a6Ff
+	m9h5qZ5llkxZoFf2Hz3ESvZXp61NiAETCqLRz8kx3trYL4g3uSrHaFXtichIXMNX+0M=
+X-Gm-Gg: AZFdTZeVOJ7GhaUJV4mjhqcByl2f20/5Mde+OPFwcCWetndBVYy/7+reLaHQlL1BECQ
+	XdYr930My6Pe7qQHjod2jVSENJABmK+wMrJe/WS297eVh++FNMfxcALDess2L+mVgv6qn8fAwnE
+	I9PcMPNLKqlbklodsOofL6RmQ/n0RB8pkSgsWmRn/fPt+7BdXhXfax+0+vmYNAQSelUDUIWYv3u
+	V5jJ9NQ7OV77atjxPSWD1KVLhsRwqdT14Ndww1e2uAwnVPft73qidzGbInoQQ12Kwyv1ojkfPde
+	HZt2D2fV21aUkpQ1p82e/4oYpoUNRTB917d/P8OewGgmzQpN8yEtiDdzxGnNfrQFuZMx+Rd07XG
+	MQVlNoOUbDDxFPKPMZ9zVk7GEXtZj/5+RclRTLs3bFLbHLuZFKOVOsFrRg1YgMNFXP5ZftGWXKt
+	ibhBWN3FLUzRxMplGPUs/6CdrDJwplTARY4zhKMBOpybCrBmW8MV0PD74kjVZYxqaBpUVTB4kMv
+	6ASpJFFXvCoGXzRnsOvrBjKI4GycxBv+bOFde3avjt2UxNlRsW0AKmo+LjScus36UBA0GtaM6FI
+	pNAk8E3ENQWQWXvOQONaI2N9J8JcgoC2cYplTCOVWMdLfaM1lIqlaGE/kAisxjDSP1X26IvV1+u
+	O3twJxEDCz7FNMLQp4A==
+X-Received: by 2002:a17:902:c94d:b0:2f5:9f20:d408 with SMTP id d9443c01a7336-2f77157bd18mr9104225ad.0.1797920266447;
+        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
+Received: from nb-x1-03 ([181.120.128.18])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f752673088sm27778665ad.8.2026.12.21.22.17.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: sashiko-bot@kernel.org
+Cc: Martin K. Petersen <mkp@kernel.org>, target-devel@vger.kernel.org, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] scsi: target: core: Check the I_T nexus registration for non-holders
+Date: Tue, 22 Dec 2026 03:17:11 -0300
+Message-ID: <54e24d4d-2f7d-4e57-9c86-bd5c1beffe1d@gmail.com>
+In-Reply-To: <sashiko-outbox-274565@kernel.org>
+References: <2d7f0a3b-b11b-4787-aea3-b4aabdc0f495@gmail.com>  <362d9b46-7a57-41e6-baf8-d281479beced@gmail.com>  <f3fbb96c-199b-4a99-b57e-200455fb0078@gmail.com> <sashiko-outbox-274565@kernel.org>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -65,279 +98,43 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Serhat Kumral <serhatkumral1@gmail.com>
+On the two points:
 
-[ Upstream commit 6334cdf33fc3c47a8e90af8ea492ad0f75c6d51d ]
+> - [Medium] scsi: target: hot-path lock and O(N) scan in
+>   core_scsi3_nexus_registered()
 
-Replace "Shared receive queue (SRQ)" with "Send queue".
+- The normal emulated-PR path already takes dev_reservation_lock for
+  every command, with or without a reservation. The new lookup takes
+  registration_lock inside it only for a non-holder under an active
+  reservation, and only in the access-check branches that read the
+  registration. That nesting already exists in
+  core_scsi3_emulate_pro_preempt() and in the previous isid_mismatch
+  path.
+- The walk does lengthen the hold time. In the two-registration VM
+  test in the cover letter it cost about 50 ns per command in
+  target_check_reservation(); the IOPS runs did not resolve a
+  difference. That figure is for that setup only.
+- Registration still decides opcode-specific cases under every type
+  (MODE SENSE and SECURITY PROTOCOL IN under Exclusive Access, PR OUT
+  actions), so any further skipping has to keep those. Making the
+  registration list RCU-safe is a broader change than this fix.
 
-Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
-Link: https://patch.msgid.link/20260914130536.19769-1-serhatkumral1@gmail.com
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+> - [Low] scsi: target: binary ISID collision in
+>   core_scsi3_nexus_registered()
 
-LLM Generated explanations, may be completely bogus:
+- Both cases (an empty ISID in a format 01b TransportID against a
+  session with ISID 000000000000, and upper or mixed case ISIDs in APTPL
+  metadata) are listed in the cover letter. The lookup agrees there with
+  the binary compare that already identifies the holder, but it can
+  differ from the text compare in __core_scsi3_locate_pr_reg(), as the
+  review says.
+- An empty ISID does not encode the six-byte ISID a format 01b
+  TransportID carries. Rejecting it in
+  iscsi_parse_pr_out_transport_id() is a separate patch, which I am
+  preparing.
 
-**Backport `6334cdf33fc3c` to the checked-out v7.3.6 tree.** Its
-InfiniBand driver guide tells readers that `srp_sq_size` controls the
-shared receive queue. The driver uses it to size the send queue, and
-takes the shared receive queue depth from a separate parameter,
-`srpt_srq_size`. I verified that the patch applies cleanly and that
-kernel-doc renders exactly the corrected sentence. [Local driver
-guide](/home/sasha/linux-cve/Documentation/driver-api/infiniband.rst:98)
-· [Send queue sizing](/home/sasha/linux-
-cve/drivers/infiniband/ulp/srpt/ib_srpt.c:1860) · [Shared receive queue
-sizing](/home/sasha/linux-
-cve/drivers/infiniband/ulp/srpt/ib_srpt.c:3235)
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `RDMA/srpt`, action `Fix`. The stated intent
-is to correct the documentation for `srp_sq_size`. |
-| 1.2 Tags | `Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>` ·
-`Link:` [original submission](https://patch.msgid.link/20260914130536.19
-769-1-serhatkumral1@gmail.com) · `Reviewed-by: Bart Van Assche
-<bvanassche@acm.org>` · `Signed-off-by: Leon Romanovsky
-<leon@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies the wrong queue name and supplies its
-replacement. The message gives no affected version, runtime symptom, or
-user report. |
-| 1.4 Hidden fix | The documentation error is explicit. The diff
-contains no executable change. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/infiniband/ulp/srpt/ib_srpt.h`,
-with one line added and one removed. The edit is in the kernel-doc for
-`struct srpt_port_attrib`. No function or declaration changes. |
-| 2.2 Before and after | The sole hunk changes the description of
-`@srp_sq_size` from “Shared receive queue (SRQ) size.” to “Send queue
-size.” This changes the text generated for the driver guide. |
-| 2.3 Mechanism | `srpt_create_ch_ib()` divides the configured send
-queue size between send work requests and RDMA contexts.
-`srpt_alloc_srq()` obtains the shared receive queue limit from
-`sdev->srq_size`. The old comment identified the wrong resource. |
-| 2.4 Quality | The replacement agrees with both allocation paths. I
-rendered the structure documentation before and after with warnings
-treated as errors. Both runs passed, and the queue description was the
-only output difference. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame traces the comment to `a42d985bd5b2`, the initial
-SRP target merge. Its implementation already assigned `srp_sq_size` to
-`max_send_wr`. Ancestry checks place it in v3.3-rc1 and v3.3, after
-v3.2, and in the local HEAD. |
-| 3.2 `Fixes:` | No `Fixes:` trailer. The introducing commit and its
-original implementation were verified independently. |
-| 3.3 File history | Earlier changes included kernel-doc markup repairs
-and an unrelated use-after-free fix. The candidate’s parent and local
-HEAD have identical `ib_srpt.h` blobs. |
-| 3.4 Author | Serhat Kumral also authored RDMA/ucma change
-`8049741ac93a`. `MAINTAINERS` lists reviewer Bart Van Assche as the SRP
-target maintainer and committer Leon Romanovsky as an InfiniBand
-maintainer. |
-| 3.5 Prerequisites | Field-specific history includes a queue-pair
-allocation retry and a local-variable rename. Neither is a prerequisite
-for replacing this sentence. The exact candidate diff passes the local
-apply check. |
-
-### Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the submission by patch ID. `-a`
-found one v1. The four-message thread contains the submission, an
-automated review, Bart Van Assche’s `Reviewed-by`, and Leon Romanovsky’s
-upstream acknowledgment. No objection, revision request, or stable
-nomination appears in that thread. [Original
-thread](https://lore.kernel.org/linux-
-rdma/20260914130536.19769-1-serhatkumral1@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` listed Bart Van Assche, Jason Gunthorpe,
-Leon Romanovsky, and the `linux-rdma`, `target-devel`, and `linux-
-kernel` lists, alongside the author. Bart supplied the human review.
-[Maintainer’s reply](https://lore.kernel.org/all/fd5c74c9-815a-4be8-
-a310-446a84e0b31f@acm.org/) |
-| 4.3 Bug report | The `Link:` leads to the patch submission. The thread
-contains no report of a user incident attributable to the wording. The
-number of readers affected is unknown. |
-| 4.4 Related patches | The author separately proposed validating
-`srp_sq_size` against completion queue capacity. That patch changes
-`ib_srpt.c` and has its own revision history. The documentation
-correction is a standalone submission. [Separate validation patch](https
-://lore.kernel.org/all/20260925213629.8039-1-serhatkumral1@gmail.com/) |
-| 4.5 Stable discussion | Targeted stable-archive searches for the exact
-subject and original Message-ID both returned “No results found.” No
-separate stable discussion was verified. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function is modified or added. The documented
-member is `srpt_port_attrib.srp_sq_size`. |
-| 5.2 Readers and writers | Device setup initializes the field. The
-target portal group’s configfs show/store callbacks expose it for
-configuration. `srpt_create_ch_ib()` reads it during channel setup. |
-| 5.3 Callees | Channel setup uses the size when requesting completion
-queue capacity from `ib_cq_pool_get()` and preparing attributes for
-`rdma_create_qp()` or `ib_create_qp()`. Shared receive queue allocation
-separately passes `sdev->srq_size` to `ib_create_srq()`. |
-| 5.4 Reachability | Both IB and RDMA connection-request handlers reach
-`srpt_cm_req_recv()`, which calls `srpt_create_ch_ib()`. For this patch,
-the relevant path is documentation generation: the driver guide includes
-the header with `:internal:`, and kernel-doc emits the incorrect
-sentence from local HEAD. |
-| 5.5 Similar wording | The module parameter `srpt_srq_size` also says
-“Shared receive queue (SRQ) size.” That description is accurate for that
-parameter, as confirmed by the SRQ allocation path. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Present locally | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`; the Makefile independently reports 7.3.6. The incorrect
-comment is present at [ib_srpt.h:353](/home/sasha/linux-
-cve/drivers/infiniband/ulp/srpt/ib_srpt.h:353). |
-| 6.2 Backport difficulty | Clean apply. `git apply --check` passed on
-the exact candidate diff. No adjustment is needed. |
-| 6.3 Equivalent fix | The local source and generated documentation both
-retain the incorrect wording. The path-limited history search found no
-equivalent correction. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific.
-`CONFIG_INFINIBAND_SRPT` provides the SCSI RDMA Protocol target. The
-impact of this edit is limited to its documentation. |
-| 7.2 Activity | The local driver history includes July 2026 fixes for
-allocation unwind counters and task attributes. The header history dates
-the incorrect sentence to the original driver merge. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Readers of the SRP target source or InfiniBand driver
-guide, including people consulting it to understand the configfs
-setting. |
-| 8.2 Trigger | Reading the field description exposes the error. No
-hardware, timing condition, or privileged operation is needed to see it.
-The frequency of consequential confusion is unverified. |
-| 8.3 Severity | **LOW.** The verified failure is incorrect
-documentation. No crash, corruption, security impact, or observed
-misconfiguration was established for this commit. |
-| 8.4 Trade-off | The benefit is modest and concrete: the stable driver
-guide identifies the correct queue. Regression risk is negligible
-because only a comment changes and the rendered output was checked. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the demonstrably false
-description in the stable guide, confirmation from both queue allocation
-paths, maintainer review, and a clean one-line correction. The limiting
-factor is low severity. Whether anyone misconfigured a target as a
-result is unverified and carries no weight in the decision.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Implementation checked and
-corrected kernel-doc output verified. |
-| Fixes a real problem affecting users | PASS | The local driver guide
-gives readers the wrong meaning for an exposed setting. |
-| Important runtime issue | FAIL | The demonstrated defect is
-documentation-only and low severity. |
-| Small and contained | PASS | One comment line in one header. |
-| No new feature or API | PASS | The declaration, configfs interface,
-and executable code are identical. |
-| Applies to the local tree | PASS | Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** The documentation-fix exception in the requested rubric
-applies. The local stable rules exclude trivial edits without user
-benefit. Correctly identifying which queue a configuration field
-controls gives this edit a concrete benefit. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
-
-**9.4 Record:** The correction merits backporting to v7.3.6 on
-documentation accuracy and clean applicability alone.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited upstream subject search.
-`git show` confirmed its hash, subject, body, author, committer, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed the single `+1/−1` hunk.
-`scripts/kernel-doc -Werror` succeeded on both headers. Comparing the
-output confirmed exactly one sentence changed. |
-| 3 | Used line-range `git blame`, inspected the introducing commit’s
-source, and ran `git merge-base --is-ancestor` against release tags and
-HEAD. Path-limited header, author, and field-history searches
-established the history. `MAINTAINERS` confirmed the reviewer’s and
-committer’s roles. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read all
-four messages. Direct web views were inaccessible. Public-inbox queries
-recovered the related submission and returned explicit empty results for
-both exact stable searches. |
-| 5 | Semcode was unavailable. Source searches and function-body
-inspection traced field initialization, configfs access, connection
-handling, and both queue allocation paths. Checked the guide’s inclusion
-directive and reproduced the incorrect text with kernel-doc’s internal-
-symbol mode. |
-| 6 | Checked HEAD, release description, Makefile version, worktree
-header, recent history, and candidate-parent blob identity. `git apply
---check` passed without modifying the checkout. |
-| 7 | Read the SRPT Kconfig and maintainer entries and inspected the
-latest 20 path-limited driver history entries. |
-| 8 | Compared the complete diff with the code paths and review thread.
-These establish a reader-visible documentation error. Runtime harm and
-the number of affected readers remain unverified. |
-| 9 | Compared the evidence with the local stable rules and the
-requested documentation exception. Temporary sandbox-space failures
-interrupted some lookups; the source, archive, apply, and rendering
-checks reported above completed on retry or through the indicated
-fallback. |
-
-**YES**
-
- drivers/infiniband/ulp/srpt/ib_srpt.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/ulp/srpt/ib_srpt.h b/drivers/infiniband/ulp/srpt/ib_srpt.h
-index 1dce9bcb490f0..d9061aa65c1a8 100644
---- a/drivers/infiniband/ulp/srpt/ib_srpt.h
-+++ b/drivers/infiniband/ulp/srpt/ib_srpt.h
-@@ -350,7 +350,7 @@ struct srpt_nexus {
-  * struct srpt_port_attrib - attributes for SRPT port
-  * @srp_max_rdma_size: Maximum size of SRP RDMA transfers for new connections.
-  * @srp_max_rsp_size: Maximum size of SRP response messages in bytes.
-- * @srp_sq_size: Shared receive queue (SRQ) size.
-+ * @srp_sq_size: Send queue size.
-  * @use_srq: Whether or not to use SRQ.
-  */
- struct srpt_port_attrib {
--- 
-2.53.0
-
+I can respin to drop more lookups from the generic tail of the access
+check if that is preferred.
