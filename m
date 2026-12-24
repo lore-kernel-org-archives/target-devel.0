@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075981;
-	b=Nnbkyy2vJ3D8KhZBVoA75sjg3CtLJQL8ap2BU7JIA/NptUe4ua4Uli0E5fNg1fZYfr4M
-	 jDJuu7Ax+rX0zVQObsdo2hGsHf0t3Xt7WeZf81to21qRGQaw/s/Tvx+Hx0IxlKAx/yKIY
-	 acchdSpa+Cg6bd0AMIIynIvufvpZN7AJfiFlLF/t9ExMf25MQy2/LcjVhWLtG4Rv70Mn8
-	 GJRiWMgDFJiPcsofKDqXWccO75JTzKZNwhHGRuIR1lpBTJjN5U4Z1hbfnpX9l7Wx1cZIL
-	 kXWS7v9UsCJ6Q25/be/kyo6ApqMf5Crb8kTFjQJhVtxiU2I9bHWBYcjvbWAvoXBN/Ww==
+	t=1798075985;
+	b=dDnzZtEA18d2JUtvuEery8fR7aJ0U+zr8sHlaLWkWPWbVi+YmT7e/DtqIb7K67hB5x21
+	 4T7YPM3r9PPG4BOt0EZJAaT1syHko7pCMI8l4gFq9KeKF/m4oMVtc74lfAt22d1pC3LBY
+	 VLjMu/1HTLdNs4V5Fjb86t6OCnk4vc1RGifIKx7SKZxt/cbkSgsVr8EjN02zgg2lqHPli
+	 JNyw0rOdzHeQxvFM2+ntgJy3Cw/YGJnwIB1y1OCpcb2l3Fgq6lzIIJM9ZSM/RECE/5MzA
+	 zIM8OFnFt624wzGLcgiJMirjmD7ciH/59Kz++0fhwmd3NXVuMmPV8Z6UChwGRXHs6lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075985;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RF+n/NUe2RLFBxde9J5MrQGmdi+Ng8tEkHdivS3jAlk=;
-	b=AQZE/QXlkhPYikPA1qZFyMUd+eVWwTYgqbdfEIzqIDfRcZuzjR4v7heCC7VR6sfNlFEq
-	 zApk2YpyxW0ksc75/ROO5ETCUU4+ClrWDdNHcxvl0c3wm8OdWV6+DbLjeWXh7MRdJDKBr
-	 s7GE15NPlu2vMNnyuQ1YbCYchqi+PJD5eefx/IeluvuNpU3upvk6WkhotVYLQIOqa/Eau
-	 emNdkqYarwnhGm4Rsvv4rIPBIHPmWJFZd2M/Q/NBLb1IsX2DeX0+8uMhkWKZJAdpsFwbH
-	 BjuSwzFcRj6uQ3FU7rP0RFZD+0Xa1KHsleZXjVHZYPHejtmcFtmG4lt/gE5jQzi+j6g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
+	b=VMdtxAAJCqsY2/W2a8y8thqp+59R17kD6Veizu8ZsVdwFZ4aIdFVgJBo/+Wj3PUYBJ1e
+	 A0LZagI4LuZmBH5fO7Okw+P18pXpJnstX7e+6digIG1U7Sz3iSrSD7cr3m3NRfOOBAtGZ
+	 1TiSTLyNekf20KdldSrBFzY+yE2WVKEM5vb366cAju+DCERuMZfQDdaYTlQKPRYC7peFt
+	 CDpb4YoKTtSXbLge2/QALMSmgghFoth7nNriKEw/kHayNJMDXI7ETaqZJ4Zh7/5L9ndHX
+	 v8RVrrJl18N8yqgcKL/uBu5xP/TMYEUAwNPx1aPiFK63XUh1/45XqBVMB2/EN0Lp8SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q901bJ8f;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkyLpb+W;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1EF606A31F
-	for <target-devel@vger.kernel.org>; Thu, 24 Dec 2026 01:33:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1EF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A2B606A333
+	for <target-devel@vger.kernel.org>; Thu, 24 Dec 2026 01:33:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A2B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q901bJ8f
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e647b688a3so1542411b3a.0
-        for <target-devel@vger.kernel.org>; Wed, 23 Dec 2026 17:33:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkyLpb+W
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7763c26e0so9874915ad.0
+        for <target-devel@vger.kernel.org>; Wed, 23 Dec 2026 17:33:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075980; x=1798680780; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RF+n/NUe2RLFBxde9J5MrQGmdi+Ng8tEkHdivS3jAlk=;
-        b=Q901bJ8fbNyw6MShPwyKSFqpZaR5aNgurgLFCTZ8R3gJkUFDd167Dgawlftnsk6GHb
-         J/uW6tW2FKKRJOwgVcKTlGxgPntgJQCJapg7ytjo8zzIS9BWE8nb3b8nPYNMG4RHjgEc
-         erefau9i62E4LFK+IoZ2ws5Gry7TRyVzSdDV/ec7CDThyx4Jw0L6e7gSCoG6ukSrLF3k
-         oNc0UVwo7hB3/SOw7aS/wCFWs675oSLC0I9zGsxv1bUllt3EkkSz2+6Mxc1hH/XEVtyo
-         Zo1YPVSbWLw3rlE36jjC/7OucW4jaaPJYefCkZMb6qbsOfyiNM1V/nyfJwBOCWQAE8nu
-         DCTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075980; x=1798680780;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798075984; x=1798680784; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RF+n/NUe2RLFBxde9J5MrQGmdi+Ng8tEkHdivS3jAlk=;
-        b=G8LuPWfAgz6ogKCZbmWj0KROOVyzjh50b0j0EZamvDj3DWGtiBTV13viJNMaM1/ZHP
-         np6FpNa/Zl+ihh0Z90ElLiCNq4GMO/FiVj82m3gJd+nsLFh6k2FJS12GfeqglK7kSiI1
-         m7dqT0QYgd65idnpORA/MmfKgn7lIJZEWBJ9fLYOGg9hDNxabG9DZ0e+fZlFI7QCTCqY
-         sWlYT/GqXFJOD8GOneeE7hD2MEgN9NSi7oIVPtAiAh8GH8xUlQ7Zn1fMdm6QFmrHiV8b
-         CpyxkEkHu2YdeokulT6zoghmEmoNKo/T6WeTE9OxusXom8sh8U9tZKbYoHECPGq6dKM0
-         4t0w==
-X-Forwarded-Encrypted: i=1; AL+hErHFLDzgvDgGTOVDrKXN8LyNFFW1Jq32z9wOleERlfhfcyyXeH35GG4/kv8UABkn3HGxqyhAhlaUoRMql4M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRVRXQgrRbtl+Lug/uxKrofaqYbuG86PsvrlbUqcQqUQrZ59oD
-	XVzOs2rv2Ea4Gpb192nk8o1WgmJRJT4lsF5EZqgK2JsA0SP9AREWF/eIJXJfN8wNxxpXBZ6f
-X-Gm-Gg: AZFdTZc5E1j14Nw5/S3E7TNNPEfK7BXO5Af90ac8Mj7625Btk/czt1+yOFWu0p9hmlv
-	T6H03/R8X2UkAO7/6VlgO23K6GNlG8g2BEw29JQGCZ9+yri+ZSQTN9TdnJDBc8btHvzz1CZnctR
-	2RPEq28R/+ZCz9z53ogzl2CPsbSfcRuCFFXL9xOlhEjatjihG13b8jV0LUU2S6R6HghsOgXiDIh
-	ZXQobIrE1yT8WBwoAcex/ZiC6+18LK6Fgbfiy2Wz7Fo2ZsqiXabLqLzpqArLW3O2k/KNJTxbCSV
-	VmUyOWFZom+T+4REQUAE3bQNJ9c6/erNhZZUqFVoC4G3Dvsmnb9fPALxB0JwEh28mnS8Bn6RGCA
-	nEFPLZZozujLIs8Kq/GIMzCY+cUI+njCNz8mzbZUS1fo0wHv0OEiar11zlCmdLLT8C2NPuekajS
-	d0qU8V8+OZ9gCnqkmVB9M0rg4zyZWqZQWGi+GyYfSQg9282nWoegEWmWepXEQOiRidyMQLU1bft
-	lA5seCQAgmSTGASR1vD3cEGm5+ECPBHktMM/wt9V7MJMlcrdHUoylEWHo0xCsT9hKOr+/1W91Jy
-	XNSpx/LlVXYiKBaXbEm85NCsEunDPq34Y0uYanbmDKttJQNNwvyohlWYYdnMe5N2eEGuGkbX2ow
-	8XqJaDzF4pmXXgQShC0S/6p6HvRJqJ3FYWGJDAyMWSU5Hsd8u63rcr6yWI0qMbJHxYw2vmPEPWS
-	E7l8xOGiFkvPoS8a3E3619lIwSny8QD/XN1D9GDEd/Jy4iedojDa3gQ78jUHPxAfPhal0al/cVH
-	ULWGWTnNOob+KNN44lhPkEyCl84NSHZk5nGRyXPqJg+dtLtJtZg7+EFkd/v8K8q2YrpY+AfnqJ/
-X-Received: by 2002:a17:90b:2244:b0:3bb:6705:2651 with SMTP id 98e67ed59e1d1-3bbbb482bdamr4138129a91.16.1798075980046;
-        Wed, 23 Dec 2026 17:33:00 -0800 (PST)
+        bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
+        b=qkyLpb+WSfZ7oXhftiFKwRgUnE3X8zNgXoYt+8gM3QWE8+MkxlFRcXv9vdjuQew2Ic
+         XPOaDUkpafsWq6Y2yGEl2SRtTKVTHAO8n/B0W09NgcFvOHClNJTRSskmLGuYKz7gI+ay
+         3AsoimyxIZ88D07dt904vljeE6v6AxRvfJzr/FmIdnD/ve2SpVpGmiM+Cu+2wxQcpjo3
+         SBONsRrQDYC/+gKmdp5BKF+exKuKmdaDhKOS3O05b2XVm8erE5LkQl1Hf/jgprQivwAp
+         Nav8R1GKHCYpIhcnmhNNt4OWzJ+5qurcele0TFsSvx9nVVgoJm+6Ogmq3QTIL52YsRIz
+         l6Ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798075984; x=1798680784;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
+        b=eZkZ4VJ7IcthgwtLskpCFzFkRVQ/4mjFQtOc/grTt5tS3dpvd8vkmfoB9Ff5+Fbxke
+         qK/3+Pb3JRXvq9Hrh4YQ7C2dg62bFV4G+xkrdshV9miGOrD60Gl/20Nj2sLuSN1Dewr2
+         3jwc4697MII9fexibSXtMM0OEQoF0qdWp02FUgX2iXsox66m5Y5FV/Y0fFul+Ab9ElIw
+         8GFr+8mKWWM9UrRVMGj/CsIf75Z/EPx/INrE0fS8JVtyR4fA75dxDO8Oi8aKYKJW7Dfb
+         ICNnyruc9asF99BaH6EBLSfZDnaRrXBUGiR4o92zAzTfB0QW4nKQWu0tzh8fWJOGxDAn
+         wboQ==
+X-Forwarded-Encrypted: i=1; AL+hErHz/eevcyEIZszMB8Az6CONgosZO7jigw11r9L0iuOJntI2U0R4Q+4SMskR2KtWXiTaPDUUA0Jclw12eHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqDud7j9WQGxiKlTVe/VsxrZrhdfiHPKabZ12xw64D/OhQy1eQ
+	xeq6NjeIhpBNMg0aGbS2shkSQQtyYRkLvwrxIvH5zcaZ6h42m172FY4hcVMHaQxrTVtuW8A7
+X-Gm-Gg: AZFdTZf1+KlQc8ysFzQge7t7MtwuxZdqRpNLvC0vWB1s7OwwkYQ1j4JjyNeCvJH7qz2
+	XQR1FOr/xkzAwk8EME9We25V3cOAsAFRU63/7+3tQ6X/kWFqKgmEKn5417KYhv2CK/DsBCYu0hq
+	lrkp2oWcU3tCcKxYpYRKRD2/NX8BId5dWnD8rPqLLGdDA0tAuCPNoZ3Gx4iHgXmo/4EkwaqKUal
+	u8JehcE/eVCPT+7Tt/6EGpGNYMTZEoB4WVyBRqYDcv0EwAGeVegYt6AePcHKNKxbS6TcE5oy4zE
+	8SGiWRpyM3+h9Nt4olWTVaegogPjZ90KqY5XoKH6B4oHBtSMkJU5vydfJ/8lnoAPV98FnT0D/OT
+	f1KlDPnnQoQnWNWBNJ6HRfvBkTUmIQufaOq0eYnzToJZk0nHihHBqOMePo65SGGKBwkxJVenp2U
+	+l0yv7HgktshKz67ikkGQeCRy9hrhDIFSJSkgWfbPCDXG23Vn47BD9otfT8oNFomU1+kPYvZwlx
+	IXVfjQrmYI598NHv/62LpycfE6OicyC8KfRLEC8jNgQ1Rb96pX04HMAVsM45ZqLV03eCLral3tw
+	mplUkC6Rm468cx8YHPcyzkuifsE2pZffncuNkvuA0iy6uptDvsm40yV23CTD8OnuW1vghSbUjiq
+	z+hQaLs5ocZgTUG+k0Qi8QACYbIVBiw6l3RqrOHQSeXdnN35LNHhFWLNWjXEjpnnpOY/r1u2Hxh
+	IkeXU2FttCm5gGsMNibAQDrfid54qQ3myQ4FVeLBfvhLxStpV8w6pOVcDjWM5VbvH3bESnAE8A6
+	BcChzKQ4Nsuf48WAKwaITjm+/5Q9ASpCThRF/uFdY6aQqat175Tf1MULRcMfmPzEe7RdS7XC6NT
+X-Received: by 2002:a17:90b:4c45:b0:3b9:d165:97e8 with SMTP id 98e67ed59e1d1-3bbbb4a13d9mr6794075a91.10.1798075983866;
+        Wed, 23 Dec 2026 17:33:03 -0800 (PST)
 Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm22905370a91.10.2026.12.23.17.32.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm22905370a91.10.2026.12.23.17.33.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:32:59 -0800 (PST)
+        Wed, 23 Dec 2026 17:33:03 -0800 (PST)
 From: Daniel Wade <danjwade95@gmail.com>
 To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: Maurizio Lombardi <mlombard@redhat.com>,
@@ -89,10 +90,12 @@ Cc: Maurizio Lombardi <mlombard@redhat.com>,
 	linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/3] scsi: target: iscsi: fix session use-after-free on non-leading login
-Date: Thu, 24 Dec 2026 12:02:38 +1030
-Message-Id: <cover.1798073391.git.danjwade95@gmail.com>
+Subject: [PATCH v3 1/3] scsi: target: iscsi: factor out iscsit_stop_kthreads()
+Date: Thu, 24 Dec 2026 12:02:39 +1030
+Message-Id: <43f05f8ba2ac0e5cdef5e10f7420e5312b047020.1798073391.git.danjwade95@gmail.com>
 X-Mailer: git-send-email 2.39.0.windows.2
+In-Reply-To: <cover.1798073391.git.danjwade95@gmail.com>
+References: <cover.1798073391.git.danjwade95@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -104,45 +107,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A non-leading login can attach a connection to a session that
-iscsit_close_connection() is already freeing. Patch 3 checks for that
-before attaching.
+iscsi_target_do_tx_login_io() stops the RX and TX kthreads and releases
+the bitmap slot inline on its error path. A later patch needs the same
+in iscsi_post_login_handler(), so move it to a helper next to
+iscsit_start_kthreads().
 
-Patch 2 is new and fixes the leak Sashiko found in v2. It leaks without
-the series too.
+No functional change.
 
-Rongen Wang also posted fixes for these two after v2:
-https://lore.kernel.org/all/20261127-b4-lio-iscsi-session-closing-v2-0-a3ac8e88cbad@nitrohex.com/
-Patch 2 does the same as 2/2 there, plus the locking for the race
-Sashiko found in it.
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+---
+ drivers/target/iscsi/iscsi_target_login.c | 17 +++++++++++++++++
+ drivers/target/iscsi/iscsi_target_login.h |  1 +
+ drivers/target/iscsi/iscsi_target_nego.c  | 17 ++---------------
+ 3 files changed, 20 insertions(+), 15 deletions(-)
 
-Tested over TCP with KASAN and lockdep. iSER and cxgbit are not tested.
-An AI coding assistant helped with finding the bugs and with the
-patches. A reproducer is available on request.
-
-v3:
-- new patch 2
-- patch 3 (was 2/3): drop the ISCSI_TF_EXPIRED check, patch 2 covers it
-- patch 3: clean up with iscsi_target_login_sess_out(), don't count a
-  refused login as a success
-- drop the old 3/3, b30d7199af28 ("scsi: target: iscsi: Run the
-  Time2Retain handler in process context") fixed that
-- rebase on mainline
-
-v2: https://lore.kernel.org/all/cover.1794739041.git.danjwade95@gmail.com/
-v1: https://lore.kernel.org/linux-scsi/cover.1794732723.git.danjwade95@gmail.com/
-
-Daniel Wade (3):
-  scsi: target: iscsi: factor out iscsit_stop_kthreads()
-  scsi: target: iscsi: don't expire a session that a login is joining
-  scsi: target: iscsi: don't attach a connection to a closing session
-
- drivers/target/iscsi/iscsi_target_erl0.c  |  13 +++
- drivers/target/iscsi/iscsi_target_login.c | 105 ++++++++++++++++------
- drivers/target/iscsi/iscsi_target_login.h |   1 +
- drivers/target/iscsi/iscsi_target_nego.c  |  17 +---
- 4 files changed, 92 insertions(+), 44 deletions(-)
-
+diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
+index fda04eb..77d4d0e 100644
+--- a/drivers/target/iscsi/iscsi_target_login.c
++++ b/drivers/target/iscsi/iscsi_target_login.c
+@@ -644,6 +644,23 @@ out_bitmap:
+ 	return ret;
+ }
+ 
++void iscsit_stop_kthreads(struct iscsit_conn *conn)
++{
++	if (conn->rx_thread && conn->rx_thread_active) {
++		send_sig(SIGINT, conn->rx_thread, 1);
++		complete(&conn->rx_login_comp);
++		kthread_stop(conn->rx_thread);
++	}
++	if (conn->tx_thread && conn->tx_thread_active) {
++		send_sig(SIGINT, conn->tx_thread, 1);
++		kthread_stop(conn->tx_thread);
++	}
++	spin_lock(&iscsit_global->ts_bitmap_lock);
++	bitmap_release_region(iscsit_global->ts_bitmap, conn->bitmap_id,
++			      get_order(1));
++	spin_unlock(&iscsit_global->ts_bitmap_lock);
++}
++
+ void iscsi_post_login_handler(
+ 	struct iscsi_np *np,
+ 	struct iscsit_conn *conn,
+diff --git a/drivers/target/iscsi/iscsi_target_login.h b/drivers/target/iscsi/iscsi_target_login.h
+index 03c7d69..02c5f6e 100644
+--- a/drivers/target/iscsi/iscsi_target_login.h
++++ b/drivers/target/iscsi/iscsi_target_login.h
+@@ -20,6 +20,7 @@ extern int iscsit_get_login_rx(struct iscsit_conn *, struct iscsi_login *);
+ extern int iscsit_put_login_tx(struct iscsit_conn *, struct iscsi_login *, u32);
+ extern void iscsit_free_conn(struct iscsit_conn *);
+ extern int iscsit_start_kthreads(struct iscsit_conn *);
++extern void iscsit_stop_kthreads(struct iscsit_conn *);
+ extern void iscsi_post_login_handler(struct iscsi_np *, struct iscsit_conn *, u8);
+ extern void iscsi_target_login_sess_out(struct iscsit_conn *, bool, bool);
+ extern int iscsi_target_login_thread(void *);
+diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscsi/iscsi_target_nego.c
+index 9bd4a6a..cf81620 100644
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -362,21 +362,8 @@ static int iscsi_target_do_tx_login_io(struct iscsit_conn *conn, struct iscsi_lo
+ 	return 0;
+ 
+ err:
+-	if (login->login_complete) {
+-		if (conn->rx_thread && conn->rx_thread_active) {
+-			send_sig(SIGINT, conn->rx_thread, 1);
+-			complete(&conn->rx_login_comp);
+-			kthread_stop(conn->rx_thread);
+-		}
+-		if (conn->tx_thread && conn->tx_thread_active) {
+-			send_sig(SIGINT, conn->tx_thread, 1);
+-			kthread_stop(conn->tx_thread);
+-		}
+-		spin_lock(&iscsit_global->ts_bitmap_lock);
+-		bitmap_release_region(iscsit_global->ts_bitmap, conn->bitmap_id,
+-				      get_order(1));
+-		spin_unlock(&iscsit_global->ts_bitmap_lock);
+-	}
++	if (login->login_complete)
++		iscsit_stop_kthreads(conn);
+ 	return -1;
+ }
+ 
 -- 
 2.39.0.windows.2
 
