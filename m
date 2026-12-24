@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798075985;
-	b=dDnzZtEA18d2JUtvuEery8fR7aJ0U+zr8sHlaLWkWPWbVi+YmT7e/DtqIb7K67hB5x21
-	 4T7YPM3r9PPG4BOt0EZJAaT1syHko7pCMI8l4gFq9KeKF/m4oMVtc74lfAt22d1pC3LBY
-	 VLjMu/1HTLdNs4V5Fjb86t6OCnk4vc1RGifIKx7SKZxt/cbkSgsVr8EjN02zgg2lqHPli
-	 JNyw0rOdzHeQxvFM2+ntgJy3Cw/YGJnwIB1y1OCpcb2l3Fgq6lzIIJM9ZSM/RECE/5MzA
-	 zIM8OFnFt624wzGLcgiJMirjmD7ciH/59Kz++0fhwmd3NXVuMmPV8Z6UChwGRXHs6lw==
+	t=1798075988;
+	b=M8wxj6ee8K9u7f7QkDZaInUu0WtVXo0nomup7Su3Od3T8H1UmFqGNu+mxI5Mui/1PbrI
+	 SZgu5IS4M0/eGzCSu0bPB2Z7u3XPlddwGgbLb9TTe2wxUBPX7GWDsWkoYET79I1taUGOg
+	 FR21ZO4stRxxJkscLnxhRfB2CoP2pKgBpgaLpIyGFjvAP1Qi0G+9kvEAyomtiXeKdfLq6
+	 u92jp7PRTZ9ykDeC130iBm4R0pm5i/KSmCpdpyC9v/tHZUQd25g9AWuyn8wWfh1IY2ycJ
+	 srLjFDOJmm5MuNcCxj0kjftkTeK78VyO5zXPpT8xIVC5MJbwCQi5k3sdIf5XDX9CXCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798075985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
-	b=VMdtxAAJCqsY2/W2a8y8thqp+59R17kD6Veizu8ZsVdwFZ4aIdFVgJBo/+Wj3PUYBJ1e
-	 A0LZagI4LuZmBH5fO7Okw+P18pXpJnstX7e+6digIG1U7Sz3iSrSD7cr3m3NRfOOBAtGZ
-	 1TiSTLyNekf20KdldSrBFzY+yE2WVKEM5vb366cAju+DCERuMZfQDdaYTlQKPRYC7peFt
-	 CDpb4YoKTtSXbLge2/QALMSmgghFoth7nNriKEw/kHayNJMDXI7ETaqZJ4Zh7/5L9ndHX
-	 v8RVrrJl18N8yqgcKL/uBu5xP/TMYEUAwNPx1aPiFK63XUh1/45XqBVMB2/EN0Lp8SA==
+	bh=531IzUdQlQN9AoHTwUOHj38X3yvaMLFTiJf/usdb1+Q=;
+	b=bqz+gORlEde+JapcILO0Mh1osn8wX0sE13UwEbHov0y2onyXMutrJKUQlMSwcB7mg1aW
+	 RkyyTg8ehUm4XS15kK9lbdctLj3MoWksTkoIGkEuAenv4BBQmaCnqUvRByCmP1kGjdrJA
+	 tPhG9bbtiQSdqY9C8bQbHqq5ip8BvRaRAM9+UnSHa5VRgq1ihf5Bb/EbV5trfOWTW7VC1
+	 7VZ0NM1K0iUiAaEX4Gq6UzonEvtiu3VytPppNRo7RMyrLQdEvNhE2/0jMwer5D7eM9Cet
+	 hXGHJYNRybtNs9/NVXNDey59BMTqsMg9pCpHJdGadtXTpx5xANB/PvlWnAeJehl/qzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkyLpb+W;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UY2uyyfy;
+	arc=none smtp.remote-ip=209.85.210.178
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A2B606A333
-	for <target-devel@vger.kernel.org>; Thu, 24 Dec 2026 01:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A2B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741CA606A338
+	for <target-devel@vger.kernel.org>; Thu, 24 Dec 2026 01:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 741CA606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qkyLpb+W
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f7763c26e0so9874915ad.0
-        for <target-devel@vger.kernel.org>; Wed, 23 Dec 2026 17:33:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UY2uyyfy
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8f27d31fc4cso1377455b3a.0
+        for <target-devel@vger.kernel.org>; Wed, 23 Dec 2026 17:33:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075984; x=1798680784; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798075988; x=1798680788; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
-        b=qkyLpb+WSfZ7oXhftiFKwRgUnE3X8zNgXoYt+8gM3QWE8+MkxlFRcXv9vdjuQew2Ic
-         XPOaDUkpafsWq6Y2yGEl2SRtTKVTHAO8n/B0W09NgcFvOHClNJTRSskmLGuYKz7gI+ay
-         3AsoimyxIZ88D07dt904vljeE6v6AxRvfJzr/FmIdnD/ve2SpVpGmiM+Cu+2wxQcpjo3
-         SBONsRrQDYC/+gKmdp5BKF+exKuKmdaDhKOS3O05b2XVm8erE5LkQl1Hf/jgprQivwAp
-         Nav8R1GKHCYpIhcnmhNNt4OWzJ+5qurcele0TFsSvx9nVVgoJm+6Ogmq3QTIL52YsRIz
-         l6Ug==
+        bh=531IzUdQlQN9AoHTwUOHj38X3yvaMLFTiJf/usdb1+Q=;
+        b=UY2uyyfyKVeLmuJjsA8swAM3nM9nZNqoEuFqEhZNKx1gxvNSU0i48XRMFMkEGYNacQ
+         45mcLFnC696NxvNjXaQcILQAsk/IjLWITz04SGhl3CmOU1elbsjlVrK3zN2ny0zu1Qi3
+         evwKCN3h8/qDmQzFzYD/AXfRQxU4EHBmjHVg7ArW6BHE0WBpEsyDywdi7CsAvgeGvHEa
+         TqdluRkbYeCxmYhezBu4MZbxHcLF8J84b9afck2u5V5Vy4e+BlaZHPOwLT2fIIzZBYe4
+         1bLALETM2wrsqtvCV4mxNKqI9+XqftY1qcULblvzS6Tmbmt5SoNQBWF5iCzq+FfW4xYE
+         Ub2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075984; x=1798680784;
+        d=1e100.net; s=20260707; t=1798075988; x=1798680788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gi/SCZ/8Th6BKN72PTFDoCEW8lZ86RyT1UDSl8itT1c=;
-        b=eZkZ4VJ7IcthgwtLskpCFzFkRVQ/4mjFQtOc/grTt5tS3dpvd8vkmfoB9Ff5+Fbxke
-         qK/3+Pb3JRXvq9Hrh4YQ7C2dg62bFV4G+xkrdshV9miGOrD60Gl/20Nj2sLuSN1Dewr2
-         3jwc4697MII9fexibSXtMM0OEQoF0qdWp02FUgX2iXsox66m5Y5FV/Y0fFul+Ab9ElIw
-         8GFr+8mKWWM9UrRVMGj/CsIf75Z/EPx/INrE0fS8JVtyR4fA75dxDO8Oi8aKYKJW7Dfb
-         ICNnyruc9asF99BaH6EBLSfZDnaRrXBUGiR4o92zAzTfB0QW4nKQWu0tzh8fWJOGxDAn
-         wboQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz/eevcyEIZszMB8Az6CONgosZO7jigw11r9L0iuOJntI2U0R4Q+4SMskR2KtWXiTaPDUUA0Jclw12eHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqDud7j9WQGxiKlTVe/VsxrZrhdfiHPKabZ12xw64D/OhQy1eQ
-	xeq6NjeIhpBNMg0aGbS2shkSQQtyYRkLvwrxIvH5zcaZ6h42m172FY4hcVMHaQxrTVtuW8A7
-X-Gm-Gg: AZFdTZf1+KlQc8ysFzQge7t7MtwuxZdqRpNLvC0vWB1s7OwwkYQ1j4JjyNeCvJH7qz2
-	XQR1FOr/xkzAwk8EME9We25V3cOAsAFRU63/7+3tQ6X/kWFqKgmEKn5417KYhv2CK/DsBCYu0hq
-	lrkp2oWcU3tCcKxYpYRKRD2/NX8BId5dWnD8rPqLLGdDA0tAuCPNoZ3Gx4iHgXmo/4EkwaqKUal
-	u8JehcE/eVCPT+7Tt/6EGpGNYMTZEoB4WVyBRqYDcv0EwAGeVegYt6AePcHKNKxbS6TcE5oy4zE
-	8SGiWRpyM3+h9Nt4olWTVaegogPjZ90KqY5XoKH6B4oHBtSMkJU5vydfJ/8lnoAPV98FnT0D/OT
-	f1KlDPnnQoQnWNWBNJ6HRfvBkTUmIQufaOq0eYnzToJZk0nHihHBqOMePo65SGGKBwkxJVenp2U
-	+l0yv7HgktshKz67ikkGQeCRy9hrhDIFSJSkgWfbPCDXG23Vn47BD9otfT8oNFomU1+kPYvZwlx
-	IXVfjQrmYI598NHv/62LpycfE6OicyC8KfRLEC8jNgQ1Rb96pX04HMAVsM45ZqLV03eCLral3tw
-	mplUkC6Rm468cx8YHPcyzkuifsE2pZffncuNkvuA0iy6uptDvsm40yV23CTD8OnuW1vghSbUjiq
-	z+hQaLs5ocZgTUG+k0Qi8QACYbIVBiw6l3RqrOHQSeXdnN35LNHhFWLNWjXEjpnnpOY/r1u2Hxh
-	IkeXU2FttCm5gGsMNibAQDrfid54qQ3myQ4FVeLBfvhLxStpV8w6pOVcDjWM5VbvH3bESnAE8A6
-	BcChzKQ4Nsuf48WAKwaITjm+/5Q9ASpCThRF/uFdY6aQqat175Tf1MULRcMfmPzEe7RdS7XC6NT
-X-Received: by 2002:a17:90b:4c45:b0:3b9:d165:97e8 with SMTP id 98e67ed59e1d1-3bbbb4a13d9mr6794075a91.10.1798075983866;
-        Wed, 23 Dec 2026 17:33:03 -0800 (PST)
+        bh=531IzUdQlQN9AoHTwUOHj38X3yvaMLFTiJf/usdb1+Q=;
+        b=gAOd4Cw4F3prolppoUguAGn6jgV9BAvF5nECVXqab0Ii+J/+c0Wf9PBHjrtOXHINXp
+         Ci3sG1KSP9+K7ldEp4+J34qocjlSVOAL2ZCHdaK5oDgjR1dZeZ/03/DzFjCcmBtWcVzF
+         0DpNsGsOSpLmCs6pcR9FsE2n8QnUtOxWF3j6g935o2Z3UNU1yMA8Vpx9sFatmFLuMvUX
+         5We/3hrXbXEo9K/ykzPeytGZLwqBEVOH3EnYwPD1iDskEIh7CV6qhFLAOJk+o2OwcEYz
+         6Z3w7zAHNrck9lc66SwfR2C8zYlwFJSoT/+R+MOX2ZgTUFpflKLHa/VGH856IGLIlfgs
+         oeiw==
+X-Forwarded-Encrypted: i=1; AL+hErFyZK3VbZPa5GVaxOQvLBKirANMmCK92i0Lh4xLpUx5wy9tM0StWD+dI9kA1i50Oh4dJIB5YXx2aQFllfk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOLMbrWObhRhkbIX2PEChT+9Bof39oCXy3O2QSkSDFGIOWAuYO
+	A/GGV59fHbs4QeYZ5DF1QMBgfZo9+iA93HU6MsIp3pXzAb59Vv+vIXx2
+X-Gm-Gg: AZFdTZdVzyjwDHR1teARj3HVI9Zcb7VgqlK8qq3xh8ucJy34bIpGlAh0JITGI1dFU8y
+	qmOl4xYMWnMqOyNk1eHvay6LetUPJk6YN86e/GatkYdEuH43snmF2pvSdp4vXhTkpYxNhdY09eR
+	iTMA3pJBGTI4qadSHcH22qyqUsRtQaY1Dv5p561L7Il8iKcuyQ2rESGetb61LM0ZJVIChQrsHzS
+	NOjaQR9Ft7cuVjXxFdCKWIf4XrOL2UmLHuXP1VpdlzYJJgtONC1DAYoVkSsVtKor4qphWMngIud
+	mABn2YEhFm3RQH3W04zR2nIq7XwbebbP1SWC5/YQuFwGi51/8iudvJ3oXbWpGb6c/Hw1//HVfA+
+	Wy5jmzTX2Ztt9T6FpG6/Lo+98RaVX6aF1J4rsFNuzmab0dXrXafnMDxtF29woPhVFANDf7p3vkz
+	CZkEIUAMhR959Gx6EVA3c/29ULGIXxwrpSGuyTFKGmv6nb/FR5+0xvz0Y9wzY/xtRku050TGXxy
+	3XD6aGHhAOhEsHthTQLK3C6wVTKoJRr9jvP/Ft0+xrjjiYfe45ToLjlvDw7pnc3TlT3BFauc/uP
+	OSjlVXPdAXdks4dMndHPudHYxTRcGgQNtokRq2rnZsOodbDsf8wUAtRbO6pcmcfNKdT4MrX7VI9
+	13olG0D8rzm8V0QiBhV81BqACwRdJkxZSQd3ReOHybkpfOj3Z9ntqNGUMHLsguKLZ3N+SOMWkDw
+	v0LfKWkZ3tKUAPtDQ1iBu2ePMFoC38bZh3wvXeymWPLmbhI3r5CGW0Leh33G8dp1Z5EtuvaQeZY
+	GGBCYd02DYgT/FJlLEZEvU3Ogh0fPYhbBDY6JlPQ8ynxnOmXjn80o+HvQH9t8fdUgxU8WLSD4cb
+X-Received: by 2002:a17:90b:3ec3:b0:3bc:368:cde1 with SMTP id 98e67ed59e1d1-3bc0368d064mr1082032a91.8.1798075987690;
+        Wed, 23 Dec 2026 17:33:07 -0800 (PST)
 Received: from localhost.localdomain (14-201-175-51.tpgi.com.au. [14.201.175.51])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm22905370a91.10.2026.12.23.17.33.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c41db686sm22905370a91.10.2026.12.23.17.33.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:33:03 -0800 (PST)
+        Wed, 23 Dec 2026 17:33:07 -0800 (PST)
 From: Daniel Wade <danjwade95@gmail.com>
 To: "Martin K. Petersen" <mkp@kernel.org>
 Cc: Maurizio Lombardi <mlombard@redhat.com>,
@@ -90,9 +90,9 @@ Cc: Maurizio Lombardi <mlombard@redhat.com>,
 	linux-scsi@vger.kernel.org,
 	target-devel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/3] scsi: target: iscsi: factor out iscsit_stop_kthreads()
-Date: Thu, 24 Dec 2026 12:02:39 +1030
-Message-Id: <43f05f8ba2ac0e5cdef5e10f7420e5312b047020.1798073391.git.danjwade95@gmail.com>
+Subject: [PATCH v3 2/3] scsi: target: iscsi: don't expire a session that a login is joining
+Date: Thu, 24 Dec 2026 12:02:40 +1030
+Message-Id: <b926f822dfa5d6761820d36c9b7e9370e468c9c2.1798073391.git.danjwade95@gmail.com>
 X-Mailer: git-send-email 2.39.0.windows.2
 In-Reply-To: <cover.1798073391.git.danjwade95@gmail.com>
 References: <cover.1798073391.git.danjwade95@gmail.com>
@@ -107,89 +107,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-iscsi_target_do_tx_login_io() stops the RX and TX kthreads and releases
-the bitmap slot inline on its error path. A later patch needs the same
-in iscsi_post_login_handler(), so move it to a helper next to
-iscsit_start_kthreads().
+A non-leading login holds a usage count on the session until the login
+is done. If the last connection logs out while the login is pending, the
+session goes to TARG_SESS_STATE_FAILED and the Time2Retain timer starts.
+When it expires, iscsit_close_session() sees the usage count and returns
+without freeing the session. The timer isn't restarted because
+ISCSI_TF_RUNNING is still set, and nothing else frees the session, so it
+leaks and removing the ACL hangs.
 
-No functional change.
+Leave the session alone while something holds a usage count. The login
+stops the timer if it succeeds and restarts it if it fails.
 
+A failing login now restarts the timer and drops its usage count under
+the same session_lock. Otherwise the timer can expire in between, see
+the count and skip the session just before the login lets go of it.
+
+Also stop the timer before the new connection can go away. It was
+stopped last, which could cancel the timer that connection had just
+started by logging out.
+
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-215433@kernel.org/
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
 Cc: stable@vger.kernel.org
 Signed-off-by: Daniel Wade <danjwade95@gmail.com>
 ---
- drivers/target/iscsi/iscsi_target_login.c | 17 +++++++++++++++++
- drivers/target/iscsi/iscsi_target_login.h |  1 +
- drivers/target/iscsi/iscsi_target_nego.c  | 17 ++---------------
- 3 files changed, 20 insertions(+), 15 deletions(-)
+ drivers/target/iscsi/iscsi_target_erl0.c  | 13 +++++++
+ drivers/target/iscsi/iscsi_target_login.c | 43 +++++++++++++----------
+ 2 files changed, 38 insertions(+), 18 deletions(-)
 
+diff --git a/drivers/target/iscsi/iscsi_target_erl0.c b/drivers/target/iscsi/iscsi_target_erl0.c
+index 036ddc1..695404e 100644
+--- a/drivers/target/iscsi/iscsi_target_erl0.c
++++ b/drivers/target/iscsi/iscsi_target_erl0.c
+@@ -747,6 +747,7 @@ void iscsit_time2retain_work(struct work_struct *work)
+ 						   time2retain_work);
+ 	struct iscsi_portal_group *tpg = sess->tpg;
+ 	struct se_portal_group *se_tpg = &tpg->tpg_se_tpg;
++	bool in_use;
+ 
+ 	spin_lock_bh(&se_tpg->session_lock);
+ 	/* A stop after the timer fired takes ->time2retain_fired back. */
+@@ -761,6 +762,18 @@ void iscsit_time2retain_work(struct work_struct *work)
+ 		spin_unlock_bh(&se_tpg->session_lock);
+ 		return;
+ 	}
++	/*
++	 * A pending login holds a usage count. It stops the timer if it
++	 * succeeds and restarts it if it fails, so leave the session to it.
++	 */
++	spin_lock(&sess->session_usage_lock);
++	in_use = sess->session_usage_count != 0;
++	spin_unlock(&sess->session_usage_lock);
++	if (in_use) {
++		sess->time2retain_timer_flags &= ~ISCSI_TF_RUNNING;
++		spin_unlock_bh(&se_tpg->session_lock);
++		return;
++	}
+ 	sess->time2retain_timer_flags |= ISCSI_TF_EXPIRED;
+ 
+ 	pr_err("Time2Retain timer expired for SID: %u, cleaning up"
 diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index fda04eb..77d4d0e 100644
+index 77d4d0e..52cb29d 100644
 --- a/drivers/target/iscsi/iscsi_target_login.c
 +++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -644,6 +644,23 @@ out_bitmap:
- 	return ret;
- }
+@@ -710,6 +710,16 @@ void iscsi_post_login_handler(
+ 			sess->sess_ops->InitiatorName);
+ 		spin_unlock_bh(&sess->conn_lock);
  
-+void iscsit_stop_kthreads(struct iscsit_conn *conn)
-+{
-+	if (conn->rx_thread && conn->rx_thread_active) {
-+		send_sig(SIGINT, conn->rx_thread, 1);
-+		complete(&conn->rx_login_comp);
-+		kthread_stop(conn->rx_thread);
-+	}
-+	if (conn->tx_thread && conn->tx_thread_active) {
-+		send_sig(SIGINT, conn->tx_thread, 1);
-+		kthread_stop(conn->tx_thread);
-+	}
-+	spin_lock(&iscsit_global->ts_bitmap_lock);
-+	bitmap_release_region(iscsit_global->ts_bitmap, conn->bitmap_id,
-+			      get_order(1));
-+	spin_unlock(&iscsit_global->ts_bitmap_lock);
-+}
++		/*
++		 * Stop the old timer before @conn can go away and start a new
++		 * one.
++		 */
++		if (stop_timer) {
++			spin_lock_bh(&se_tpg->session_lock);
++			iscsit_stop_time2retain_timer(sess);
++			spin_unlock_bh(&se_tpg->session_lock);
++		}
 +
- void iscsi_post_login_handler(
- 	struct iscsi_np *np,
- 	struct iscsit_conn *conn,
-diff --git a/drivers/target/iscsi/iscsi_target_login.h b/drivers/target/iscsi/iscsi_target_login.h
-index 03c7d69..02c5f6e 100644
---- a/drivers/target/iscsi/iscsi_target_login.h
-+++ b/drivers/target/iscsi/iscsi_target_login.h
-@@ -20,6 +20,7 @@ extern int iscsit_get_login_rx(struct iscsit_conn *, struct iscsi_login *);
- extern int iscsit_put_login_tx(struct iscsit_conn *, struct iscsi_login *, u32);
- extern void iscsit_free_conn(struct iscsit_conn *);
- extern int iscsit_start_kthreads(struct iscsit_conn *);
-+extern void iscsit_stop_kthreads(struct iscsit_conn *);
- extern void iscsi_post_login_handler(struct iscsi_np *, struct iscsit_conn *, u8);
- extern void iscsi_target_login_sess_out(struct iscsit_conn *, bool, bool);
- extern int iscsi_target_login_thread(void *);
-diff --git a/drivers/target/iscsi/iscsi_target_nego.c b/drivers/target/iscsi/iscsi_target_nego.c
-index 9bd4a6a..cf81620 100644
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -362,21 +362,8 @@ static int iscsi_target_do_tx_login_io(struct iscsit_conn *conn, struct iscsi_lo
- 	return 0;
- 
- err:
--	if (login->login_complete) {
--		if (conn->rx_thread && conn->rx_thread_active) {
--			send_sig(SIGINT, conn->rx_thread, 1);
--			complete(&conn->rx_login_comp);
--			kthread_stop(conn->rx_thread);
+ 		iscsi_post_login_start_timers(conn);
+ 		/*
+ 		 * Determine CPU mask to ensure connection's RX and TX kthreads
+@@ -724,12 +734,6 @@ void iscsi_post_login_handler(
+ 		 */
+ 		complete(&conn->rx_login_comp);
+ 		iscsit_dec_conn_usage_count(conn);
+-
+-		if (stop_timer) {
+-			spin_lock_bh(&se_tpg->session_lock);
+-			iscsit_stop_time2retain_timer(sess);
+-			spin_unlock_bh(&se_tpg->session_lock);
 -		}
--		if (conn->tx_thread && conn->tx_thread_active) {
--			send_sig(SIGINT, conn->tx_thread, 1);
--			kthread_stop(conn->tx_thread);
--		}
--		spin_lock(&iscsit_global->ts_bitmap_lock);
--		bitmap_release_region(iscsit_global->ts_bitmap, conn->bitmap_id,
--				      get_order(1));
--		spin_unlock(&iscsit_global->ts_bitmap_lock);
--	}
-+	if (login->login_complete)
-+		iscsit_stop_kthreads(conn);
- 	return -1;
- }
+ 		iscsit_dec_session_usage_count(sess);
+ 		return;
+ 	}
+@@ -1127,19 +1131,22 @@ old_sess_out:
+ 	 * needs to be restarted.
+ 	 */
+ 	if (!zero_tsih && conn->sess) {
+-		spin_lock_bh(&conn->sess->conn_lock);
+-		if (conn->sess->session_state == TARG_SESS_STATE_FAILED) {
+-			struct se_portal_group *se_tpg =
+-					&conn->tpg->tpg_se_tpg;
++		struct iscsit_session *sess = conn->sess;
++		struct se_portal_group *se_tpg = &sess->tpg->tpg_se_tpg;
  
+-			atomic_set(&conn->sess->session_continuation, 0);
+-			spin_unlock_bh(&conn->sess->conn_lock);
+-			spin_lock_bh(&se_tpg->session_lock);
+-			iscsit_start_time2retain_handler(conn->sess);
+-			spin_unlock_bh(&se_tpg->session_lock);
+-		} else
+-			spin_unlock_bh(&conn->sess->conn_lock);
+-		iscsit_dec_session_usage_count(conn->sess);
++		/*
++		 * iscsit_time2retain_work() skips a session with a usage count,
++		 * so it must not run between the restart and dropping ours.
++		 */
++		spin_lock_bh(&se_tpg->session_lock);
++		spin_lock(&sess->conn_lock);
++		if (sess->session_state == TARG_SESS_STATE_FAILED) {
++			atomic_set(&sess->session_continuation, 0);
++			iscsit_start_time2retain_handler(sess);
++		}
++		spin_unlock(&sess->conn_lock);
++		iscsit_dec_session_usage_count(sess);
++		spin_unlock_bh(&se_tpg->session_lock);
+ 	}
+ 
+ 	if (conn->param_list) {
 -- 
 2.39.0.windows.2
 
