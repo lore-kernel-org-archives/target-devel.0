@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798077203;
-	b=n7ClYncxsdmOJq6ulOnKhCxm/Bwd2ZhZs7hgscaIuc+eti5opeHpj4TSIsaqR7bgeRJO
-	 SWwlneyR5HwU+eJLJGnE+qToMhc9JufiSM3dGK978X3/RevrzHo4ouwQ5pUnxv4InflOJ
-	 fAvl6HFMywyMgTi2QLA1zZFfMxEl3BuVi9oD25g6F+sscgHkGIoFxK2ULecf2OMkxPlWO
-	 mUPvM8H8hh8Mqbv2HrEhVTyu6SPqSJXZtCbMSKJEOn5XQRTcB5t+fR59B+IEYwQmZWyBZ
-	 /chvv3OVAli9QmA8BWPFxOUBBQ2fZni3SrOUom76yC3Tr4mEjFWxzP9pRWdq3hxtqFg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798077203;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CIta0LXe/QCXlUbSknVad79l9im0I9TkRSLAfG+pIKs=;
-	b=4pLzxog3wZm7KltguDSNnkbI+0Dp9E9IyZpI7eLlL/nq30Mb2IEL6E7SIapo/yybqsCt
-	 ttvo27A6jHzdDGwXLEWK6F8EoY00OfAIFAyvAngEZ0jg1K6rHKawwq2N+gvvZwMAXByT+
-	 CltQOxnOez7FvKMtWErOQtybtK5UaznV9ztvftGhql4P+oibHsprIF/qnzUuGr0fVoBZd
-	 s/7RPw63oAPHsnpxj8V4Q5WPThdKLQ1FS7KgMC8O5uJaExAwJmgaPHr1BrEobsxuTmuON
-	 BxgeKEwPrPZEC6H2enfsDuUkSzNEfto3amijY9wV+jDpj+mLUF2/8xTPC59tpeejIDg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnXQStV5;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798085283;
+	b=fia0iLSlmLTNBpPPdEN4AZ6RR3ZGLNbFfrLamDxwaFheMCHvITwilpgBlYRlmXGHpDml
+	 ZY/o1YIxLV4DUjEt8JzC3CrudftaBpoI+MUMMZaY5PCopx2sVDww746FiknozYuYs1QO1
+	 j07DGVoMI8GP627pvG1jNDq5cQJvP0F7cyiY9mLI60Ik5HAeiA5/LVJMWz1AqIGLdlCPS
+	 Zss/VmdUdeYcqZL24MYOJkz+TLi73ttaOhHjWHu5+LHhDS3ywnUDLsfiBwsEHt30yw8Xd
+	 246mkh8zPak1THahmPtiz34w9f4aNwRmRkIGOt8vU5uvoD7i0cULeOfTGzxFlKMi0EQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798085283;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
+	b=nEoFxiPhCgL+1NexQup4sdBP5RPWS5Lx+/GwCpcsALLht6pG/TyxhZIxRFeY45VND0o/
+	 MEOAyhrBd4YGK3Na8Iy9ZFh7mBSsGTMkRN1+m5OlQRzlD2YoHdyLZBKrk2jykjn5BzQ+w
+	 av04L2PHo9JtqE5ToKJ3GhD9Bbsf9W8ih9/KmVvo3yxvx6hjOZW/LKxbVwPjltCmWjP37
+	 dINCo+sdcJpuSloJOfY7GeFpYfvjFDNqBJzD7szauTZN2qbmQ3E8CVzj2LKV/EDOuyFSs
+	 b3Pggv5tz7oPuBrjAZeWSAzYZ/SM7B1dO+G9BVy6s4mjEvIY5V7CGPD9HM7AaGYSB+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al2NhKGc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AA34606A31A;
-	Thu, 24 Dec 2026 01:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D78606A334;
+	Thu, 24 Dec 2026 04:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnXQStV5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D921B1F000D9;
-	Thu, 24 Dec 2026 01:53:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al2NhKGc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798085283;
+	b=U/mIRiPZbdI6ouYwnElSlE/b+Fen3T34ZhHNmxqSxuhcbcraKg+GcGSbCeNfJH48tVkT
+	 MqEps279+ucnAZhOsQrTw3Vn+LG3FYTcmIzL5hUzV9NKSxh+hpLuZVqPbF9ImA+ZBcSeb
+	 z0svLqpMEenxugcVS5F11QuHw01Q4hv+lBX6t/WCueWwILeWIIKqiXa1CMxF155nhy2/0
+	 AM/mdD/rtaX9ZjDGoygNxvqC3PI1WaRWApnQeiREKoPd9KOQMvdunFlZ0y2MYlhUk6UeX
+	 kSK4u57h7jqrAmhKfvX2aJBZ16KnbxgK5XZMbBFBlkEKBpLQZ77/7LhJSMnk1PaxTcg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798085283;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
+	b=DvNSSiLVxv+dRAtnDtzH6ygSK5hlbbptkSKbrLgTchxWuSlL4qU1ZQeA7rg5FTBnKnd4
+	 zfET0rYQfYlSYuAMWeperVbI3MsO+KM2mbgLvfY+uyGQcQU69qlTHTDGt5VY4gEF5/jk9
+	 b/owbu49ngWRwi+MyvWWNsSJRrhF4CLKeRUu9jkUKd2qaJzsqSZWiuWkPAlP83j7F6rt1
+	 M5/UTzr4P4ep7Oi+GwXlwxFCimre4iwi+Uy9R0JD9iPmF9RvB8uwQy7GPYNFaZQ8Ku4Hf
+	 X2JClyJoG4KCxSXIHhUY0JVZju2uMld1vumJQlnm/eIFvNuQUORgdAg1D8fHHM6iBbQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8EDA61F000D9;
+	Thu, 24 Dec 2026 04:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798077203;
-	bh=CIta0LXe/QCXlUbSknVad79l9im0I9TkRSLAfG+pIKs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gnXQStV5GcBgLgqL5d30gyrchHxCze1GWgUcX1zeSB5oXckMPwTxa3QHtzkMHq5Uf
-	 zdZUGo4tbyBre5ujWfmzwehorNdZFMcLiuJtWqDHIH8nAx3Qmw9QcrJ+I0l4KBtLyR
-	 DHcERNV6VXtmPXI8sRzcRlJRDMwnJEoFG2RYVtV3xqVec4OBCEU4yQ3UjqQvEhRIgn
-	 9BD8PH/Ra+JHkV3hgKF4zA9L7oSZqpbuPMpoW8TRSoI1ZG29bcyca0dIR28Sy90R4D
-	 /udN5yPZL6qV7YKeHUY4i5x9Oe+h5f7ek6Mz9u/Rk3KfTaGonKNsTRS19UR34KZ0aQ
-	 SWaVYUHgr3aow==
-Message-ID: <sashiko-outbox-286743@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] scsi: target: iscsi: don't attach a connection
- to a closing session
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daniel Wade" <danjwade95@gmail.com>
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <4c00176f95a97fba239bb344e2acfbaca0736423.1798073391.git.danjwade95@gmail.com>
-References: <cover.1798073391.git.danjwade95@gmail.com>
- <4c00176f95a97fba239bb344e2acfbaca0736423.1798073391.git.danjwade95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798085283;
+	bh=gYcFUTXC0cc0z9dsollDo4zpJ91pCJeWOcDkWMnm6T4=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=al2NhKGcIDw+aNsJEVirOXbD4QcF9quyncqh7HGoekEjm+DAqOLflYs7/1N/h9oYI
+	 nti4rasGbM3iZPH0s1tyWPbO7yyZ3YFpgzKpTRXwIMEH8iMFOgtP7TwD+5k4BzwRv/
+	 IcwTInZPKhx/k6vmlUf9Etv8O8e0Ohyzilnv+vPEfCSv6kcHIYzv26ebyK6h+whhQd
+	 XBxUtjF0/raDnahOGTObNSvfCuYxi9opGkUPSKga5n6xGk3PYFUlFJ7WFxekAKwzIP
+	 w9IkaHKrtmpr64iEA5dOtUbJco6Kw9N2wF6NwG0yvZyNGOGxgEkOIh5rRlASkoKGnl
+	 Lcj2NG1/uv56g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 22D975732E;
+	Thu, 24 Dec 2026 04:08:02 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Bodo Stroesser <bostroesser@gmail.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2] scsi: target: tcmu: defer ring free on configure
+ failure
+Date: Thu, 24 Dec 2026 12:08:01 +0800
+Message-ID: <20261224040801.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -61,93 +90,153 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 01:53:22 +0000
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798085281; l=5049;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=uxTi64FsagVtAI5XB1mwwEiiorZcuIozhl9vImKxxhw=;
+ b=ijo6A6EoEiPEqtr2yvKFtUQX+0vxrwpfMN1T7ZRKTLiww9DcGoVslbTG2Wo4In5dAbz3t8lnH
+ YszRqgbaIDvBI5stfu3scTwvslOlBSD4zLy5F/HHTMd1CsMf5/GIvKl
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] scsi: target: iscsi: kthread UAF on iSER after
-  iscsit_stop_kthreads()
---
+From: Bin Luo <luob87709@gmail.com>
 
-commit f2f3a617bd10eb4d227d46583444d16bbe07192b
-Author: Daniel Wade <danjwade95@gmail.com>
+In tcmu_configure_device(), uio_register_device() exposes the UIO device
+before tcmu_send_dev_add_event() waits for userspace to handle
+TCMU_CMD_ADDED_DEVICE. Userspace can open and mmap the UIO device during
+this window, taking a reference on udev->kref via tcmu_vma_mapped().
 
-scsi: target: iscsi: don't attach a connection to a closing session
+If tcmu_send_dev_add_event() then fails, the err_netlink path unregisters
+the UIO device and immediately calls vfree(udev->mb_addr) even though an
+active VMA still holds udev->kref. Unregistering UIO does not revoke
+existing VMAs, so a subsequent page fault in tcmu_vma_fault() calls
+vmalloc_to_page() on the freed mb_addr, gets NULL, and crashes in
+get_page(NULL). Skipping tcmu_release() after UIO unregistration also
+leaves udev->inode stale and TCMU_DEV_BIT_OPEN set.
 
-This commit rechecks whether a non-zero TSIH session is closing under
-sess->conn_lock in iscsi_post_login_handler(), and stops the connection
-kthreads and aborts the login if so.  It also defers moving the
-connection to TARG_CONN_STATE_LOGGED_IN, applying session parameters,
-and counting the login as accepted until after that check.
+Unregister the UIO device before dropping the configure reference, clear
+udev->inode and TCMU_DEV_BIT_OPEN, and skip vfree(udev->mb_addr) when
+kref_read(&udev->kref) > 1 so active VMAs remain valid until unmapped
+(freed via tcmu_dev_kref_release() or on a subsequent configure). Keep
+freeing udev->data_bitmap (under udev->cmdr_lock) and info->name on
+err_netlink so configfs parameter updates continue to work once configure
+fails. Serialize tcmu_configure_device() with a TCMU_DEV_BIT_CONFIGURED
+flag to prevent concurrent enable writes from racing on udev->mb_addr
+cleanup or double-configuring the device, and return -EBUSY while an old
+VMA still holds a reference.
 
-> diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/i=
-scsi/iscsi_target_login.c
-> index 52cb29d30eca2..b63feb84d766f 100644
-> --- a/drivers/target/iscsi/iscsi_target_login.c
-> +++ b/drivers/target/iscsi/iscsi_target_login.c
-> @@ -674,23 +674,31 @@ void iscsi_post_login_handler(
+Fixes: 7c9e7a6fe11c ("target: Add a user-passthrough backstore")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+Changes in v2:
+- Only defer vfree(udev->mb_addr) when kref_read(&udev->kref) > 1; still
+  free udev->data_bitmap and info->name on err_netlink so configfs
+  parameter updates (max_data_area_mb, data_pages_per_blk,
+  cmd_ring_size_mb) remain allowed after a failed configure.
+- Serialize tcmu_configure_device() with TCMU_DEV_BIT_CONFIGURED
+  (test_and_set_bit_lock / clear_bit_unlock) so concurrent enable writes
+  cannot race on kref checks or vfree(udev->mb_addr).
+- Update Fixes tag to 7c9e7a6fe11c ("target: Add a user-passthrough backstore").
+- Fix Signed-off-by capitalization to Bin Luo.
 
-[ ... ]
+ drivers/target/target_core_user.c | 44 +++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
 
->  	if (!zero_tsih) {
-> -		iscsi_set_session_parameters(sess->sess_ops,
-> -				conn->param_list, 0);
-> -		iscsi_release_param_list(conn->param_list);
-> -		conn->param_list =3D NULL;
-> -
->  		spin_lock_bh(&sess->conn_lock);
-> +		/*
-> +		 * The session may have started closing during the negotiation.
-> +		 * iscsit_close_connection() decides that under conn_lock.
-> +		 */
-> +		if (atomic_read(&sess->session_fall_back_to_erl0) ||
-> +		    atomic_read(&sess->session_logout) ||
-> +		    atomic_read(&sess->session_close)) {
-> +			spin_unlock_bh(&sess->conn_lock);
-> +			pr_err("iSCSI session is closing, failing login on CID: %u\n",
-> +			       conn->cid);
-> +			/*
-> +			 * Still in TARG_CONN_STATE_IN_LOGIN, so the kthreads
-> +			 * leave the cleanup to us.
-> +			 */
-> +			iscsit_stop_kthreads(conn);
-> +			iscsit_dec_conn_usage_count(conn);
-> +			iscsi_target_login_sess_out(conn, zero_tsih, true);
-> +			return;
-> +		}
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 481b16f..4c5af81 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -123,6 +123,7 @@ struct tcmu_dev {
+ #define TCMU_DEV_BIT_BLOCKED 2
+ #define TCMU_DEV_BIT_TMR_NOTIFY 3
+ #define TCMU_DEV_BIT_PLUGGED 4
++#define TCMU_DEV_BIT_CONFIGURED 5
+ 	unsigned long flags;
+ 
+ 	struct uio_info uio_info;
+@@ -2214,9 +2215,30 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	size_t data_size;
+ 	int ret = 0;
+ 
++	if (test_and_set_bit_lock(TCMU_DEV_BIT_CONFIGURED, &udev->flags))
++		return -EBUSY;
++
++	/*
++	 * If a previous configure attempt failed while userspace still held a
++	 * mapping, defer re-enabling until all VMAs have been released.
++	 */
++	if (kref_read(&udev->kref) > 1) {
++		ret = -EBUSY;
++		goto err_configured;
++	}
++
++	/*
++	 * Pair with the release semantics of kref_put() in tcmu_vma_close()
++	 * before freeing the ring buffer kept alive from a prior failed
++	 * configure.
++	 */
++	smp_acquire__after_ctrl_dep();
++	vfree(udev->mb_addr);
++	udev->mb_addr = NULL;
++
+ 	ret = tcmu_update_uio_info(udev);
+ 	if (ret)
+-		return ret;
++		goto err_configured;
+ 
+ 	info = &udev->uio_info;
+ 
+@@ -2306,17 +2328,34 @@ static int tcmu_configure_device(struct se_device *dev)
+ 	return 0;
+ 
+ err_netlink:
+-	kref_put(&udev->kref, tcmu_dev_kref_release);
+ 	uio_unregister_device(&udev->uio_info);
++	mutex_lock(&udev->cmdr_lock);
++	udev->inode = NULL;
++	mutex_unlock(&udev->cmdr_lock);
++	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
++	kref_put(&udev->kref, tcmu_dev_kref_release);
++	/*
++	 * Userspace may still hold an mmap VMA referencing udev->mb_addr.
++	 * Keep the ring buffer alive until the last VMA closes (freed via
++	 * tcmu_dev_kref_release() or on a subsequent configure), while still
++	 * freeing data_bitmap and info->name so configfs updates keep working.
++	 */
++	if (kref_read(&udev->kref) > 1)
++		goto err_vzalloc;
++	smp_acquire__after_ctrl_dep();
+ err_register:
+ 	vfree(udev->mb_addr);
+ 	udev->mb_addr = NULL;
+ err_vzalloc:
++	mutex_lock(&udev->cmdr_lock);
+ 	bitmap_free(udev->data_bitmap);
+ 	udev->data_bitmap = NULL;
++	mutex_unlock(&udev->cmdr_lock);
+ err_bitmap_alloc:
+ 	kfree(info->name);
+ 	info->name = NULL;
++err_configured:
++	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
+ 
+ 	return ret;
+ }
+@@ -2346,6 +2385,7 @@ static void tcmu_destroy_device(struct se_device *dev)
+ 
+ 	/* release ref from configure */
+ 	kref_put(&udev->kref, tcmu_dev_kref_release);
++	clear_bit_unlock(TCMU_DEV_BIT_CONFIGURED, &udev->flags);
+ }
+ 
+ static void tcmu_unblock_dev(struct tcmu_dev *udev)
+-- 
+2.43.0
 
-[Severity: High]
-Can calling iscsit_stop_kthreads() here trigger a use-after-free of
-conn->tx_thread and conn->rx_thread on iSER?
 
-iscsit_stop_kthreads() stops both kthreads with kthread_stop(), freeing
-their task_structs without clearing rx_thread_active or tx_thread_active
-under conn->state_lock.
 
-On iSER, isert_conn->state stays ISER_CONN_BOUND through login
-completion.  The prior iscsit_stop_kthreads() error path was unreachable
-on iSER because isert_put_login_tx() always returns 0 on login_complete.
-
-CPU0                              CPU1
-iscsi_post_login_handler()
-  iscsit_stop_kthreads(conn)
-    kthread_stop(conn->rx_thread)
-    kthread_stop(conn->tx_thread)
-                                  isert_disconnected_handler()
-                                    /* state =3D=3D ISER_CONN_BOUND */
-                                    iscsit_cause_connection_reinstatement()
-                                      send_sig(SIGINT, conn->tx_thread, 1)
-                                        <-- use-after-free
-  iscsi_target_login_sess_out()
-    isert_wait_conn()
-
-If an RDMA disconnect arrives before iscsi_target_login_sess_out()
-reaches isert_wait_conn(), iscsit_cause_connection_reinstatement() sees
-both active flags still set and calls send_sig() on the freed tasks.
-
-Clearing rx_thread_active and tx_thread_active under conn->state_lock in
-iscsit_stop_kthreads() before kthread_stop() would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798073391.gi=
-t.danjwade95@gmail.com?part=3D3
