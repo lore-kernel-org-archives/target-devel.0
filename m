@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798166084;
-	b=KB1gzbnjsv+BvNwkGGbYbcvZXveVUpbLUxj/kVqvSe+SLkCdHXnwzBh17Z1vBhegJ+TU
-	 3n1LL0avJp/llEZO25RaM8AYfXGoMLiS8c1ehqGHVzohpZ6bOzZAnG2BmRKgFbyqO6Sfg
-	 uGH8b/iuf/a+pXV+QeyGe7AcjEYJuqqaIyskwmCDt04IJdoKYlZ+VQJ9gBqQviMfVNCts
-	 tMVo8Io8e1OAKps64wvL8pNxMcB4VNeiTc0ZuDNsgQIfBv/9pDIadIJJ9vQx8rRamCY6d
-	 7inAlYLMFJ7of8cFNlA4QzslqmeJpGZqCJn2DY/2APUsNhTA8G93L8gYl1tzlX3VA4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798166084;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4O+x8fUfy0EJAUGcPS4U5qU5qrBM6/EEnAQIaiNx5qc=;
-	b=13q7koyGVS4tOO75YZgWzmd1ZL2sg5S7WEEV0VlJcH2/aLHUblgYRUMvnkkKahAoXJfK
-	 MIcUUzohKht3a7xH/wrGYrr21H8l2kBvF/1gafYxJBvPIwJAAwWMNSrUk8eRC2vgf4g4h
-	 +VGzbM77+uxvfBNoX1KbAhr6OKASCvAbGFNZLK6NetJcYd7pdnrOlHFsuSeylowPFRlNy
-	 P9mV6sEVC+U1d6EVitJoRag86eoL4qmp7ZLllmqau8xLz4RpnNtFxgTgHgEWd8yT9dQKR
-	 3nKWvYMfC/+qL9sRQJBksjkThbSk9/ckH9tigxS52WJN2ctEFoJ55g2Inkyo9HT86oQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=ui9n3HFJ;
-	arc=none smtp.remote-ip=79.135.106.113
-Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798174277;
+	b=f2nGYHRP76yAsW335J0e7t/c0xDNvfh3+17B1EAqwybzxWS3KBYnRGiHQtWOuIzPX9uC
+	 bWvQIxBeED4CdajraLbPHyFSRTXreY7kG/Zm7r8jw/RAlwoyK2G89SAEsXuyYoX0DhLhv
+	 uZXptreOAgv80/FTR2TItpkloHoopin8r5RfykME5IT/G+UMpyxAecq5JaXUZmiTG8xPf
+	 L8JWajyDU2TZMxMNQLNJyLFr+mgSiNU9VdIEYqUneOFujAXPsXozk6yAFX2ZY5yLcbKJp
+	 fe5HMv+RWseF8xBYA/LsehmGfsBSVLxv6Jd+v7C15XexCvSrntkzgpe+pb4Bqfy+hCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798174277;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:
+	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	b=BSvnECGDLzx+cE7U7q7JucqC4pnrfFXXDMKfBjXyLiy5HnpD1pSjwP9CzFFZ0zUfdE1s
+	 kDajJ6cg71NtLYki2RMj4f+41/l6ZQ5+/zOKD2QguINvQ4LFbmIPcphfSRz1r0jXP7ccc
+	 OSS32sS77wUJcqf67qx8Qm8nzRpYJA2HhRgfzAnf74hPduuhX7VTkS7UhO2xR5KqZJ3MQ
+	 TdXKGtmuJRSz1h1uXcmC4M36Op/e18ruU6x5YMdEqmVSdoLuOQ3weJU36LSDzgzU7roGj
+	 EzTb3ZxR6KCJHNmZDVPICSiLKsDi1wkfunBOYeotru3mKsDZRSE6OE6EG+yQd27pHOQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A351606A33D;
+	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GRcnKw7m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798174276;
+	b=bViDvt7fzNfBxuo3nCD7Rte7zSnsUlgiYBoyBPKucXc1LO73/Ke+xeoR29JHQqyl4eCu
+	 XfSbxhUquA1sAy7Wrp0WRMUbQSj7TmGc86xDk0EDjcqivczdURbykMw9/zb5PpUV+pf6v
+	 K3mgbLE3fEpwPHWABA0u8ALGEeHMX/finXKFKZ2AFUkVf66v2oF5jmjMgIeGoj8nkcdIg
+	 byGwfhFPpIAuaTbhUy9qpMgV/SwyFWPLXhqXyEMy3YvMY0gW35ujJiwEZy7P9LaD/IzN/
+	 /ATJKUzVQAJLrmkG2a9pGA/X9t2+PBgPvUts0M++1vuH/dBjT5i41GMtaV8V1IFCOHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798174276;
+	h=DKIM-Signature:Received:From:Subject:Date:To:Cc:Message-Id:X-Mailer:
+	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	b=RTiSATvB+Nutzgx8zDNuDdYiKzJy52vqVZjw+KNXutfCFkHwqp6vvG7XZV/Cq/5q+KYC
+	 6DvpXaaSLD2uTe8Mw+ZWwBFBIx7s7P0PBw9y2ux9vi0sXL2sZGu0+smDy1bA1TKED9d4+
+	 gc0pYhb3FtojGalMibbU0RmfAOGd7OlN1uj0ruCSMNLIDaCmiqJkaiMZCOhu8H5MiQ5Kb
+	 M0Dwis/nwy9uhaz0d5zoKVXGDjMwfrbsOcSTGyMLLglGXAMkpa4rGh6eVQoO1YuNsJPmo
+	 abMK2D5jmslvZWz7KgeelRRYwXiQYfElYVI9es4YXEOL/Xp4eS6mr3xHnBvPsSV8LNA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70364606A31F
-	for <target-devel@vger.kernel.org>; Fri, 25 Dec 2026 02:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70364606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=ui9n3HFJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798166081; x=1798425281;
-	bh=4O+x8fUfy0EJAUGcPS4U5qU5qrBM6/EEnAQIaiNx5qc=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ui9n3HFJ7PSh+vpe9m37RuB6UmfST1sk3AkNBs06rWe0Q+ncBQfVyLY3XtIr+JoQ2
-	 yVBk9L8b+Pjx5E+qIoUTMvTFieMKodNQJszhEqHgDH2VFaDbWIYJfX65NJYKAGqrUj
-	 6+z7vRWTYcJvPsIqLGR5R9ntGmw5TGCbrAku58OZaig3mLW3iBDcsdti1WyPsQsKYg
-	 zLwNtyVbJhFi2FVsEhk096iVhoMA1xgLuMn/czpQOAWUD5vlu0f4/jQokp8v/XfIux
-	 q6LGiL5olO6ZORaG5T960yeOhKWuuez/SwJXxZ+QrZRBIJY0EJ7Q6BBDa4Z3I3FRUH
-	 EZy5gGBAVC4VA==
-X-Pm-Submission-Id: 4jwVDt2zKgz1DDKk
-From: Miroslav Cimerman <mc@raidlab.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5AD431F000D9;
+	Fri, 25 Dec 2026 04:51:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798174276;
+	bh=HyoQddlt4FHY7SRrlKwiFF8CwSh63+qbp7qKZtT+IRk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=GRcnKw7mD8nmGCWo5q9FuBNgFAteKc716SJR5rSnZneKHeAfp7VOSBRYAHWj6f5wI
+	 D8xv884mE6E8lr/bH2OTbqVd9u4ktr4HnELY76VtKw3UFLxO4kiIaDu7p5vlkCHl8g
+	 yKMLzxHxZX+k5R2SBMRIEpqcKm3FsJ75j95lWYPQUhYDEiyQGENMoMTDPbYwgEX0ZP
+	 juofsMhItlbNHjAApMv/p7KselEulYYY7mP2AGVSBGY9UJYjNJnj+atO7pg3r39jKI
+	 lS9qa9CjKldfgBZHVjX1e+IMheolukAQmoLERWev8QRv7Spl2wBZ3/ZlWJXHrLqbmB
+	 cYcnjeqCBazXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A76345782B;
+	Fri, 25 Dec 2026 04:51:15 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+Subject: [PATCH] scsi: target: iscsi: Read sk_user_data and orig_data_ready
+ under sk_callback_lock
+Date: Fri, 25 Dec 2026 12:51:14 +0800
 To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: Andrei Vagin <avagin@google.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	Stuart Hayes <stuart.w.hayes@gmail.com>,
-	"Bryant G. Ly" <bryantly@linux.vnet.ibm.com>,
-	linux-scsi@vger.kernel.org,
-	target-devel@vger.kernel.org
-Subject: [PATCH] scsi: target: file: Honor O_DSYNC with fd_async_io=1
-Date: Fri, 25 Dec 2026 02:33:52 +0000
-Message-ID: <20261225023352.513286-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+Cc: Mike Christie <michael.christie@oracle.com>, 
+ Dmitry Bogdanov <d.bogdanov@yadro.com>, target-devel@vger.kernel.org, 
+ linux-scsi@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <20261225045114.375-1-luob87709@gmail.com>
+X-Mailer: b4 0.16.0
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -65,50 +89,88 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798174274; l=2621;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=tUEq5kyIDURXg7FWGan8WE8fNPuXO1ExV3P62GM0vfE=;
+ b=WBOW/SF6QsubXW3FaWh0KjlPumymKHGvSUZ1nwmbE5MAU8vQ8p8H8wpeVS7P0I9BWChMCh1GI
+ PacIyxmKL27BrulWhqrvvGXidvawz2i93rcqSXZtdpXq2R/7RSil0dM
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The file backend opens its file with O_DSYNC and reports no write cache.
-Because of this, the initiator never sends a flush, even for an fsync().
+From: Bin Luo <luob87709@gmail.com>
 
-With fd_async_io=1, fd_execute_rw_aio() sets ki_flags only to
-IOCB_DIRECT, and the O_DSYNC is lost. A write completes while its data
-can still be in the volatile cache of the disk. If power loss occurs,
-the data is lost.
+iscsi_target_sk_data_ready() has two lock-ordering bugs against concurrent
+socket callback setup and teardown:
 
-Copy in the file flags.
+First, it reads conn = sk->sk_user_data before acquiring sk_callback_lock,
+then checks sk->sk_user_data instead of conn under the lock. If
+iscsi_target_set_sock_callbacks() installs sk->sk_user_data concurrently,
+conn can remain NULL and be dereferenced when testing conn->login_flags.
 
-This makes writes slower if the disk has a volatile cache. To avoid
-this, also set fd_buffered_io=1: the write cache is reported and the
-initiator flushes it.
+Second, when LOGIN_FLAGS_READ_ACTIVE is already set, it releases
+sk_callback_lock before reading and invoking conn->orig_data_ready. Once
+the lock is dropped, iscsi_target_do_login_rx() on its error path can
+restore the socket callbacks, clear sk->sk_user_data, and free conn,
+leaving iscsi_target_sk_data_ready() to dereference a freed iscsit_conn.
 
-Fixes: 769031c92c8b ("scsi: target: target/file: Add support of direct and async I/O")
+Match iscsi_target_sk_state_change() by reading sk->sk_user_data and
+caching conn->orig_data_ready while holding sk_callback_lock, then calling
+the cached callback after releasing the lock.
+
+Fixes: d381a8010a05 ("iscsi-target: Add login negotiation multi-plexing support")
+Fixes: 1c130ae00b76 ("iscsi-target: make sure to wake up sleeping login worker")
 Cc: stable@vger.kernel.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
-Hit by FuzzyRAID, a fault injection tester for RAID.
+ drivers/target/iscsi/iscsi_target_nego.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Sashiko noted this problem in June in a review of
-"scsi: target: Allow FUA if no write cache enabled":
-https://lore.kernel.org/r/20260609203953.154771F00898@smtp.kernel.org
-
- drivers/target/target_core_file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/target/target_core_file.c b/drivers/target/target_core_file.c
-index ab9824a4852f..ffb64e5eab5e 100644
---- a/drivers/target/target_core_file.c
-+++ b/drivers/target/target_core_file.c
-@@ -293,7 +293,7 @@ fd_execute_rw_aio(struct se_cmd *cmd, struct scatterlist *sgl, u32 sgl_nents,
- 	aio_cmd->iocb.ki_pos = cmd->t_task_lba * dev->dev_attrib.block_size;
- 	aio_cmd->iocb.ki_filp = file;
- 	aio_cmd->iocb.ki_complete = cmd_rw_aio_complete;
--	aio_cmd->iocb.ki_flags = IOCB_DIRECT;
-+	aio_cmd->iocb.ki_flags = file->f_iocb_flags | IOCB_DIRECT;
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -382,17 +382,21 @@
  
- 	if (is_write && (cmd->se_cmd_flags & SCF_FUA))
- 		aio_cmd->iocb.ki_flags |= IOCB_DSYNC;
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+ static void iscsi_target_sk_data_ready(struct sock *sk)
+ {
+-	struct iscsit_conn *conn = sk->sk_user_data;
++	struct iscsit_conn *conn;
++	void (*orig_data_ready)(struct sock *sk);
+ 	bool rc;
+ 
+ 	trace_sk_data_ready(sk);
+-	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
+ 
+ 	write_lock_bh(&sk->sk_callback_lock);
+-	if (!sk->sk_user_data) {
++	conn = sk->sk_user_data;
++	if (!conn) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		return;
+ 	}
++	pr_debug("Entering iscsi_target_sk_data_ready: conn: %p\n", conn);
++	orig_data_ready = conn->orig_data_ready;
++
+ 	if (!test_bit(LOGIN_FLAGS_READY, &conn->login_flags)) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		pr_debug("Got LOGIN_FLAGS_READY=0, conn: %p >>>>\n", conn);
+@@ -406,9 +410,9 @@
+ 	if (test_and_set_bit(LOGIN_FLAGS_READ_ACTIVE, &conn->login_flags)) {
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 		pr_debug("Got LOGIN_FLAGS_READ_ACTIVE=1, conn: %p >>>>\n", conn);
+-		if (iscsi_target_sk_data_ready == conn->orig_data_ready)
++		if (iscsi_target_sk_data_ready == orig_data_ready)
+ 			return;
+-		conn->orig_data_ready(sk);
++		orig_data_ready(sk);
+ 		return;
+ 	}
+ 
 -- 
-2.53.0
+2.43.0
+
 
