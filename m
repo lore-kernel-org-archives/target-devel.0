@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185494;
-	b=XU3wKYoAVoP55f+kR3uv+JasJvPj0IhCuZkrNTZXjrajaYHj66ZUamQPIkmvIvHLizQX
-	 tf9fjBZBuJhLwuyUUAv3E+M7RZhwDwVdb3ol6PP7cJIvAmkMQ4zVPeR1t6GNvTFcqrZ4T
-	 HMbi0opK2TAPDnp3gHz2AlSYg20Lz7voclfkLyLgtLyWzbd7JgzdjmGozPQ8a4HMgDzxc
-	 11fi7bKQWfFUphQLmINx/U+Wy96kfaChq/wKCpx0/81jzrR1zdc4rZlhV4J9MiDk4/ygs
-	 GWqFIGoqFwni5ilZUmRyZeXkmOgpCRgPDo8Y0us7A/2OO9OfrrvxIHbh1viRQoVTJNA==
+	t=1798235798;
+	b=S0ZH5OrZJmX1yNvVgvZUY/S2BjnKzoJd4t92jnST4gd/MJTsOu1AMK+Bs9B3bCt4U/AG
+	 mToqh7sPjYxsUFvfNqtsykZ4jYgWUC0m6Kmolz2mf9uuxrTLXe6pVdekpj1V/uGUu5gCy
+	 g1TAy7MYQt663V8PHVev/fH7JabfpxLLxqLMpc4HzZ0E7IguM92NI/b0tL8mkzI0UIg1C
+	 0l2Il3SFE7smwKkATy5IZX8wTJ8ZZAlNAqZDJi9JIs/jDFsDobZcg1ivhvBy0c8q41LB8
+	 CtmfcFhI0SznFvqiTi9CJWNns5tOY3yyD4RlDlCXUeAijy4fqXXnX7IYWSvONMU3RUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798235798;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=t4JcOlmIPezGAk9Gsr5Ge8mEt/hVluHsD1S7m9tDvZ8=;
-	b=JLDJn9/RXDd3G3/j25BbefPJ1/I1K7y2mFdmBKskus55kNWup88peBtK5cvkxh9qJnJH
-	 WlW/+ClBvl9h7X5h25YTc6Q5aOpobzMUj/J3wqlynpOwYimfyucqY2U3qXSh2m0lYD/e+
-	 genIex5i2F1RAwWgFNRgBwcgAQjhVSGhFQip0r21pj/TDJzR/dZ+7mnvW4I+aIIcfiFKW
-	 gMW1cJPnq08rldTcLTJ+eTlch043QITnMj2c0iVSdCmS2+yXFb4xvnRqTYhQNtnJBADTR
-	 yEXEiWlwZbckJ575BscY1qUrQymo07fekQngFZoWD9IWaRYtqdX40TldzJSP+2Zv5OA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
+	b=dQKb1JiYEma1h978wdyJ2dM9pNB4hAhybqZ9biu7u3jvqZyw38SAEuv8LzfKqHRazUWU
+	 6Y7HOpVrnatunq66hp5eup0An0WEQCXH8jG4v+0dWxWCoWmEGzZvvhepqOfdDuZ8r7yED
+	 sXD19dO133J4YYoQEFVzCOzfgP9NF1z7xM3m/ttXK1vHzKNILKrhzLSCE//1wOnx7gL3S
+	 UBoJ54sDiDXeUrL7+iRtRCDF6FChZtBWWXg2BhqdTTBkexvF3zUFphb1GtRZ+s/vjoLec
+	 nsOtlucJ7xywcOkUPKortn8wN+vcEvFKjAMrD8jkFU7mdjTLPy3FTMJLCdnyppVBTHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tTPH/d+g";
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQmdl0Mk;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB3F606A31A
-	for <target-devel@vger.kernel.org>; Fri, 25 Dec 2026 07:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB3F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDF6606A31A
+	for <target-devel@vger.kernel.org>; Fri, 25 Dec 2026 21:56:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDF6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tTPH/d+g
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b877050391so1785316a91.0
-        for <target-devel@vger.kernel.org>; Thu, 24 Dec 2026 23:58:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQmdl0Mk
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8594275eec.0
+        for <target-devel@vger.kernel.org>; Fri, 25 Dec 2026 13:56:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798185494; x=1798790294; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t4JcOlmIPezGAk9Gsr5Ge8mEt/hVluHsD1S7m9tDvZ8=;
-        b=tTPH/d+g7AvC/WwtG2Pl8M2EgK/1amsRXf+0QQ2x7aRuBzeIKt7uaAVb+GNkmfCsg8
-         C2ftLNt9FoaL5n6vcxWTZtP+b3L9oD0Ok4pAx3btzLrSMWQ7q//YKDu+J2HQcLeDlqHo
-         lEcyQye9Xpm685ao5loYHwrmaEjQJhfHttICnmsJe92BIi1wqPXoN7vErEdSESGhcgS1
-         D3MPtLGaKrX21fpMABa4Lp8eglP7emZ7D68mcfj454xNMyr0YcRsH9oFoXQ65qInoH4v
-         q+Bf0Y2SFCvGLe1lp8xLuUs0Q4Ow6CDGgoF8rXNqkhRxVpMxq6kBNlpQLaobi7f3Wa8J
-         VYCA==
+        d=gmail.com; s=20260707; t=1798235797; x=1798840597; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
+        b=WQmdl0MkTJWnd4m2xKPMhc//dGctl1EiZzjbiY2Mo1oqOmpl6ExfHySZ+R2yvhlY1t
+         LjFYvhCS5q8DTK2LRP7yJNsfwxPB/9tBYudErWNggSl/TxxC+6HrniHrmq0CemEDER8J
+         Q2QxcQeUwNkLdpe7VRckp3S5M2HqmVFqGTrCoKS8uDEZ8Q1tjAVGeM6Qvj4kcs7TjdY9
+         hXvzgl6Thme9PiuKKkTI8d/N6BS3gKHAa2yt1kbGmE1gNWVuytDSEI+oKu5arwzUxVNK
+         QNQ2BX9+bOohzd3FntZcWqIu2i86qJ8jDxPrjJzpq0JCT9WXfY6RFlVDNkiV3DgCgbnj
+         GDfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798185494; x=1798790294;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t4JcOlmIPezGAk9Gsr5Ge8mEt/hVluHsD1S7m9tDvZ8=;
-        b=cDTOjBRK8wNXNQOjeg/Z/i889KVcxPNOAlU/csLlI9VhRp8Lr9EYjljUlct0nXeMh/
-         5ksa3jmyq0hDt4T3Qh56deW63XevCQGOhuT544YubKBa7yhOI3Vj6UC2LlOvhAOm00sN
-         7lwivoltg4IOBj1tnlu2+u7DQla6qKTWcACnUzpHTFQuR/v/wpNwPBssR2Izal+26D3M
-         FYpubxUWBJOufOxIOJu1vbtVHVDXAOXItfV5702hq4celxpkrArD3bJKaHLTBcA4uDe+
-         xYIc17lp42IfuWgST2f52WPB632qqDiISFlhIMYCv6LnlUltmrUMUd5+Ql10C2kZhGz3
-         pTsA==
-X-Forwarded-Encrypted: i=1; AL+hErG7s8p4JY48cDfYHgoVtXUtg6Q/UMwciqpHHluy5rs9RfFj9ckBaK+VPHQr2IhjJtB7NW2xZW1XftsDGuo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4zhOXGjR3GCDqePQhe4UI2Vqv+EU8qeMoBY1nxcZ5nsW+/v4h
-	70WviyxV2tcL/TMMucnxrOZsWo5mRIrJ0d+VINc9uABRrsgLikfg1aQP1FF/+jw4YWs=
-X-Gm-Gg: AZFdTZfxeq+oChg1d1m2/5R62G7HhwrsjKlhDuA1NeTNU1VEXwEJL6MYKjjwEcFopN4
-	0A3rTBIVGhGwlBxPX6MLGjTc+uIr8LxwXc2HdUFXulknQU0MzxvJT9ujwRhRJqX6YgHdNvSpsig
-	otLz+A/z1+EHbRT/rOWfhUOf1oqg3CYOklaQSPgBsusvi4zaPu55GpEkOYinI2aQhme13BZnRui
-	RaZfTJ21R5QLToU/xnQtDExme/AaHLs/+BPP3BQIvpych69Jhm7IDS8ybNWuOkqxFDDHN3/s2uE
-	E1Mca8I3lXgbiwpkPqqFhUPHkYLDKlTyy2phBFX5anSmASruEDfjGNDv5pugHqcLEbvRbnb4OaA
-	oTQCsISBvkwZcte6ZqZaWlihbDmsUut4awaIo5D2HIYdja6b0heTQyg2pkmIBZIKLTxGsSZMzzH
-	n5F/L1R5Lgdwh6r2LSp/XQrBrwh8ELN153TMvkgif9N0heSEekRtgOVNidy+0ilNMherBkvzSDJ
-	sbjSzWR3csv8AkDndJoJ+yMGFAt+G0hFaSV3Mwjl6CpPnkswOaYgqMUcwqAxvbLtnB7xbh8Wl/V
-	a7FMgtg0UXv/Y6NSPqBzhb2O1ssCBssZE6cX+Oj3J4J3SNVjWr9u6+kAAcF50/xx/sKVmeG7NHp
-	VHNOUTooXgzjxEUCEX+bRDPgtITzz+2KilQ+SLQ2mD4pL+G8iaUt3ILlaaOv77fJpRe7rHcdGOL
-	aV8ph88WA2OjicNJoauaWuYPGK7VEkB2zIo62A3FecWFuBxftKJmkCsMyWymylci1qwUyxRNpTA
-	A==
-X-Received: by 2002:a17:90b:4a89:b0:3bb:89c0:9ebc with SMTP id 98e67ed59e1d1-3bbbb7cc8f8mr6767436a91.34.1798185493592;
-        Thu, 24 Dec 2026 23:58:13 -0800 (PST)
-Received: from end.8.8.8.8 ([49.244.122.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7d64c49dsm14000204a91.3.2026.12.24.23.58.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 24 Dec 2026 23:58:13 -0800 (PST)
-From: Sujal Tuladhar <sujaltuladhar1231@gmail.com>
-To: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Cc: "Martin K. Petersen" <mkp@kernel.org>,
-	target-devel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] scsi: target: core: Reject WRITE SAME and UNMAP without a data-out buffer
-Date: Fri, 25 Dec 2026 13:43:04 +0545
-Message-ID: <20261225075804.87746-1-sujaltuladhar1231@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
-References: <3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com> <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com> <5737067b-9103-4592-b3a9-06b4cd0589e7@gmail.com>
+        d=1e100.net; s=20260707; t=1798235797; x=1798840597;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3zkc8tYKATp8UtFNKVxFokMEYKviTOfrXuRrBrxyB88=;
+        b=claunAkkb2O5h6BOxtFJNlLVTsiwzpXywhM5TyOEXMqWeNlNj2AARVStZ7O2I/SQo+
+         Np3jaP5zR84F/hZ+0hFZ41NsKeDg7xMFWC5CWM3A9uVFep1i1+ubcTLyk1bBmUq00Qhk
+         loIJvuVK6al8Chpz9ZWOOQxck6w+ptraHtxKkOMruCKzOV5WiQXYZEJ1Lhodky1p+TVA
+         TxywP9VzuzqH6yjQyZaimDwHOcxusU6IklxGD6EfAttpFzVmqt1vqGF0pQ+iGW/mGCCv
+         Mp4COMMJaxLGONmMq4rxxqUzgFMtKW4lTYE0BBW1BGq8cuF49YFFiIv+0ee9ht6PJJuD
+         sOlA==
+X-Gm-Message-State: AB4q+uGgVFz3Rf3Uu2+/YRMe0r32jkhoCRua9G0koxX7vNQeQ6HYXICl
+	Ntr2wnknPFB/JYVAVtwujXMOwwfRl3PQOEM7MxKOGg1B3bvrY+e6Yt9rfW6k9Acj
+X-Gm-Gg: AZFdTZclMzGGk3gY53lu3GIDIx33QN/Ggi2+yA3U5JDVkGCyEnxFwF5hd3NBpdxInMm
+	gEau8A0YG6VQip8d4FG86UCEPIgxsXAJJpleTxl5YBV4hBLB4bYf89/Lh7UGC1HDe55AUsQ6JKZ
+	sIIpQ649h3PH1wdVys8QyopHb46I9mRW2txWYVtNGFFs0uqCpat37ufGbHPNO9UFFw0YUd/Ucbw
+	6SGWKgiQC3CXb9aKkNJNy2Z17vmjk+5816KARXv/m5iys6P42zl0mFhZux+wtOTppufjl6XpVqU
+	uYoVwLuSF3CXYunFUzw3IQxq05BYaQQkTObwE6A0byU2pShe0S0E9Gp5KKVYmcxwvGCsb0jI/tj
+	rHtTn+NIotSy+bZnUjujuF5w2HnOG4y+giYaZ5Bv53QVZyU0BIBX8GLDLSOGh12YMEPed3un6p/
+	5OyizpoqP8GVguOfjODkDzfv8q77pdguR7O6huPnly1tHnr821DtimuJVX0Rg60QPJVOFNv/T38
+	Qb93YffDd7VaZl2aCFxGTqUa6VCh2S5P/RKL83YfZb/O3uwC1E1JFUwgMArFD4IpXNQe6hSBzKw
+	Dj69byuAa2Cp0X1Mh45ztpiFdHpgqWN3VEIZ1pTc+pS7qJtKPfukuqnss1JPtXEddUORXcWLSPh
+	H0ZLDNrJ4sqmggwFc8XTL8R1bX+CWmJAert213Q==
+X-Received: by 2002:a05:701a:cb89:10b0:190:da74:2c89 with SMTP id a92af1059eb24-1c9b7132fa4mr11747844c88.21.1798235796854;
+        Fri, 25 Dec 2026 13:56:36 -0800 (PST)
+Received: from nb-x1-03 ([181.94.226.15])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm59581821c88.12.2026.12.25.13.56.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 13:56:36 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Martin K. Petersen <mkp@kernel.org>
+Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/4] scsi: target: core: Write Exclusive and TransportID fixes
+Date: Fri, 25 Dec 2026 18:55:35 -0300
+Message-ID: <fef5fe27-c0d0-4588-afc4-fea4e30a6811@gmail.com>
+In-Reply-To: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
+References: <5813530f-317e-4164-b85d-9e03d36290b3@gmail.com>
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -102,24 +97,87 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Ciro,
+Under a Write Exclusive reservation, core_scsi3_pr_seq_non_holder()
+lets a non-holder through for any command it does not list whose data
+direction is not DMA_TO_DEVICE (unregistered) or is DMA_FROM_DEVICE
+(registered). The direction comes from the fabric. Tested on an iSCSI
+fileio LUN with emulate_tpws=1: from a non-holder, WRITE SAME with
+UNMAP=1 and no data-out discards the holder's blocks if the non-holder
+is not registered, and WRITE SAME sent with a data-in buffer discards
+(UNMAP=1) or zeroes (UNMAP=0) them whether it is registered or not.
 
-The WRITE SAME part of this overlaps with a patch I posted on 16 Dec,
-now at v3:
+Patch 1 lets only DMA_FROM_DEVICE commands that the switch leaves
+undecided through, for both kinds of non-holder, plus READ and the
+read-only SERVICE ACTION IN(16) actions when they transfer nothing,
+and keeps the explicit PR OUT conflicts. Patch 2 rejects WRITE SAME,
+and UNMAP with a parameter list, without a data-out buffer. Patch 3
+allows VERIFY and START STOP UNIT (START=1, POWER CONDITION 0h) for the
+SBC emulation. Patch 4 validates the ISID in iSCSI TransportIDs.
 
-  [PATCH v3 2/3] scsi: target: sbc: Reject WRITE SAME without a data-out buffer
-  https://lore.kernel.org/r/20261218120334.45074-2-sujaltuladhar1231@gmail.com
-  v1: https://lore.kernel.org/r/20261216155009.93582-2-sujaltuladhar1231@gmail.com
+Changes since v2 [1] (all from Sashiko's review of v2):
+- Patch 1: iSCSI clears the R bit when the expected data transfer
+  length is 0, so a zero-length READ or READ CAPACITY(16) arrives as
+  DMA_NONE; v2 gave it RESERVATION CONFLICT from unregistered
+  non-holders, which stock lets through. It is accepted again, from
+  registered non-holders too, but only for those opcodes and only with
+  no data transferred, since fileio and ramdisk execute a READ in any
+  other direction as a write.
+- Patch 2: the UNMAP check moves from sbc_execute_unmap() to
+  sbc_parse_cdb(). In v2 it came after the data_length == 0 early
+  return, so UNMAP with a non-zero PARAMETER LIST LENGTH and no data-out
+  still completed with GOOD without unmapping; at parse time it also
+  runs before core allocates or clears the buffer. The changelog no
+  longer says that core clears only the first scatterlist entry, which
+  1ecb732b4524 ("scsi: target: Clear all control read scatterlist
+  entries") changed.
+- Patch 4: Fixes: c66ac9db8d4a; <linux/ctype.h> is no longer needed.
 
-It makes the same check in sbc_parse_cdb() and returns the same INVALID
-FIELD IN COMMAND INFORMATION UNIT. Yours also covers UNMAP, which mine
-doesn't.
+Related: Sujal Tuladhar's "scsi: target: core: Reject a data buffer
+with no data direction" [3] rejects, for every command, a data buffer
+whose direction is neither DMA_TO_DEVICE nor DMA_FROM_DEVICE, unless
+core sizes the command itself (TARGET_SCF_UNKNOWN_SIZE, as the USB
+gadget does). This series covers what that leaves: no data buffer at
+all (DMA_NONE with length 0, which is what iSCSI sends with no R/W
+bit), and a data-in buffer on WRITE SAME and UNMAP. The two are
+independent and apply in either order; a WRITE SAME with a DMA_NONE
+or bidirectional buffer is rejected by both with the same sense. Neither
+direction check rejects the USB gadget's DMA_NONE, unknown-size VERIFY
+and SYNCHRONIZE CACHE (checked with tcm_loop changed to submit them that
+way); reservation checks still apply to them as to any no-data command.
 
-Martin, so the two don't collide: since mine went out first, could the
-UNMAP part of Ciro's patch go on top of it? I'm happy to adjust mine if
-you'd rather take it another way.
+Tested on v6.12.113 with the series ported, with and without [3]:
+iSCSI with two initiators and tcm_loop with two targets, the probes
+above and the zero-length reads, UNMAP with a data-in buffer and with
+no data-out, the no-data matrix for types 1/3/5/6/7/8, the TransportID
+cases, and the PR suites from [2] unchanged. drivers/target builds with
+W=1 and no new warnings after each patch.
 
-Thanks,
-Sujal
+Patch 1 conflicts with the nexus registration series [2] in
+core_scsi3_pr_seq_non_holder(): with both applied, keep [2]'s
+registered_nexus declaration (adding read_cdb next to other_cdb) and
+its lazy lookup before the "if (reg_only || all_reg)" check.
+
+[1] v2: https://lore.kernel.org/all/5813530f-317e-4164-b85d-9e03d36290b3@gmail.com/
+    v1: https://lore.kernel.org/all/3b6ef252-c1c7-4f71-8c40-0acdf84a8c7b@gmail.com/
+[2] https://lore.kernel.org/all/362d9b46-7a57-41e6-baf8-d281479beced@gmail.com/
+[3] https://lore.kernel.org/all/20261218123026.88326-1-sujaltuladhar1231@gmail.com/
+
+Ciro Iriarte (4):
+  scsi: target: core: Only let reads pass a Write Exclusive reservation
+  scsi: target: core: Reject WRITE SAME and UNMAP without a data-out
+    buffer
+  scsi: target: core: Allow VERIFY and START STOP UNIT from non-holders
+  scsi: target: core: Reject malformed ISIDs in iSCSI TransportIDs
+
+ drivers/target/target_core_fabric_lib.c |  57 ++++-------
+ drivers/target/target_core_internal.h   |   2 +-
+ drivers/target/target_core_pr.c         | 121 +++++++++++++-----------
+ drivers/target/target_core_sbc.c        |  20 ++++
+ 4 files changed, 107 insertions(+), 93 deletions(-)
+
+-- 
+2.55.0
+
