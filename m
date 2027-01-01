@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798764145;
-	b=5mwcwcN8W1YEJOJKSVokeTuWb/zIg2SpFvZ5DTM1N+oQgOeKPaFZwph2yJj+VRA8e8/d
-	 8dA3oSO8kscijsTWT3E5KU/bO0wO5aV2SJ9/6MkGP7rUSTVpX8x2ruxn1KtFS1OV1xG78
-	 laidDe86p/otvwT7qPL0eKxvNoWNWX3hr8FN1ALluyo3BmytfOiEA7Pw4Civj+kjtqfLD
-	 vhCF2ZwHKlKKHwkYStqoOPu5u5aYK2pCfAH+qCyH2mhRKmkOTbKl06izHL1W0ZJh5+Liw
-	 ffpi1h69VWpqnMGrwDcDxDyywKpf2sxBjywfC9rlnyrG3EYJ5T4T6Ge7TWp7LJagw/Q==
+	t=1798816337;
+	b=YhNAPicNfXkw9iG59VFA+lDCffA4TevyDD25EIFabQgzZ0H/4R5bfP9wdryDrpqL0yLT
+	 B0UlLPCNe6s8mTKvxjQFwnYndB4VQWjoX0K4+7X0GAcz8oY7Ljopg+9OwI/e1ptvh7vBl
+	 R44qWE2tyXD1dB5PYNVfAV09DXgvsMXnEc0zduf0DRkGeH2zFXeFkOibRH0Wg9KYmAeM8
+	 IN8OXx2pcuDhc80btAAOyp8zCiB+wZEkmlWG0umf6wInEEHOqaXYwp5ZxN5TjVUhBZzAj
+	 AY6EQgXLzAcjvk9R7NtrWvxNbqEJSP+NE/Mk6zpKkyEywot4Aw9rrGVR5rh/eMETkqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798764145;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=t0QgFe8eR6SYgL8TRU8g+9/6iv7FwdFqDlmCSp9pFnk=;
-	b=1h8wtLBlE8QWfsajb/zalEUCA8fYC9laGfqx4Hf23j+dEvhA3FArJwRMpRASwkQiLsy5
-	 UT276o4naF5ViLosYVBZaoxAs3k6lFPH1/J/gnZ+s0U3m2z9Y5mMghTWSnOLiN59P/nq9
-	 b9kLyZdKwSBu4KuxFRmzPF/thhEna7KLyJ8gh0dLcBuM/EsT1inSSH9lQlgFcbl6fhUbk
-	 6juY9gKCOdMT6bremjIAcyBE4XvNxYhfSIhKVK0bk4pvckoFXrM9D1K7edKVymCvTIoJu
-	 AN+ogL9RuOLGZUOSJy2jnyN8++vLOCZqdCosGZR+dAkkUix1fPQ2D1G4THRWf1FdoIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798816337;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=2bF9DaOegAkYYErHMB21osEHYXPFuKn/CyqPfo2Wknw=;
+	b=CPwV8zrKqFYLB7mSiIbnuK8ICXHZkvjPHhDiqPaGcBaHif8p0tmDpkqdkvEE/kvu+aCD
+	 Hla5eZKPZQS+Q80jFJjdCu4WXDeHo1Mrmq2KiYAlur2v0dHLko5CY9Zxfr44TkYXL2Pem
+	 XdjXXxqo3JJepFowCcB7+v+4thfbItspv+CLk0Ns6O+i9ZV4K3ucpYl5fwNqcvRNBDWTo
+	 HIhNB0n3Rn9lr7Hjuisrx3JZxmCDzn0/3iA47m2LAB8vDobudOYdOa5DzqBubh+sHJ1tZ
+	 qr9r7NrM4M1g1eEj6hFUyYEYMZVnUcgCblQgk8xu5eilcwcLBiapHJoS2NLrLy+Z8sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwQjnjJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3296606A31F;
-	Fri,  1 Jan 2027 00:42:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwwQjnjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B9311F000C4;
-	Fri,  1 Jan 2027 00:42:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798764144;
-	bh=t0QgFe8eR6SYgL8TRU8g+9/6iv7FwdFqDlmCSp9pFnk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dwwQjnjJBOfZbAKgOyL/i/dfNTzY2+ZnOq81Dk5nWIchxZMe+jGeoR6dg0L7N8qj4
-	 XvkUYdUULxrwNTbDhLjK6StDidViK7fIkvz8gE1G7Mbm2ssyp2OL3bBS4yjNGDuFjS
-	 z1FHih+vKhjib5VzFM7R6YMUTlGkdV0qmrUxDRaMeI6eGKuWwUJS9sIB3YDng9b1UA
-	 dqeHiputb28jA+AiL9YYK/T4marsj3uveDnxfxILYmEQM/OUDqdH3HEBnyE4VkNAYD
-	 dqDcsWzOlrdAAa2NK7fiTiNhsX8MIlA8RbkkUTh0PTDYvJCOvyjyCEJ9Pn2JyNFzVB
-	 Ebfv2qHx8uJ2Q==
-Message-ID: <sashiko-outbox-294399@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] usb: gadget: f_tcm: check the command IU length against
- the transfer
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>
-Cc: linux-usb@vger.kernel.org, target-devel@vger.kernel.org
-In-Reply-To: <20270101-f-tcm-cmd-iu-len-v1-1-ae0d004af197@gmail.com>
-References: <20270101-f-tcm-cmd-iu-len-v1-1-ae0d004af197@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14F21606A31F;
+	Fri,  1 Jan 2027 15:12:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F21606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.42.9] ) by ajax-webmail-app2
+ (Coremail) ; Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
+Date: Fri, 1 Jan 2027 23:12:12 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: "Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: =?UTF-8?Q?[BUG]_target:_rd:_KASAN_slab-u?=
+ =?UTF-8?Q?se-after-free_in_rd=5Fallocate=5Fs?=
+ =?UTF-8?Q?gl=5Ftable()_on_concurrent_pi=5Fpr?=
+ =?UTF-8?Q?ot=5Ftype_writes______=E7=94=A8=E9=87=8F_1.2M_tok?=
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2027 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: target-devel@vger.kernel.org
 List-Id: <target-devel.vger.kernel.org>
 List-Post: <mailto:target-devel@vger.kernel.org>
@@ -60,82 +54,76 @@ List-Unsubscribe: <mailto:target-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:target-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:42:23 +0000
+Message-ID: <7d13cebe.14146.1a2d1cef943.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygD3r9NMwjdrRcW6AA--.24730W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggSAms10xwMTgADsK
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] usb: gadget: f_tcm: short IU path leaves unsubmitted cmd in
-  stream_hash
-- [Medium] usb: gadget: f_tcm: req->actual check runs after reading
-  cmd_iu->len
---
-
-commit 2e59628f7fbd93590f024c5c3dfff9087fc7837a
-Author: Orkun Emin Sar=C4=B1 <sariorkunemin@gmail.com>
-
-usb: gadget: f_tcm: check the command IU length against the transfer
-
-This commit checks req->actual against the CDB length claimed by a UAS
-command IU in usbg_submit_command(), responding with RC_INVALID_INFO_UNIT
-instead of copying past the received bytes.
-
-> diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/fun=
-ction/f_tcm.c
-> index 5b358acb4a64c..947edaca06d29 100644
-> --- a/drivers/usb/gadget/function/f_tcm.c
-> +++ b/drivers/usb/gadget/function/f_tcm.c
-> @@ -1458,6 +1458,10 @@ static int usbg_submit_command(struct f_uas *fu, s=
-truct usb_request *req)
->  		hash_del(&stream->node);
->  		return -EINVAL;
->  	}
-> +	if (req->actual < offsetof(struct command_iu, cdb) + cmd_len) {
-> +		cmd->tmr_rsp =3D RC_INVALID_INFO_UNIT;
-> +		goto skip;
-> +	}
-
-[Severity: High]
-Does jumping to skip here leave stream->node hashed in fu->stream_hash
-for an unsubmitted se_cmd?
-
-Unlike the unknown IU check earlier in usbg_submit_command(), this check
-runs after hash_add(fu->stream_hash, &stream->node, scsi_tag).
-usbg_cmd_work() then sends the RC_INVALID_INFO_UNIT response without
-submitting cmd->se_cmd, leaving cmd->se_cmd zero-initialized.
-
-If a second command arrives with the same scsi_tag before status
-completion, the overlapped-tag path in usbg_cmd_work() finds this entry
-and overwrites active_cmd->tmr_rsp with RC_OVERLAPPED_TAG.
-
-uasp_status_data_cmpl() then takes the else branch and calls
-transport_generic_free_cmd() -> target_put_sess_cmd() on cmd_kref =3D=3D 0,
-triggering a refcount_t underflow warning and leaking the sess_tag_pool
-slot.
-
-If the two work items race, the freed slot can also remain hashed in
-fu->stream_hash and corrupt the hash list on reuse.
-
-Moving this check before hash_add() (or calling hash_del(&stream->node)
-before goto skip) would match the unknown IU path.
-
-[Severity: Medium]
-Can a short command IU still read uninitialized or stale cmd_iu->len
-before reaching this check?
-
-uasp_alloc_cmd() allocates command buffers unzeroed with kmalloc(), and
-usbg_submit_command() checks cmd_len > USBG_MAX_CMD before req->actual.
-On a transfer shorter than 7 bytes, a stale or uninitialized cmd_iu->len
-above 51 returns -EINVAL, which uasp_cmd_complete() ignores, leaking req.
-
-On a 1 to 3 byte command IU that does reach this path, cmd->tag is also
-read from uninitialized bytes of req->buf and echoed in rsp_iu->tag as
-well as programmed into stream->req_status->stream_id by
-uasp_prepare_response().
-
-Checking req->actual against sizeof(struct iu) before reading iu->tag and
-against offsetof(struct command_iu, cdb) before reading cmd_iu->len would
-avoid both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-f-tcm-cmd-=
-iu-len-v1-1-ae0d004af197@gmail.com?part=3D1
+SGksCgpJIGFtIHJlcG9ydGluZyBhIEtBU0FOIHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gdGhlIFND
+U0kgdGFyZ2V0IFJBTSBkaXNrCmJhY2tlbmQgKHJkX21jcCkgcmVwcm9kdWNlZCBvbiBMaW51eCA3
+LjMuMS4KClR3byB0aHJlYWRzIGNvbmN1cnJlbnRseSB3cml0aW5nIHRoZSBjb25maWdmcyBhdHRy
+aWJ1dGUgcGlfcHJvdF90eXBlIG9mCnRoZSBzYW1lIHJkX21jcCBkZXZpY2UgY2FuIGV4ZWN1dGUg
+cmRfaW5pdF9wcm90KCkgYW5kIHJkX2ZyZWVfcHJvdCgpIGF0CnRoZSBzYW1lIHRpbWUuIHBpX3By
+b3RfdHlwZV9zdG9yZSgpIHJlYWRzIGFuZCB1cGRhdGVzIGRhLT5waV9wcm90X3R5cGUKYW5kIGNh
+bGxzIHRoZSB0cmFuc3BvcnQgaW5pdF9wcm90KCkvZnJlZV9wcm90KCkgY2FsbGJhY2tzIHdpdGhv
+dXQgYW55CmxvY2tpbmcuIHJkX2J1aWxkX3Byb3Rfc3BhY2UoKSBpbnN0YWxscyBhIG5ldyBzZ19w
+cm90X2FycmF5IGFuZCBjYWxscwpyZF9hbGxvY2F0ZV9zZ2xfdGFibGUoKTsgcmRfcmVsZWFzZV9w
+cm90X3NwYWNlKCkgZnJlZXMgdGhlIHNnIHRhYmxlcy4KV2hlbiBhICIxIiB3cml0ZSByYWNlcyB3
+aXRoIGEgIjAiIHdyaXRlLCBvbmUgdGhyZWFkIGZyZWVzIHRoZSBzZyB0YWJsZQp3aGlsZSB0aGUg
+b3RoZXIgdGhyZWFkIGlzIHN0aWxsIGJ1aWxkaW5nL3VzaW5nIGl0LCByZXN1bHRpbmcgaW4gdGhl
+CnNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkuCgpBbmFseXNp
+czoKSW4gZHJpdmVycy90YXJnZXQvdGFyZ2V0X2NvcmVfY29uZmlnZnMuYzoKCiAgICBzdGF0aWMg
+c3NpemVfdCBwaV9wcm90X3R5cGVfc3RvcmUoc3RydWN0IGNvbmZpZ19pdGVtICppdGVtLCAuLi4p
+CiAgICB7CiAgICAgICAgc3RydWN0IHNlX2Rldl9hdHRyaWIgKmRhID0gdG9fYXR0cmliKGl0ZW0p
+OwogICAgICAgIGludCBvbGRfcHJvdCA9IGRhLT5waV9wcm90X3R5cGUsIHJldDsKICAgICAgICAu
+Li4KICAgICAgICBkYS0+cGlfcHJvdF90eXBlID0gZmxhZzsKCiAgICAgICAgaWYgKGZsYWcgJiYg
+IW9sZF9wcm90KSB7CiAgICAgICAgICAgIHJldCA9IGRldi0+dHJhbnNwb3J0LT5pbml0X3Byb3Qo
+ZGV2KTsKICAgICAgICAgICAgLi4uCiAgICAgICAgfSBlbHNlIGlmICghZmxhZyAmJiBvbGRfcHJv
+dCkgewogICAgICAgICAgICBkZXYtPnRyYW5zcG9ydC0+ZnJlZV9wcm90KGRldik7CiAgICAgICAg
+fQogICAgICAgIC4uLgogICAgfQoKVGhlcmUgaXMgbm8gbG9jayBjb3ZlcmluZyB0aGUgcmVhZCBv
+ZiBvbGRfcHJvdCwgdGhlIGFzc2lnbm1lbnQgdG8KZGEtPnBpX3Byb3RfdHlwZSwgb3IgdGhlIGlu
+aXRfcHJvdCgpL2ZyZWVfcHJvdCgpIGNhbGxzLiBGb3IgcmRfbWNwOgoKICAgIHJkX2luaXRfcHJv
+dCgpICAtPiByZF9idWlsZF9wcm90X3NwYWNlKCkgLT4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlKCkK
+ICAgICAgICAgICAgICAgICAgICAoc2V0cyByZF9kZXYtPnNnX3Byb3RfYXJyYXkgYW5kIHNnX3By
+b3RfY291bnQgYXQKICAgICAgICAgICAgICAgICAgICAgZHJpdmVycy90YXJnZXQvdGFyZ2V0X2Nv
+cmVfcmQuYzoyNTUpCiAgICByZF9mcmVlX3Byb3QoKSAgLT4gcmRfcmVsZWFzZV9wcm90X3NwYWNl
+KCkgLT4gcmRfcmVsZWFzZV9zZ2xfdGFibGUoKQogICAgICAgICAgICAgICAgICAgIChmcmVlcyBz
+ZyB0YWJsZXMgYW5kIGNsZWFycyBzZ19wcm90X2FycmF5L2NvdW50IGF0CiAgICAgICAgICAgICAg
+ICAgICAgIGRyaXZlcnMvdGFyZ2V0L3RhcmdldF9jb3JlX3JkLmM6MjI4KQoKVGhlIHJlcG9ydCBi
+ZWxvdyBzaG93cyB0aGUgYWxsb2NhdGlvbiBhbmQgdGhlIGZyZWUgYm90aCBjb21pbmcgZnJvbQpw
+aV9wcm90X3R5cGVfc3RvcmUoKSwgZnJvbSB0d28gZGlmZmVyZW50IHRhc2tzLgoKUmVwcm9kdWN0
+aW9uICgzLzMgZGV0ZXJtaW5pc3RpYyBvbiB0cmlnZ2VyLCAwLzEgb24gY29udHJvbCk6CjEuIE1v
+dW50IGNvbmZpZ2ZzIGFuZCBjcmVhdGUKICAgL3N5cy9rZXJuZWwvY29uZmlnL3RhcmdldC9jb3Jl
+L3JkX21jcF8wL3N5el9yZF9yZXByby4KMi4gV3JpdGUgInJkX3BhZ2VzPTEwMjQiIHRvIGNvbnRy
+b2wgYW5kICIxIiB0byBlbmFibGUuCjMuIFNwYXduIHR3byB0aHJlYWRzOiBvbmUgcmVwZWF0ZWRs
+eSB3cml0ZXMgIjEiIGFuZCB0aGUgb3RoZXIgcmVwZWF0ZWRseQogICB3cml0ZXMgIjAiIHRvIGF0
+dHJpYi9waV9wcm90X3R5cGUgZm9yIDIwIHNlY29uZHMuCkFzIGEgY29udHJvbCwgcnVuIGEgc2lu
+Z2xlIHRocmVhZCB0aGF0IGFsdGVybmF0aW5nbHkgd3JpdGVzICIxIiBhbmQgIjAiCmZvciA1MDAw
+IGl0ZXJhdGlvbnM7IGl0IGNvbXBsZXRlcyBjbGVhbmx5IHdpdGhvdXQgYW55IEtBU0FOIHJlcG9y
+dC4KClN1Z2dlc3RlZCBmaXg6ClNlcmlhbGl6ZSBwaV9wcm90X3R5cGVfc3RvcmUoKSB3aXRoIGEg
+bG9jayAoZS5nLiwgYSBwZXItZGV2aWNlIG11dGV4KQpjb3ZlcmluZyB0aGUgb2xkX3Byb3QgcmVh
+ZCwgdGhlIGRhLT5waV9wcm90X3R5cGUgdXBkYXRlLCBhbmQgdGhlCmluaXRfcHJvdCgpL2ZyZWVf
+cHJvdCgpIGNhbGxzIHNvIGNvbmN1cnJlbnQgY29uZmlnZnMgd3JpdGVzIGNhbm5vdCBmcmVlCmFu
+ZCByZWFsbG9jYXRlIHRoZSBwcm90ZWN0aW9uIHNnIHRhYmxlcyBjb25jdXJyZW50bHkuCgpUaGlz
+IGNhbiBiZSByZXByb2R1Y2VkIG9uOgpIRUFEIGNvbW1pdDogNzlhOTA3NjA5ZDUzZDVjZDY0NWI0
+MmMxMTU1MGQyOTVkNDNhYmY5OQpnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0YWcgdjcuMy4xKQpr
+ZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0ICM0IFBSRUVNUFQobGF6eSkgKFFF
+TVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvUFBWVEp5
+VVIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9YSlRORXdQRQprZXJu
+ZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvYTVZTFVEdFIKQyByZXByb2R1Y2Vy
+OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDluYmFRVVoKClsgICAxNi4wMzE3MThdIEJVRzog
+S0FTQU46IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gcmRfYWxsb2NhdGVfc2dsX3RhYmxlLmNvbnN0
+cHJvcC4wKzB4MzhjLzB4NDIwClsgICAxNi4wMzIzOTFdIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIg
+ZmZmZjg4ODAwYjEwNzBhMCBieSB0YXNrIHJlcHJvLzI2OQpbICAgMTYuMDMyNDUzXSBDUFU6IDAg
+VUlEOiAwIFBJRDogMjY5IENvbW06IHJlcHJvIE5vdCB0YWludGVkIDcuMy4xLWNmdXp6LWRlYnVn
+bGlzdCAjNCBQUkVFTVBUKGxhenkpClsgICAxNi4wMzQ1MjddIEFsbG9jYXRlZCBieSB0YXNrIDI2
+OToKWyAgIDE2LjAzNDc3NV0gIHJkX2FsbG9jYXRlX3NnbF90YWJsZS5jb25zdHByb3AuMCsweDll
+LzB4NDIwClsgICAxNi4wMzQ4MjhdICByZF9pbml0X3Byb3QrMHgxZTEvMHgyNDAKWyAgIDE2LjAz
+NDg3M10gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDNmYS8weDY5MApbICAgMTYuMDM1MTc0XSBGcmVl
+ZCBieSB0YXNrIDI3MDoKWyAgIDE2LjAzNTQ1N10gIHJkX3JlbGVhc2Vfc2dsX3RhYmxlLmlzcmEu
+MCsweDExOC8weDE5MApbICAgMTYuMDM1NTE2XSAgcmRfZnJlZV9wcm90KzB4YWIvMHgxNDAKWyAg
+IDE2LjAzNTU1OV0gIHBpX3Byb3RfdHlwZV9zdG9yZSsweDQ5Yi8weDY5MAoKQmVzdCByZWdhcmRz
+LApMaW5nY2hlbiBLb25nCg==
